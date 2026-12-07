@@ -25,6 +25,7 @@ import { UserRegistrationStore } from '../store/user-registration.store';
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class SuccessComponent {
   isInvited$ = this.store.select('isInvited');

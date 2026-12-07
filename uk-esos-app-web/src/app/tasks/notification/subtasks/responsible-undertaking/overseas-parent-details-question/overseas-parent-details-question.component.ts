@@ -14,24 +14,11 @@ import {
 import { TASK_FORM } from '@tasks/task-form.token';
 import produce from 'immer';
 
-import {
-  ConditionalContentDirective,
-  RadioComponent,
-  RadioOptionComponent,
-  TextInputComponent,
-} from 'govuk-components';
+import { RadioComponent, RadioOptionComponent } from 'govuk-components';
 
 @Component({
   selector: 'esos-overseas-parent-details-question',
-  standalone: true,
-  imports: [
-    ReactiveFormsModule,
-    WizardStepComponent,
-    TextInputComponent,
-    ConditionalContentDirective,
-    RadioComponent,
-    RadioOptionComponent,
-  ],
+  imports: [ReactiveFormsModule, WizardStepComponent, RadioComponent, RadioOptionComponent],
   templateUrl: './overseas-parent-details-question.component.html',
   providers: [overseasParentDetailsQuestionFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,

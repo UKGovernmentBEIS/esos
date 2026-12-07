@@ -14,7 +14,6 @@ interface ViewModel {
 
 @Component({
   selector: 'esos-timeline-reporting-obligation',
-  standalone: true,
   imports: [PageHeadingComponent, NgIf, ReportingObligationSummaryPageComponent],
   templateUrl: './reporting-obligation.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

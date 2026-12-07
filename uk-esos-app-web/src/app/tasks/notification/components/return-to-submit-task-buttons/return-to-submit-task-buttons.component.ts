@@ -8,7 +8,6 @@ import { ButtonDirective } from 'govuk-components';
 
 @Component({
   selector: 'esos-notification-return-to-submit-task-buttons',
-  standalone: true,
   imports: [ButtonDirective, NgIf, RouterLink],
   template: `
     <div class="govuk-button-group" *ngIf="isEditable">

@@ -14,6 +14,8 @@ import { ActionPlanP3SaveApplicationRequestTaskActionPayload } from './actionPla
 import { NotificationOfComplianceP3SaveApplicationRequestTaskActionPayload } from './notificationOfComplianceP3SaveApplicationRequestTaskActionPayload';
 import { OrganisationAccountOpeningAmendApplicationRequestTaskActionPayload } from './organisationAccountOpeningAmendApplicationRequestTaskActionPayload';
 import { OrganisationAccountOpeningSubmitDecisionRequestTaskActionPayload } from './organisationAccountOpeningSubmitDecisionRequestTaskActionPayload';
+import { OrganisationAccountUpdateSaveApplicationRequestTaskActionPayload } from './organisationAccountUpdateSaveApplicationRequestTaskActionPayload';
+import { OrganisationAccountUpdateSubmitDecisionRequestTaskActionPayload } from './organisationAccountUpdateSubmitDecisionRequestTaskActionPayload';
 import { PaymentCancelRequestTaskActionPayload } from './paymentCancelRequestTaskActionPayload';
 import { PaymentMarkAsReceivedRequestTaskActionPayload } from './paymentMarkAsReceivedRequestTaskActionPayload';
 import { ProgressUpdate1P3SaveApplicationRequestTaskActionPayload } from './progressUpdate1P3SaveApplicationRequestTaskActionPayload';
@@ -62,13 +64,19 @@ export interface RequestTaskActionProcessDTO {
     | 'PROGRESS_UPDATE_1_CANCEL_APPLICATION'
     | 'PROGRESS_UPDATE_2_P3_SUBMIT_APPLICATION'
     | 'PROGRESS_UPDATE_2_P3_SAVE_APPLICATION_SUBMIT'
-    | 'PROGRESS_UPDATE_2_CANCEL_APPLICATION';
+    | 'PROGRESS_UPDATE_2_CANCEL_APPLICATION'
+    | 'ORGANISATION_ACCOUNT_UPDATE_SAVE_APPLICATION'
+    | 'ORGANISATION_ACCOUNT_UPDATE_SUBMIT_APPLICATION'
+    | 'ORGANISATION_ACCOUNT_UPDATE_CANCEL_APPLICATION'
+    | 'ORGANISATION_ACCOUNT_UPDATE_REVIEW_SUBMIT_DECISION';
   requestTaskActionPayload:
     | AccountClosureSaveApplicationRequestTaskActionPayload
     | ActionPlanP3SaveApplicationRequestTaskActionPayload
     | NotificationOfComplianceP3SaveApplicationRequestTaskActionPayload
     | OrganisationAccountOpeningAmendApplicationRequestTaskActionPayload
     | OrganisationAccountOpeningSubmitDecisionRequestTaskActionPayload
+    | OrganisationAccountUpdateSaveApplicationRequestTaskActionPayload
+    | OrganisationAccountUpdateSubmitDecisionRequestTaskActionPayload
     | PaymentCancelRequestTaskActionPayload
     | PaymentMarkAsReceivedRequestTaskActionPayload
     | ProgressUpdate1P3SaveApplicationRequestTaskActionPayload

@@ -11,7 +11,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import uk.gov.esos.api.common.exception.BusinessException;
 import uk.gov.esos.api.common.exception.ErrorCode;
 import uk.gov.esos.api.reporting.actionplan.common.domain.ActionPlanContainer;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 
 import java.util.ArrayList;
 

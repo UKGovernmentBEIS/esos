@@ -38,6 +38,7 @@ import { saveNotFoundRegulatorError } from '../errors/business-error';
   templateUrl: './details.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DestroySubject],
+  standalone: false,
 })
 export class DetailsComponent implements OnInit {
   basePermissionSelected: string;

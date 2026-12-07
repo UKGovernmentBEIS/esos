@@ -13,8 +13,8 @@ import { ControlValueAccessor } from '@angular/forms';
 import { ConditionalContentDirective } from '../../directives';
 
 @Component({
-  selector: 'govuk-radio-option',
   standalone: true,
+  selector: 'govuk-radio-option',
   imports: [NgIf],
   templateUrl: './radio-option.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

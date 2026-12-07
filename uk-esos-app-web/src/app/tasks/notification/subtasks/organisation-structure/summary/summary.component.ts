@@ -1,6 +1,6 @@
 import { NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, Signal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 
 import { TaskService } from '@common/forms/services/task.service';
 import { requestTaskQuery, RequestTaskStore } from '@common/request-task/+state';
@@ -25,8 +25,7 @@ import {
 
 @Component({
   selector: 'esos-organisation-structure-summary',
-  standalone: true,
-  imports: [GovukComponentsModule, NgIf, OrganisationStructureSummaryPageComponent, PageHeadingComponent, RouterLink],
+  imports: [GovukComponentsModule, NgIf, OrganisationStructureSummaryPageComponent, PageHeadingComponent],
   templateUrl: './summary.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

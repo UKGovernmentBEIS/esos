@@ -15,12 +15,13 @@ import * as mocks from '../../testing';
 
 /* eslint-disable @angular-eslint/component-selector */
 @Component({
+  standalone: false,
   selector: '',
   template: `
     <esos-workflow-items-list
       [items]="items"
       [tableColumns]="tableColumns"
-      [unassignedLabel]="'Unassigned'"
+      unassignedLabel="Unassigned"
     ></esos-workflow-items-list>
   `,
 })

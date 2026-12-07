@@ -1,7 +1,7 @@
 package uk.gov.esos.api.reporting.progressupdate.progressupdate1.common.util;
 
 import lombok.experimental.UtilityClass;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 
 @UtilityClass
 public class ProgressUpdate1IdentifierGenerator {

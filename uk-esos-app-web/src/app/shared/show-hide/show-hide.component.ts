@@ -1,12 +1,11 @@
-import { AsyncPipe, NgForOf, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
 import { BehaviorSubject, map } from 'rxjs';
 
 @Component({
   selector: 'esos-show-hide',
-  standalone: true,
-  imports: [NgIf, NgForOf, AsyncPipe],
+  imports: [AsyncPipe],
   templateUrl: './show-hide.component.html',
   styleUrls: ['./show-hide.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

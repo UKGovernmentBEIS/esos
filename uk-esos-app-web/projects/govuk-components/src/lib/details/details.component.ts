@@ -11,4 +11,5 @@ import { GovukSpacingUnit } from '../types';
 export class DetailsComponent {
   @Input() summary: string;
   @Input() bottomSpacing: GovukSpacingUnit = 6;
+  @Input() open = false;
 }

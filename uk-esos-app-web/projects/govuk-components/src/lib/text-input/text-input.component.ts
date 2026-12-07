@@ -29,8 +29,8 @@ import { GovukTextWidthClass, HTMLInputType } from './text-input.type';
  @angular-eslint/component-selector
  */
 @Component({
-  selector: 'div[govuk-text-input]',
   standalone: true,
+  selector: 'div[govuk-text-input]',
   imports: [NgIf, ErrorMessageComponent, NgClass, NgTemplateOutlet],
   templateUrl: './text-input.component.html',
   providers: [DecimalPipe],
@@ -119,8 +119,8 @@ export class TextInputComponent extends FormInput implements ControlValueAccesso
         this.input.nativeElement === document.activeElement
           ? value
           : this.numberFormat && !Number.isNaN(Number(value))
-          ? this.decimalPipe.transform(value, this.numberFormat)
-          : value,
+            ? this.decimalPipe.transform(value, this.numberFormat)
+            : value,
       );
     }
   }

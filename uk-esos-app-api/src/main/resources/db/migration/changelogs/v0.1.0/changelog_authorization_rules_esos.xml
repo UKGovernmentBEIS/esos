@@ -3405,5 +3405,1437 @@
             </sql>
         </rollback>
     </changeSet>
+    
+    <changeSet id="0_1_0_add_NOTIFICATION_OF_COMPLIANCE_P4_CREATION_rule" author="apostolouk@unisystems.gr">
+        <sql>
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type, scope)
+            values (nextval('au_rule_seq'), 'ACCOUNT' , 'NOTIFICATION_OF_COMPLIANCE_P4', 'accountRequestCreateHandler', 'OPERATOR', 'REQUEST_CREATE');
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_rule
+                where resource_type = 'ACCOUNT'
+                and resource_sub_type = 'NOTIFICATION_OF_COMPLIANCE_P4'
+                and role_type = 'OPERATOR';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_add_NOTIFICATION_OF_COMPLIANCE_P4_CREATION_RULE_to_service" author="apostolouk@unisystems.gr">
+        <sql>
+            insert into au_service_rule(service_id, rule_id)
+            select (select id from au_service where name = 'processRequestCreateAction'),
+            (select id from au_rule where resource_type = 'ACCOUNT'
+            and resource_sub_type = 'NOTIFICATION_OF_COMPLIANCE_P4'
+            and role_type = 'OPERATOR'
+            and scope='REQUEST_CREATE');
+
+            insert into au_resource_scope_permission(id, resource_type, resource_sub_type, scope, permission, role_type)
+            (select nextval('au_resource_scope_permission_seq'),
+            'ACCOUNT',
+            'NOTIFICATION_OF_COMPLIANCE_P4',
+            'REQUEST_CREATE',
+            'PERM_NOTIFICATION_OF_COMPLIANCE_APPLICATION_SUBMIT_EXECUTE_TASK',
+            'OPERATOR');
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_resource_scope_permission
+                where resource_type = 'ACCOUNT'
+                and resource_sub_type = 'NOTIFICATION_OF_COMPLIANCE_P4'
+                and scope = 'REQUEST_CREATE'
+                and permission = 'PERM_NOTIFICATION_OF_COMPLIANCE_APPLICATION_SUBMIT_EXECUTE_TASK'
+                and role_type = 'OPERATOR';
+
+                delete from au_service_rule
+                where service_id = (select id from au_service where name = 'processRequestCreateAction')
+                and rule_id = (select id from au_rule where resource_type = 'ACCOUNT'
+                and resource_sub_type = 'NOTIFICATION_OF_COMPLIANCE_P4'
+                and role_type = 'OPERATOR');
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_create_view_scope_for_request_task_NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT_and_role_OPERATOR" author="apostolouk@unisystems.gr">
+        <sql>
+            insert into au_resource_scope_permission(id, resource_type, resource_sub_type, scope, permission, role_type)
+            (select nextval('au_resource_scope_permission_seq'),
+            'REQUEST_TASK',
+            'NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT',
+            'REQUEST_TASK_VIEW',
+            'PERM_NOTIFICATION_OF_COMPLIANCE_APPLICATION_SUBMIT_VIEW_TASK',
+            'OPERATOR');
+
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type, scope)
+            values (nextval('au_rule_seq'),
+            'REQUEST_TASK' ,
+            'NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT',
+            'requestTaskAccessHandler',
+            'OPERATOR',
+            'REQUEST_TASK_VIEW');
+
+            insert into au_service_rule(service_id, rule_id)
+            select s.id, r.id
+            from au_service s
+            cross join au_rule r
+            where s.name in ('assignTask', 'getCandidateAssigneesByTaskId', 'releaseTask', 'getTaskItemInfoById', 'generateRequestTaskGetFileAttachmentToken')
+            and r.resource_type = 'REQUEST_TASK'
+            and r.resource_sub_type = 'NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT'
+            and r.handler = 'requestTaskAccessHandler'
+            and r.role_type = 'OPERATOR'
+            and r.scope = 'REQUEST_TASK_VIEW';
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using
+                au_rule r,
+                au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name in ('assignTask', 'getCandidateAssigneesByTaskId', 'releaseTask', 'getTaskItemInfoById', 'generateRequestTaskGetFileAttachmentToken')
+                and r.resource_type = 'REQUEST_TASK'
+                and r.resource_sub_type = 'NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT'
+                and r.handler = 'requestTaskAccessHandler'
+                and r.role_type = 'OPERATOR'
+                and r.scope = 'REQUEST_TASK_VIEW';
+
+                delete from au_rule
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT'
+                and handler = 'requestTaskAccessHandler'
+                and role_type = 'OPERATOR'
+                and scope = 'REQUEST_TASK_VIEW';
+
+                delete from au_resource_scope_permission
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT'
+                and scope = 'REQUEST_TASK_VIEW'
+                and permission = 'PERM_NOTIFICATION_OF_COMPLIANCE_APPLICATION_SUBMIT_VIEW_TASK'
+                and role_type = 'OPERATOR';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_create_execute_scope_for_request_task_NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT_and_role_OPERATOR" author="apostolouk@unisystems.gr">
+        <sql>
+            insert into au_resource_scope_permission(id, resource_type, resource_sub_type, scope, permission, role_type)
+            (select nextval('au_resource_scope_permission_seq'),
+            'REQUEST_TASK',
+            'NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT',
+            'REQUEST_TASK_EXECUTE',
+            'PERM_NOTIFICATION_OF_COMPLIANCE_APPLICATION_SUBMIT_EXECUTE_TASK',
+            'OPERATOR');
+
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type, scope)
+            values (nextval('au_rule_seq'),
+            'REQUEST_TASK' ,
+            'NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT',
+            'requestTaskAccessHandler',
+            'OPERATOR',
+            'REQUEST_TASK_EXECUTE');
+
+            insert into au_service_rule(service_id, rule_id)
+            select s.id, r.id
+            from au_service s
+            cross join au_rule r
+            where s.name in ('processRequestTaskAction', 'uploadRequestTaskAttachment')
+            and r.resource_type = 'REQUEST_TASK'
+            and r.resource_sub_type = 'NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT'
+            and r.handler = 'requestTaskAccessHandler'
+            and r.role_type = 'OPERATOR'
+            and r.scope = 'REQUEST_TASK_EXECUTE';
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using
+                au_rule r,
+                au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name in ('processRequestTaskAction', 'uploadRequestTaskAttachment')
+                and r.resource_type = 'REQUEST_TASK'
+                and r.resource_sub_type = 'NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT'
+                and r.handler = 'requestTaskAccessHandler'
+                and r.role_type = 'OPERATOR'
+                and r.scope = 'REQUEST_TASK_EXECUTE';
+
+                delete from au_rule
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT'
+                and handler = 'requestTaskAccessHandler'
+                and role_type = 'OPERATOR'
+                and scope = 'REQUEST_TASK_EXECUTE';
+
+                delete from au_resource_scope_permission
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT'
+                and scope = 'REQUEST_TASK_EXECUTE'
+                and permission = 'PERM_NOTIFICATION_OF_COMPLIANCE_APPLICATION_SUBMIT_EXECUTE_TASK'
+                and role_type = 'OPERATOR';
+            </sql>
+        </rollback>
+    </changeSet>
+    
+    <changeSet id="0_1_0_add_ACTION_PLAN_P4_CREATION_rule" author="apostolouk@unisystems.gr">
+        <sql>
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type, scope)
+            values (nextval('au_rule_seq'), 'ACCOUNT' , 'ACTION_PLAN_P4', 'accountRequestCreateHandler', 'OPERATOR', 'REQUEST_CREATE');
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_rule
+                where resource_type = 'ACCOUNT'
+                and resource_sub_type = 'ACTION_PLAN_P4'
+                and role_type = 'OPERATOR';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_add_ACTION_PLAN_P4_CREATION_RULE_to_service" author="apostolouk@unisystems.gr">
+        <sql>
+            insert into au_service_rule(service_id, rule_id)
+            select (select id from au_service where name = 'processRequestCreateAction'),
+            (select id from au_rule where resource_type = 'ACCOUNT'
+            and resource_sub_type = 'ACTION_PLAN_P4'
+            and role_type = 'OPERATOR'
+            and scope='REQUEST_CREATE');
+
+            insert into au_resource_scope_permission(id, resource_type, resource_sub_type, scope, permission, role_type)
+            (select nextval('au_resource_scope_permission_seq'),
+            'ACCOUNT',
+            'ACTION_PLAN_P4',
+            'REQUEST_CREATE',
+            'PERM_ACTION_PLAN_APPLICATION_SUBMIT_EXECUTE_TASK',
+            'OPERATOR');
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_resource_scope_permission
+                where resource_type = 'ACCOUNT'
+                and resource_sub_type = 'ACTION_PLAN_P4'
+                and scope = 'REQUEST_CREATE'
+                and permission = 'PERM_ACTION_PLAN_APPLICATION_SUBMIT_EXECUTE_TASK'
+                and role_type = 'OPERATOR';
+
+                delete from au_service_rule
+                where service_id = (select id from au_service where name = 'processRequestCreateAction')
+                and rule_id = (select id from au_rule where resource_type = 'ACCOUNT'
+                and resource_sub_type = 'ACTION_PLAN_P4'
+                and role_type = 'OPERATOR');
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_create_view_scope_for_request_task_ACTION_PLAN_P4_APPLICATION_SUBMIT_and_role_OPERATOR" author="apostolouk@unisystems.gr">
+        <sql>
+            insert into au_resource_scope_permission(id, resource_type, resource_sub_type, scope, permission, role_type)
+            (select nextval('au_resource_scope_permission_seq'),
+            'REQUEST_TASK',
+            'ACTION_PLAN_P4_APPLICATION_SUBMIT',
+            'REQUEST_TASK_VIEW',
+            'PERM_ACTION_PLAN_APPLICATION_SUBMIT_VIEW_TASK',
+            'OPERATOR');
+
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type, scope)
+            values (nextval('au_rule_seq'),
+            'REQUEST_TASK' ,
+            'ACTION_PLAN_P4_APPLICATION_SUBMIT',
+            'requestTaskAccessHandler',
+            'OPERATOR',
+            'REQUEST_TASK_VIEW');
+
+            insert into au_service_rule(service_id, rule_id)
+            select s.id, r.id
+            from au_service s
+            cross join au_rule r
+            where s.name in ('assignTask', 'getCandidateAssigneesByTaskId', 'releaseTask', 'getTaskItemInfoById', 'generateRequestTaskGetFileAttachmentToken')
+            and r.resource_type = 'REQUEST_TASK'
+            and r.resource_sub_type = 'ACTION_PLAN_P4_APPLICATION_SUBMIT'
+            and r.handler = 'requestTaskAccessHandler'
+            and r.role_type = 'OPERATOR'
+            and r.scope = 'REQUEST_TASK_VIEW';
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using
+                au_rule r,
+                au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name in ('assignTask', 'getCandidateAssigneesByTaskId', 'releaseTask', 'getTaskItemInfoById', 'generateRequestTaskGetFileAttachmentToken')
+                and r.resource_type = 'REQUEST_TASK'
+                and r.resource_sub_type = 'ACTION_PLAN_P4_APPLICATION_SUBMIT'
+                and r.handler = 'requestTaskAccessHandler'
+                and r.role_type = 'OPERATOR'
+                and r.scope = 'REQUEST_TASK_VIEW';
+
+                delete from au_rule
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'ACTION_PLAN_P4_APPLICATION_SUBMIT'
+                and handler = 'requestTaskAccessHandler'
+                and role_type = 'OPERATOR'
+                and scope = 'REQUEST_TASK_VIEW';
+
+                delete from au_resource_scope_permission
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'ACTION_PLAN_P4_APPLICATION_SUBMIT'
+                and scope = 'REQUEST_TASK_VIEW'
+                and permission = 'PERM_ACTION_PLAN_APPLICATION_SUBMIT_VIEW_TASK'
+                and role_type = 'OPERATOR';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_create_execute_scope_for_request_task_ACTION_PLAN_P4_APPLICATION_SUBMIT_and_role_OPERATOR" author="apostolouk@unisystems.gr">
+        <sql>
+            insert into au_resource_scope_permission(id, resource_type, resource_sub_type, scope, permission, role_type)
+            (select nextval('au_resource_scope_permission_seq'),
+            'REQUEST_TASK',
+            'ACTION_PLAN_P4_APPLICATION_SUBMIT',
+            'REQUEST_TASK_EXECUTE',
+            'PERM_ACTION_PLAN_APPLICATION_SUBMIT_EXECUTE_TASK',
+            'OPERATOR');
+
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type, scope)
+            values (nextval('au_rule_seq'),
+            'REQUEST_TASK' ,
+            'ACTION_PLAN_P4_APPLICATION_SUBMIT',
+            'requestTaskAccessHandler',
+            'OPERATOR',
+            'REQUEST_TASK_EXECUTE');
+
+            insert into au_service_rule(service_id, rule_id)
+            select s.id, r.id
+            from au_service s
+            cross join au_rule r
+            where s.name in ('processRequestTaskAction', 'uploadRequestTaskAttachment')
+            and r.resource_type = 'REQUEST_TASK'
+            and r.resource_sub_type = 'ACTION_PLAN_P4_APPLICATION_SUBMIT'
+            and r.handler = 'requestTaskAccessHandler'
+            and r.role_type = 'OPERATOR'
+            and r.scope = 'REQUEST_TASK_EXECUTE';
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using
+                au_rule r,
+                au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name in ('processRequestTaskAction', 'uploadRequestTaskAttachment')
+                and r.resource_type = 'REQUEST_TASK'
+                and r.resource_sub_type = 'ACTION_PLAN_P4_APPLICATION_SUBMIT'
+                and r.handler = 'requestTaskAccessHandler'
+                and r.role_type = 'OPERATOR'
+                and r.scope = 'REQUEST_TASK_EXECUTE';
+
+                delete from au_rule
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'ACTION_PLAN_P4_APPLICATION_SUBMIT'
+                and handler = 'requestTaskAccessHandler'
+                and role_type = 'OPERATOR'
+                and scope = 'REQUEST_TASK_EXECUTE';
+
+                delete from au_resource_scope_permission
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'ACTION_PLAN_P4_APPLICATION_SUBMIT'
+                and scope = 'REQUEST_TASK_EXECUTE'
+                and permission = 'PERM_ACTION_PLAN_APPLICATION_SUBMIT_EXECUTE_TASK'
+                and role_type = 'OPERATOR';
+            </sql>
+        </rollback>
+    </changeSet>
+    
+    <changeSet id="0_1_0_add_PROGRESS_UPDATE_1_P4_CREATION_rule" author="apostolouk@unisystems.gr">
+        <sql>
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type, scope)
+            values (nextval('au_rule_seq'), 'ACCOUNT' , 'PROGRESS_UPDATE_1_P4', 'accountRequestCreateHandler', 'OPERATOR', 'REQUEST_CREATE');
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_rule
+                where resource_type = 'ACCOUNT'
+                and resource_sub_type = 'PROGRESS_UPDATE_1_P4'
+                and role_type = 'OPERATOR';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_add_PROGRESS_UPDATE_1_P4_CREATION_RULE_to_service" author="apostolouk@unisystems.gr">
+        <sql>
+            insert into au_service_rule(service_id, rule_id)
+            select (select id from au_service where name = 'processRequestCreateAction'),
+            (select id from au_rule where resource_type = 'ACCOUNT'
+            and resource_sub_type = 'PROGRESS_UPDATE_1_P4'
+            and role_type = 'OPERATOR'
+            and scope='REQUEST_CREATE');
+
+            insert into au_resource_scope_permission(id, resource_type, resource_sub_type, scope, permission, role_type)
+            (select nextval('au_resource_scope_permission_seq'),
+            'ACCOUNT',
+            'PROGRESS_UPDATE_1_P4',
+            'REQUEST_CREATE',
+            'PERM_PROGRESS_UPDATE_1_APPLICATION_SUBMIT_EXECUTE_TASK',
+            'OPERATOR');
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_resource_scope_permission
+                where resource_type = 'ACCOUNT'
+                and resource_sub_type = 'PROGRESS_UPDATE_1_P4'
+                and scope = 'REQUEST_CREATE'
+                and permission = 'PERM_PROGRESS_UPDATE_1_APPLICATION_SUBMIT_EXECUTE_TASK'
+                and role_type = 'OPERATOR';
+
+                delete from au_service_rule
+                where service_id = (select id from au_service where name = 'processRequestCreateAction')
+                and rule_id = (select id from au_rule where resource_type = 'ACCOUNT'
+                and resource_sub_type = 'PROGRESS_UPDATE_1_P4'
+                and role_type = 'OPERATOR');
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_create_view_scope_for_request_task_PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT_and_role_OPERATOR" author="apostolouk@unisystems.gr">
+        <sql>
+            insert into au_resource_scope_permission(id, resource_type, resource_sub_type, scope, permission, role_type)
+            (select nextval('au_resource_scope_permission_seq'),
+            'REQUEST_TASK',
+            'PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT',
+            'REQUEST_TASK_VIEW',
+            'PERM_PROGRESS_UPDATE_1_APPLICATION_SUBMIT_VIEW_TASK',
+            'OPERATOR');
+
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type, scope)
+            values (nextval('au_rule_seq'),
+            'REQUEST_TASK' ,
+            'PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT',
+            'requestTaskAccessHandler',
+            'OPERATOR',
+            'REQUEST_TASK_VIEW');
+
+            insert into au_service_rule(service_id, rule_id)
+            select s.id, r.id
+            from au_service s
+            cross join au_rule r
+            where s.name in ('assignTask', 'getCandidateAssigneesByTaskId', 'releaseTask', 'getTaskItemInfoById', 'generateRequestTaskGetFileAttachmentToken')
+            and r.resource_type = 'REQUEST_TASK'
+            and r.resource_sub_type = 'PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT'
+            and r.handler = 'requestTaskAccessHandler'
+            and r.role_type = 'OPERATOR'
+            and r.scope = 'REQUEST_TASK_VIEW';
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using
+                au_rule r,
+                au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name in ('assignTask', 'getCandidateAssigneesByTaskId', 'releaseTask', 'getTaskItemInfoById', 'generateRequestTaskGetFileAttachmentToken')
+                and r.resource_type = 'REQUEST_TASK'
+                and r.resource_sub_type = 'PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT'
+                and r.handler = 'requestTaskAccessHandler'
+                and r.role_type = 'OPERATOR'
+                and r.scope = 'REQUEST_TASK_VIEW';
+
+                delete from au_rule
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT'
+                and handler = 'requestTaskAccessHandler'
+                and role_type = 'OPERATOR'
+                and scope = 'REQUEST_TASK_VIEW';
+
+                delete from au_resource_scope_permission
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT'
+                and scope = 'REQUEST_TASK_VIEW'
+                and permission = 'PERM_PROGRESS_UPDATE_1_APPLICATION_SUBMIT_VIEW_TASK'
+                and role_type = 'OPERATOR';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_create_execute_scope_for_request_task_PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT_and_role_OPERATOR" author="apostolouk@unisystems.gr">
+        <sql>
+            insert into au_resource_scope_permission(id, resource_type, resource_sub_type, scope, permission, role_type)
+            (select nextval('au_resource_scope_permission_seq'),
+            'REQUEST_TASK',
+            'PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT',
+            'REQUEST_TASK_EXECUTE',
+            'PERM_PROGRESS_UPDATE_1_APPLICATION_SUBMIT_EXECUTE_TASK',
+            'OPERATOR');
+
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type, scope)
+            values (nextval('au_rule_seq'),
+            'REQUEST_TASK' ,
+            'PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT',
+            'requestTaskAccessHandler',
+            'OPERATOR',
+            'REQUEST_TASK_EXECUTE');
+
+            insert into au_service_rule(service_id, rule_id)
+            select s.id, r.id
+            from au_service s
+            cross join au_rule r
+            where s.name in ('processRequestTaskAction', 'uploadRequestTaskAttachment')
+            and r.resource_type = 'REQUEST_TASK'
+            and r.resource_sub_type = 'PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT'
+            and r.handler = 'requestTaskAccessHandler'
+            and r.role_type = 'OPERATOR'
+            and r.scope = 'REQUEST_TASK_EXECUTE';
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using
+                au_rule r,
+                au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name in ('processRequestTaskAction', 'uploadRequestTaskAttachment')
+                and r.resource_type = 'REQUEST_TASK'
+                and r.resource_sub_type = 'PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT'
+                and r.handler = 'requestTaskAccessHandler'
+                and r.role_type = 'OPERATOR'
+                and r.scope = 'REQUEST_TASK_EXECUTE';
+
+                delete from au_rule
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT'
+                and handler = 'requestTaskAccessHandler'
+                and role_type = 'OPERATOR'
+                and scope = 'REQUEST_TASK_EXECUTE';
+
+                delete from au_resource_scope_permission
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT'
+                and scope = 'REQUEST_TASK_EXECUTE'
+                and permission = 'PERM_PROGRESS_UPDATE_1_APPLICATION_SUBMIT_EXECUTE_TASK'
+                and role_type = 'OPERATOR';
+            </sql>
+        </rollback>
+    </changeSet>
+    
+    <changeSet id="0_1_0_add_PROGRESS_UPDATE_2_P4_CREATION_rule" author="apostolouk@unisystems.gr">
+        <sql>
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type, scope)
+            values (nextval('au_rule_seq'), 'ACCOUNT' , 'PROGRESS_UPDATE_2_P4', 'accountRequestCreateHandler', 'OPERATOR', 'REQUEST_CREATE');
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_rule
+                where resource_type = 'ACCOUNT'
+                and resource_sub_type = 'PROGRESS_UPDATE_2_P4'
+                and role_type = 'OPERATOR';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_add_PROGRESS_UPDATE_2_P4_CREATION_RULE_to_service" author="apostolouk@unisystems.gr">
+        <sql>
+            insert into au_service_rule(service_id, rule_id)
+            select (select id from au_service where name = 'processRequestCreateAction'),
+            (select id from au_rule where resource_type = 'ACCOUNT'
+            and resource_sub_type = 'PROGRESS_UPDATE_2_P4'
+            and role_type = 'OPERATOR'
+            and scope='REQUEST_CREATE');
+
+            insert into au_resource_scope_permission(id, resource_type, resource_sub_type, scope, permission, role_type)
+            (select nextval('au_resource_scope_permission_seq'),
+            'ACCOUNT',
+            'PROGRESS_UPDATE_2_P4',
+            'REQUEST_CREATE',
+            'PERM_PROGRESS_UPDATE_2_APPLICATION_SUBMIT_EXECUTE_TASK',
+            'OPERATOR');
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_resource_scope_permission
+                where resource_type = 'ACCOUNT'
+                and resource_sub_type = 'PROGRESS_UPDATE_2_P4'
+                and scope = 'REQUEST_CREATE'
+                and permission = 'PERM_PROGRESS_UPDATE_2_APPLICATION_SUBMIT_EXECUTE_TASK'
+                and role_type = 'OPERATOR';
+
+                delete from au_service_rule
+                where service_id = (select id from au_service where name = 'processRequestCreateAction')
+                and rule_id = (select id from au_rule where resource_type = 'ACCOUNT'
+                and resource_sub_type = 'PROGRESS_UPDATE_2_P4'
+                and role_type = 'OPERATOR');
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_create_view_scope_for_request_task_PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT_and_role_OPERATOR" author="apostolouk@unisystems.gr">
+        <sql>
+            insert into au_resource_scope_permission(id, resource_type, resource_sub_type, scope, permission, role_type)
+            (select nextval('au_resource_scope_permission_seq'),
+            'REQUEST_TASK',
+            'PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT',
+            'REQUEST_TASK_VIEW',
+            'PERM_PROGRESS_UPDATE_2_APPLICATION_SUBMIT_VIEW_TASK',
+            'OPERATOR');
+
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type, scope)
+            values (nextval('au_rule_seq'),
+            'REQUEST_TASK' ,
+            'PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT',
+            'requestTaskAccessHandler',
+            'OPERATOR',
+            'REQUEST_TASK_VIEW');
+
+            insert into au_service_rule(service_id, rule_id)
+            select s.id, r.id
+            from au_service s
+            cross join au_rule r
+            where s.name in ('assignTask', 'getCandidateAssigneesByTaskId', 'releaseTask', 'getTaskItemInfoById', 'generateRequestTaskGetFileAttachmentToken')
+            and r.resource_type = 'REQUEST_TASK'
+            and r.resource_sub_type = 'PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT'
+            and r.handler = 'requestTaskAccessHandler'
+            and r.role_type = 'OPERATOR'
+            and r.scope = 'REQUEST_TASK_VIEW';
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using
+                au_rule r,
+                au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name in ('assignTask', 'getCandidateAssigneesByTaskId', 'releaseTask', 'getTaskItemInfoById', 'generateRequestTaskGetFileAttachmentToken')
+                and r.resource_type = 'REQUEST_TASK'
+                and r.resource_sub_type = 'PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT'
+                and r.handler = 'requestTaskAccessHandler'
+                and r.role_type = 'OPERATOR'
+                and r.scope = 'REQUEST_TASK_VIEW';
+
+                delete from au_rule
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT'
+                and handler = 'requestTaskAccessHandler'
+                and role_type = 'OPERATOR'
+                and scope = 'REQUEST_TASK_VIEW';
+
+                delete from au_resource_scope_permission
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT'
+                and scope = 'REQUEST_TASK_VIEW'
+                and permission = 'PERM_PROGRESS_UPDATE_2_APPLICATION_SUBMIT_VIEW_TASK'
+                and role_type = 'OPERATOR';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_create_execute_scope_for_request_task_PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT_and_role_OPERATOR" author="apostolouk@unisystems.gr">
+        <sql>
+            insert into au_resource_scope_permission(id, resource_type, resource_sub_type, scope, permission, role_type)
+            (select nextval('au_resource_scope_permission_seq'),
+            'REQUEST_TASK',
+            'PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT',
+            'REQUEST_TASK_EXECUTE',
+            'PERM_PROGRESS_UPDATE_2_APPLICATION_SUBMIT_EXECUTE_TASK',
+            'OPERATOR');
+
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type, scope)
+            values (nextval('au_rule_seq'),
+            'REQUEST_TASK' ,
+            'PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT',
+            'requestTaskAccessHandler',
+            'OPERATOR',
+            'REQUEST_TASK_EXECUTE');
+
+            insert into au_service_rule(service_id, rule_id)
+            select s.id, r.id
+            from au_service s
+            cross join au_rule r
+            where s.name in ('processRequestTaskAction', 'uploadRequestTaskAttachment')
+            and r.resource_type = 'REQUEST_TASK'
+            and r.resource_sub_type = 'PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT'
+            and r.handler = 'requestTaskAccessHandler'
+            and r.role_type = 'OPERATOR'
+            and r.scope = 'REQUEST_TASK_EXECUTE';
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using
+                au_rule r,
+                au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name in ('processRequestTaskAction', 'uploadRequestTaskAttachment')
+                and r.resource_type = 'REQUEST_TASK'
+                and r.resource_sub_type = 'PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT'
+                and r.handler = 'requestTaskAccessHandler'
+                and r.role_type = 'OPERATOR'
+                and r.scope = 'REQUEST_TASK_EXECUTE';
+
+                delete from au_rule
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT'
+                and handler = 'requestTaskAccessHandler'
+                and role_type = 'OPERATOR'
+                and scope = 'REQUEST_TASK_EXECUTE';
+
+                delete from au_resource_scope_permission
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT'
+                and scope = 'REQUEST_TASK_EXECUTE'
+                and permission = 'PERM_PROGRESS_UPDATE_2_APPLICATION_SUBMIT_EXECUTE_TASK'
+                and role_type = 'OPERATOR';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_add_ORGANISATION_ACCOUNT_UPDATE_CREATION_rule" author="stylianos.ntouvos@keyes.eu">
+        <comment>Creation rule: OPERATOR can create an ORGANISATION_ACCOUNT_UPDATE request</comment>
+        <sql>
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type, scope)
+            values (nextval('au_rule_seq'), 'ACCOUNT', 'ORGANISATION_ACCOUNT_UPDATE', 'accountRequestCreateHandler', 'OPERATOR', 'REQUEST_CREATE');
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_rule
+                where resource_type = 'ACCOUNT'
+                and resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE'
+                and role_type = 'OPERATOR';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_add_ORGANISATION_ACCOUNT_UPDATE_CREATION_RULE_to_service" author="stylianos.ntouvos@keyes.eu">
+        <comment>Link ORGANISATION_ACCOUNT_UPDATE creation rule to processRequestCreateAction and grant the permission</comment>
+        <sql>
+            insert into au_service_rule(service_id, rule_id)
+            select (select id from au_service where name = 'processRequestCreateAction'),
+                   (select id from au_rule where resource_type = 'ACCOUNT'
+                                             and resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE'
+                                             and role_type = 'OPERATOR'
+                                             and scope = 'REQUEST_CREATE');
+
+            insert into au_resource_scope_permission(id, resource_type, resource_sub_type, scope, permission, role_type)
+                (select nextval('au_resource_scope_permission_seq'),
+                        'ACCOUNT',
+                        'ORGANISATION_ACCOUNT_UPDATE',
+                        'REQUEST_CREATE',
+                        'PERM_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_EXECUTE_TASK',
+                        'OPERATOR');
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_resource_scope_permission
+                where resource_type = 'ACCOUNT'
+                and resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE'
+                and scope = 'REQUEST_CREATE'
+                and permission = 'PERM_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_EXECUTE_TASK'
+                and role_type = 'OPERATOR';
+
+                delete from au_service_rule
+                where service_id = (select id from au_service where name = 'processRequestCreateAction')
+                and rule_id = (select id from au_rule where resource_type = 'ACCOUNT'
+                and resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE'
+                and role_type = 'OPERATOR');
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_create_view_scope_for_request_task_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_and_role_OPERATOR" author="stylianos.ntouvos@keyes.eu">
+        <comment>View scope for the ORGANISATION_ACCOUNT_UPDATE_APPLICATION (submit) task, role OPERATOR</comment>
+        <sql>
+            insert into au_resource_scope_permission(id, resource_type, resource_sub_type, scope, permission, role_type)
+                (select nextval('au_resource_scope_permission_seq'),
+                        'REQUEST_TASK',
+                        'ORGANISATION_ACCOUNT_UPDATE_APPLICATION',
+                        'REQUEST_TASK_VIEW',
+                        'PERM_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_VIEW_TASK',
+                        'OPERATOR');
+
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type, scope)
+            values (nextval('au_rule_seq'),
+                    'REQUEST_TASK',
+                    'ORGANISATION_ACCOUNT_UPDATE_APPLICATION',
+                    'requestTaskAccessHandler',
+                    'OPERATOR',
+                    'REQUEST_TASK_VIEW');
+
+            insert into au_service_rule(service_id, rule_id)
+            select s.id, r.id
+            from au_service s
+                     cross join au_rule r
+            where s.name in ('assignTask', 'getCandidateAssigneesByTaskId', 'releaseTask', 'getTaskItemInfoById')
+              and r.resource_type = 'REQUEST_TASK'
+              and r.resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION'
+              and r.handler = 'requestTaskAccessHandler'
+              and r.role_type = 'OPERATOR'
+              and r.scope = 'REQUEST_TASK_VIEW';
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using au_rule r, au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name in ('assignTask', 'getCandidateAssigneesByTaskId', 'releaseTask', 'getTaskItemInfoById')
+                and r.resource_type = 'REQUEST_TASK'
+                and r.resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION'
+                and r.handler = 'requestTaskAccessHandler'
+                and r.role_type = 'OPERATOR'
+                and r.scope = 'REQUEST_TASK_VIEW';
+
+                delete from au_rule
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION'
+                and handler = 'requestTaskAccessHandler'
+                and role_type = 'OPERATOR'
+                and scope = 'REQUEST_TASK_VIEW';
+
+                delete from au_resource_scope_permission
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION'
+                and scope = 'REQUEST_TASK_VIEW'
+                and permission = 'PERM_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_VIEW_TASK'
+                and role_type = 'OPERATOR';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_create_execute_scope_for_request_task_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_and_role_OPERATOR" author="stylianos.ntouvos@keyes.eu">
+        <comment>Execute scope for the ORGANISATION_ACCOUNT_UPDATE_APPLICATION (submit) task, role OPERATOR</comment>
+        <sql>
+            insert into au_resource_scope_permission(id, resource_type, resource_sub_type, scope, permission, role_type)
+                (select nextval('au_resource_scope_permission_seq'),
+                        'REQUEST_TASK',
+                        'ORGANISATION_ACCOUNT_UPDATE_APPLICATION',
+                        'REQUEST_TASK_EXECUTE',
+                        'PERM_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_EXECUTE_TASK',
+                        'OPERATOR');
+
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type, scope)
+            values (nextval('au_rule_seq'),
+                    'REQUEST_TASK',
+                    'ORGANISATION_ACCOUNT_UPDATE_APPLICATION',
+                    'requestTaskAccessHandler',
+                    'OPERATOR',
+                    'REQUEST_TASK_EXECUTE');
+
+            insert into au_service_rule(service_id, rule_id)
+            select s.id, r.id
+            from au_service s
+                     cross join au_rule r
+            where s.name in ('processRequestTaskAction')
+              and r.resource_type = 'REQUEST_TASK'
+              and r.resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION'
+              and r.handler = 'requestTaskAccessHandler'
+              and r.role_type = 'OPERATOR'
+              and r.scope = 'REQUEST_TASK_EXECUTE';
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using au_rule r, au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name in ('processRequestTaskAction')
+                and r.resource_type = 'REQUEST_TASK'
+                and r.resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION'
+                and r.handler = 'requestTaskAccessHandler'
+                and r.role_type = 'OPERATOR'
+                and r.scope = 'REQUEST_TASK_EXECUTE';
+
+                delete from au_rule
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION'
+                and handler = 'requestTaskAccessHandler'
+                and role_type = 'OPERATOR'
+                and scope = 'REQUEST_TASK_EXECUTE';
+
+                delete from au_resource_scope_permission
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION'
+                and scope = 'REQUEST_TASK_EXECUTE'
+                and permission = 'PERM_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_EXECUTE_TASK'
+                and role_type = 'OPERATOR';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_create_rules_for_request_action_type_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_CANCELLED" author="stylianos.ntouvos@keyes.eu">
+        <sql>
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type)
+            values (nextval('au_rule_seq'),
+            'REQUEST_ACTION' ,
+            'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_CANCELLED',
+            'requestActionViewHandler',
+            'REGULATOR');
+
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type)
+            values (nextval('au_rule_seq'),
+            'REQUEST_ACTION' ,
+            'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_CANCELLED',
+            'requestActionViewHandler',
+            'OPERATOR');
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_rule
+                where resource_type = 'REQUEST_ACTION'
+                and resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_CANCELLED'
+                and handler = 'requestActionViewHandler'
+                and role_type in ('REGULATOR', 'OPERATOR')
+                and scope is null;
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_associate_services_with_rules_for_request_action_type_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_CANCELLED" author="stylianos.ntouvos@keyes.eu">
+        <sql>
+            insert into au_service_rule(service_id, rule_id)
+            select s.id, r.id
+            from au_service s
+            cross join au_rule r
+            where s.name = 'getRequestActionById'
+            and r.resource_type = 'REQUEST_ACTION'
+            and r.resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_CANCELLED'
+            and r.handler = 'requestActionViewHandler'
+            and r.role_type in ('REGULATOR', 'OPERATOR')
+            and r.scope is null;
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using
+                au_rule r,
+                au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name = 'getRequestActionById'
+                and r.resource_type = 'REQUEST_ACTION'
+                and r.resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_CANCELLED'
+                and r.handler = 'requestActionViewHandler'
+                and r.role_type in ('REGULATOR', 'OPERATOR')
+                and r.scope is null;
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_create_rules_for_request_action_type_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_COMPLETED" author="stylianos.ntouvos@keyes.eu">
+        <sql>
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type)
+            values (nextval('au_rule_seq'),
+            'REQUEST_ACTION' ,
+            'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_COMPLETED',
+            'requestActionViewHandler',
+            'REGULATOR');
+
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type)
+            values (nextval('au_rule_seq'),
+            'REQUEST_ACTION' ,
+            'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_COMPLETED',
+            'requestActionViewHandler',
+            'OPERATOR');
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_rule
+                where resource_type = 'REQUEST_ACTION'
+                and resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_COMPLETED'
+                and handler = 'requestActionViewHandler'
+                and role_type in ('REGULATOR', 'OPERATOR')
+                and scope is null;
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_associate_services_with_rules_for_request_action_type_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_COMPLETED" author="stylianos.ntouvos@keyes.eu">
+        <sql>
+            insert into au_service_rule(service_id, rule_id)
+            select s.id, r.id
+            from au_service s
+            cross join au_rule r
+            where s.name = 'getRequestActionById'
+            and r.resource_type = 'REQUEST_ACTION'
+            and r.resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_COMPLETED'
+            and r.handler = 'requestActionViewHandler'
+            and r.role_type in ('REGULATOR', 'OPERATOR')
+            and r.scope is null;
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using
+                au_rule r,
+                au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name = 'getRequestActionById'
+                and r.resource_type = 'REQUEST_ACTION'
+                and r.resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_COMPLETED'
+                and r.handler = 'requestActionViewHandler'
+                and r.role_type in ('REGULATOR', 'OPERATOR')
+                and r.scope is null;
+            </sql>
+        </rollback>
+    </changeSet>
+    
+    <changeSet id="0_1_0_create_rules_for_request_action_types_REQUEST_DISCONTINUED_WITHDRAWN_AND_WITHDRAWN_REVERTED" author="apostolouk@unisystems.gr">
+        <sql>
+            INSERT INTO au_rule (id, resource_type, resource_sub_type, handler, role_type, scope) VALUES (nextval('au_rule_seq'), 'REQUEST_ACTION', 'REQUEST_DISCONTINUED', 'requestActionViewHandler', 'OPERATOR', null);
+            INSERT INTO au_rule (id, resource_type, resource_sub_type, handler, role_type, scope) VALUES (nextval('au_rule_seq'), 'REQUEST_ACTION', 'REQUEST_DISCONTINUED', 'requestActionViewHandler', 'REGULATOR', null);
+            
+            INSERT INTO au_rule (id, resource_type, resource_sub_type, handler, role_type, scope) VALUES (nextval('au_rule_seq'), 'REQUEST_ACTION', 'REQUEST_WITHDRAWN', 'requestActionViewHandler', 'OPERATOR', null);
+            INSERT INTO au_rule (id, resource_type, resource_sub_type, handler, role_type, scope) VALUES (nextval('au_rule_seq'), 'REQUEST_ACTION', 'REQUEST_WITHDRAWN', 'requestActionViewHandler', 'REGULATOR', null);
+            
+            INSERT INTO au_rule (id, resource_type, resource_sub_type, handler, role_type, scope) VALUES (nextval('au_rule_seq'), 'REQUEST_ACTION', 'REQUEST_WITHDRAWN_REVERTED', 'requestActionViewHandler', 'OPERATOR', null);
+            INSERT INTO au_rule (id, resource_type, resource_sub_type, handler, role_type, scope) VALUES (nextval('au_rule_seq'), 'REQUEST_ACTION', 'REQUEST_WITHDRAWN_REVERTED', 'requestActionViewHandler', 'REGULATOR', null);
+
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_rule
+                where resource_type = 'REQUEST_ACTION'
+                and resource_sub_type in ('REQUEST_DISCONTINUED', 'REQUEST_WITHDRAWN', 'REQUEST_WITHDRAWN_REVERTED')
+                and handler = 'requestActionViewHandler'
+                and role_type in ('REGULATOR', 'OPERATOR')
+                and scope is null;
+            </sql>
+        </rollback>
+    </changeSet>
+    
+    <changeSet id="0_1_0_associate_services_with_rules_for_request_action_types_REQUEST_DISCONTINUED_WITHDRAWN_AND_WITHDRAWN_REVERTED" author="apostolouk@unisystems.gr">
+        <sql>
+        
+        insert into au_service_rule(service_id, rule_id) select aus.id, aur.id from au_service aus, au_rule aur where aus.name='getRequestActionById' and aur.role_type='OPERATOR' and aur.resource_type='REQUEST_ACTION' and aur.resource_sub_type='REQUEST_DISCONTINUED' and aur.handler='requestActionViewHandler' and scope is null;
+        insert into au_service_rule(service_id, rule_id) select aus.id, aur.id from au_service aus, au_rule aur where aus.name='getRequestActionById' and aur.role_type='REGULATOR' and aur.resource_type='REQUEST_ACTION' and aur.resource_sub_type='REQUEST_DISCONTINUED' and aur.handler='requestActionViewHandler' and scope is null;
+        
+        insert into au_service_rule(service_id, rule_id) select aus.id, aur.id from au_service aus, au_rule aur where aus.name='getRequestActionById' and aur.role_type='OPERATOR' and aur.resource_type='REQUEST_ACTION' and aur.resource_sub_type='REQUEST_WITHDRAWN' and aur.handler='requestActionViewHandler' and scope is null;
+        insert into au_service_rule(service_id, rule_id) select aus.id, aur.id from au_service aus, au_rule aur where aus.name='getRequestActionById' and aur.role_type='REGULATOR' and aur.resource_type='REQUEST_ACTION' and aur.resource_sub_type='REQUEST_WITHDRAWN' and aur.handler='requestActionViewHandler' and scope is null;
+        
+        insert into au_service_rule(service_id, rule_id) select aus.id, aur.id from au_service aus, au_rule aur where aus.name='getRequestActionById' and aur.role_type='OPERATOR' and aur.resource_type='REQUEST_ACTION' and aur.resource_sub_type='REQUEST_WITHDRAWN_REVERTED' and aur.handler='requestActionViewHandler' and scope is null;
+        insert into au_service_rule(service_id, rule_id) select aus.id, aur.id from au_service aus, au_rule aur where aus.name='getRequestActionById' and aur.role_type='REGULATOR' and aur.resource_type='REQUEST_ACTION' and aur.resource_sub_type='REQUEST_WITHDRAWN_REVERTED' and aur.handler='requestActionViewHandler' and scope is null;
+
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using
+                au_rule r,
+                au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name = 'getRequestActionById'
+                and r.resource_type = 'REQUEST_ACTION'
+                and r.resource_sub_type in ('REQUEST_DISCONTINUED', 'REQUEST_WITHDRAWN', 'REQUEST_WITHDRAWN_REVERTED')
+                and r.handler = 'requestActionViewHandler'
+                and r.role_type in ('REGULATOR', 'OPERATOR')
+                and r.scope is null;
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_create_view_scope_for_request_task_ORGANISATION_ACCOUNT_UPDATE_REVIEW_and_role_REGULATOR" author="stylianos.ntouvos@keyes.eu">
+        <comment>
+            View scope for the ORGANISATION_ACCOUNT_UPDATE_REVIEW task, role REGULATOR.
+            No new permission: reuses PERM_ORGANISATION_ACCOUNT_OPENING_APPLICATION_REVIEW_VIEW_TASK,
+            already granted to regulator roles (changelog_user_authority_esos.xml).
+            - au_resource_scope_permission: marks the task as a REGULATOR task (used for default assignment
+              to the CA site contact and candidate assignees) and binds the view scope to the reused permission.
+            - au_rule + au_service_rule: authorises assignTask, getCandidateAssigneesByTaskId, releaseTask,
+              getTaskItemInfoById for this task type.
+        </comment>
+        <sql>
+            insert into au_resource_scope_permission(id, resource_type, resource_sub_type, scope, permission, role_type)
+                (select nextval('au_resource_scope_permission_seq'),
+                        'REQUEST_TASK',
+                        'ORGANISATION_ACCOUNT_UPDATE_REVIEW',
+                        'REQUEST_TASK_VIEW',
+                        'PERM_ORGANISATION_ACCOUNT_OPENING_APPLICATION_REVIEW_VIEW_TASK',
+                        'REGULATOR');
+
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type, scope)
+            values (nextval('au_rule_seq'),
+                    'REQUEST_TASK',
+                    'ORGANISATION_ACCOUNT_UPDATE_REVIEW',
+                    'requestTaskAccessHandler',
+                    'REGULATOR',
+                    'REQUEST_TASK_VIEW');
+
+            insert into au_service_rule(service_id, rule_id)
+            select s.id, r.id
+            from au_service s
+                     cross join au_rule r
+            where s.name in ('assignTask', 'getCandidateAssigneesByTaskId', 'releaseTask', 'getTaskItemInfoById')
+              and r.resource_type = 'REQUEST_TASK'
+              and r.resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_REVIEW'
+              and r.handler = 'requestTaskAccessHandler'
+              and r.role_type = 'REGULATOR'
+              and r.scope = 'REQUEST_TASK_VIEW';
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using au_rule r, au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name in ('assignTask', 'getCandidateAssigneesByTaskId', 'releaseTask', 'getTaskItemInfoById')
+                and r.resource_type = 'REQUEST_TASK'
+                and r.resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_REVIEW'
+                and r.handler = 'requestTaskAccessHandler'
+                and r.role_type = 'REGULATOR'
+                and r.scope = 'REQUEST_TASK_VIEW';
+
+                delete from au_rule
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_REVIEW'
+                and handler = 'requestTaskAccessHandler'
+                and role_type = 'REGULATOR'
+                and scope = 'REQUEST_TASK_VIEW';
+
+                delete from au_resource_scope_permission
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_REVIEW'
+                and scope = 'REQUEST_TASK_VIEW'
+                and permission = 'PERM_ORGANISATION_ACCOUNT_OPENING_APPLICATION_REVIEW_VIEW_TASK'
+                and role_type = 'REGULATOR';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_create_execute_scope_for_request_task_ORGANISATION_ACCOUNT_UPDATE_REVIEW_and_role_REGULATOR" author="stylianos.ntouvos@keyes.eu">
+        <comment>
+            Execute scope for the ORGANISATION_ACCOUNT_UPDATE_REVIEW task, role REGULATOR.
+            No new permission: reuses PERM_ORGANISATION_ACCOUNT_OPENING_APPLICATION_REVIEW_EXECUTE_TASK.
+            - au_resource_scope_permission: binds the execute scope to the reused permission.
+            - au_rule + au_service_rule: authorises processRequestTaskAction, i.e. the regulator's
+              ORGANISATION_ACCOUNT_UPDATE_REVIEW_SUBMIT_DECISION (approve / reject).
+        </comment>
+        <sql>
+            insert into au_resource_scope_permission(id, resource_type, resource_sub_type, scope, permission, role_type)
+                (select nextval('au_resource_scope_permission_seq'),
+                        'REQUEST_TASK',
+                        'ORGANISATION_ACCOUNT_UPDATE_REVIEW',
+                        'REQUEST_TASK_EXECUTE',
+                        'PERM_ORGANISATION_ACCOUNT_OPENING_APPLICATION_REVIEW_EXECUTE_TASK',
+                        'REGULATOR');
+
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type, scope)
+            values (nextval('au_rule_seq'),
+                    'REQUEST_TASK',
+                    'ORGANISATION_ACCOUNT_UPDATE_REVIEW',
+                    'requestTaskAccessHandler',
+                    'REGULATOR',
+                    'REQUEST_TASK_EXECUTE');
+
+            insert into au_service_rule(service_id, rule_id)
+            select s.id, r.id
+            from au_service s
+                     cross join au_rule r
+            where s.name in ('processRequestTaskAction')
+              and r.resource_type = 'REQUEST_TASK'
+              and r.resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_REVIEW'
+              and r.handler = 'requestTaskAccessHandler'
+              and r.role_type = 'REGULATOR'
+              and r.scope = 'REQUEST_TASK_EXECUTE';
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using au_rule r, au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name in ('processRequestTaskAction')
+                and r.resource_type = 'REQUEST_TASK'
+                and r.resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_REVIEW'
+                and r.handler = 'requestTaskAccessHandler'
+                and r.role_type = 'REGULATOR'
+                and r.scope = 'REQUEST_TASK_EXECUTE';
+
+                delete from au_rule
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_REVIEW'
+                and handler = 'requestTaskAccessHandler'
+                and role_type = 'REGULATOR'
+                and scope = 'REQUEST_TASK_EXECUTE';
+
+                delete from au_resource_scope_permission
+                where resource_type = 'REQUEST_TASK'
+                and resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_REVIEW'
+                and scope = 'REQUEST_TASK_EXECUTE'
+                and permission = 'PERM_ORGANISATION_ACCOUNT_OPENING_APPLICATION_REVIEW_EXECUTE_TASK'
+                and role_type = 'REGULATOR';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_create_rules_for_request_action_type_ORGANISATION_ACCOUNT_UPDATE_APPROVED" author="stylianos.ntouvos@keyes.eu">
+        <comment>
+            View rules for the ORGANISATION_ACCOUNT_UPDATE_APPROVED timeline event (regulator approved the essential changes), roles OPERATOR and REGULATOR.
+            - au_rule (REQUEST_ACTION, requestActionViewHandler) per role
+            - au_service_rule -> getRequestActionById
+            No permission involved: request action view is rule-based only.
+        </comment>
+        <sql>
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type)
+            values (nextval('au_rule_seq'),
+                    'REQUEST_ACTION',
+                    'ORGANISATION_ACCOUNT_UPDATE_APPROVED',
+                    'requestActionViewHandler',
+                    'REGULATOR');
+
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type)
+            values (nextval('au_rule_seq'),
+                    'REQUEST_ACTION',
+                    'ORGANISATION_ACCOUNT_UPDATE_APPROVED',
+                    'requestActionViewHandler',
+                    'OPERATOR');
+
+            insert into au_service_rule(service_id, rule_id)
+            select s.id, r.id
+            from au_service s
+                     cross join au_rule r
+            where s.name = 'getRequestActionById'
+              and r.resource_type = 'REQUEST_ACTION'
+              and r.resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_APPROVED'
+              and r.handler = 'requestActionViewHandler'
+              and r.role_type in ('REGULATOR', 'OPERATOR')
+              and r.scope is null;
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using au_rule r, au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name = 'getRequestActionById'
+                and r.resource_type = 'REQUEST_ACTION'
+                and r.resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_APPROVED'
+                and r.handler = 'requestActionViewHandler'
+                and r.role_type in ('REGULATOR', 'OPERATOR')
+                and r.scope is null;
+
+                delete from au_rule
+                where resource_type = 'REQUEST_ACTION'
+                and resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_APPROVED'
+                and handler = 'requestActionViewHandler'
+                and role_type in ('REGULATOR', 'OPERATOR')
+                and scope is null;
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_create_rules_for_request_action_type_ORGANISATION_ACCOUNT_UPDATE_REJECTED" author="stylianos.ntouvos@keyes.eu">
+        <comment>
+            View rules for the ORGANISATION_ACCOUNT_UPDATE_REJECTED timeline event (regulator rejected the essential changes), roles OPERATOR and REGULATOR.
+            - au_rule (REQUEST_ACTION, requestActionViewHandler) per role
+            - au_service_rule -> getRequestActionById
+            No permission involved: request action view is rule-based only.
+        </comment>
+        <sql>
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type)
+            values (nextval('au_rule_seq'),
+                    'REQUEST_ACTION',
+                    'ORGANISATION_ACCOUNT_UPDATE_REJECTED',
+                    'requestActionViewHandler',
+                    'REGULATOR');
+
+            insert into au_rule(id, resource_type, resource_sub_type, handler, role_type)
+            values (nextval('au_rule_seq'),
+                    'REQUEST_ACTION',
+                    'ORGANISATION_ACCOUNT_UPDATE_REJECTED',
+                    'requestActionViewHandler',
+                    'OPERATOR');
+
+            insert into au_service_rule(service_id, rule_id)
+            select s.id, r.id
+            from au_service s
+                     cross join au_rule r
+            where s.name = 'getRequestActionById'
+              and r.resource_type = 'REQUEST_ACTION'
+              and r.resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_REJECTED'
+              and r.handler = 'requestActionViewHandler'
+              and r.role_type in ('REGULATOR', 'OPERATOR')
+              and r.scope is null;
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using au_rule r, au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name = 'getRequestActionById'
+                and r.resource_type = 'REQUEST_ACTION'
+                and r.resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_REJECTED'
+                and r.handler = 'requestActionViewHandler'
+                and r.role_type in ('REGULATOR', 'OPERATOR')
+                and r.scope is null;
+
+                delete from au_rule
+                where resource_type = 'REQUEST_ACTION'
+                and resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_REJECTED'
+                and handler = 'requestActionViewHandler'
+                and role_type in ('REGULATOR', 'OPERATOR')
+                and scope is null;
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_rename_au_rule_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_COMPLETED_to_SUBMITTED" author="stylianos.ntouvos@keyes.eu">
+        <comment>
+            Rename the view rules of the ORGANISATION_ACCOUNT_UPDATE_APPLICATION_COMPLETED timeline event to
+            ORGANISATION_ACCOUNT_UPDATE_APPLICATION_SUBMITTED (now added on operator submit, for both direct apply and review).
+            Rows renamed in place, so ids and their au_service_rule links (getRequestActionById) are kept.
+        </comment>
+        <sql>
+            update au_rule
+            set resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_SUBMITTED'
+            where resource_type = 'REQUEST_ACTION'
+            and resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_COMPLETED';
+        </sql>
+        <rollback>
+            <sql>
+                update au_rule
+                set resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_COMPLETED'
+                where resource_type = 'REQUEST_ACTION'
+                and resource_sub_type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_SUBMITTED';
+            </sql>
+        </rollback>
+    </changeSet>
+    
+    <changeSet id="0_1_0_create_rule_for_request_action_type_REQUEST_CLOSED" author="apostolouk@unisystems.gr">
+        <sql>
+            INSERT INTO au_rule (id, resource_type, resource_sub_type, handler, role_type, scope) VALUES (nextval('au_rule_seq'), 'REQUEST_ACTION', 'REQUEST_CLOSED', 'requestActionViewHandler', 'OPERATOR', null);
+            INSERT INTO au_rule (id, resource_type, resource_sub_type, handler, role_type, scope) VALUES (nextval('au_rule_seq'), 'REQUEST_ACTION', 'REQUEST_CLOSED', 'requestActionViewHandler', 'REGULATOR', null);
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_rule
+                where resource_type = 'REQUEST_ACTION'
+                and resource_sub_type = 'REQUEST_CLOSED'
+                and handler = 'requestActionViewHandler'
+                and role_type in ('REGULATOR', 'OPERATOR')
+                and scope is null;
+            </sql>
+        </rollback>
+    </changeSet>
+    
+    <changeSet id="0_1_0_associate_service_with_rule_for_request_action_type_REQUEST_CLOSED" author="apostolouk@unisystems.gr">
+        <sql>        
+        insert into au_service_rule(service_id, rule_id) select aus.id, aur.id from au_service aus, au_rule aur where aus.name='getRequestActionById' and aur.role_type='OPERATOR' and aur.resource_type='REQUEST_ACTION' and aur.resource_sub_type='REQUEST_CLOSED' and aur.handler='requestActionViewHandler' and scope is null;
+        insert into au_service_rule(service_id, rule_id) select aus.id, aur.id from au_service aus, au_rule aur where aus.name='getRequestActionById' and aur.role_type='REGULATOR' and aur.resource_type='REQUEST_ACTION' and aur.resource_sub_type='REQUEST_CLOSED' and aur.handler='requestActionViewHandler' and scope is null;
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using
+                au_rule r,
+                au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name = 'getRequestActionById'
+                and r.resource_type = 'REQUEST_ACTION'
+                and r.resource_sub_type = 'REQUEST_CLOSED'
+                and r.handler = 'requestActionViewHandler'
+                and r.role_type in ('REGULATOR', 'OPERATOR')
+                and r.scope is null;
+            </sql>
+        </rollback>
+    </changeSet>
+    
+    <changeSet id="0_1_0_create_rule_for_request_action_type_PHASE_3_WORKFLOWS_CLOSURE" author="apostolouk@unisystems.gr">
+        <sql>
+            INSERT INTO au_rule (id, resource_type, resource_sub_type, handler, role_type, scope) VALUES (nextval('au_rule_seq'), 'REQUEST_ACTION', 'PHASE_3_WORKFLOWS_CLOSURE', 'requestActionViewHandler', 'OPERATOR', null);
+            INSERT INTO au_rule (id, resource_type, resource_sub_type, handler, role_type, scope) VALUES (nextval('au_rule_seq'), 'REQUEST_ACTION', 'PHASE_3_WORKFLOWS_CLOSURE', 'requestActionViewHandler', 'REGULATOR', null);
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_rule
+                where resource_type = 'REQUEST_ACTION'
+                and resource_sub_type = 'PHASE_3_WORKFLOWS_CLOSURE'
+                and handler = 'requestActionViewHandler'
+                and role_type in ('REGULATOR', 'OPERATOR')
+                and scope is null;
+            </sql>
+        </rollback>
+    </changeSet>
+    
+    <changeSet id="0_1_0_associate_service_with_rule_for_request_action_type_PHASE_3_WORKFLOWS_CLOSURE" author="apostolouk@unisystems.gr">
+        <sql>        
+        insert into au_service_rule(service_id, rule_id) select aus.id, aur.id from au_service aus, au_rule aur where aus.name='getRequestActionById' and aur.role_type='OPERATOR' and aur.resource_type='REQUEST_ACTION' and aur.resource_sub_type='PHASE_3_WORKFLOWS_CLOSURE' and aur.handler='requestActionViewHandler' and scope is null;
+        insert into au_service_rule(service_id, rule_id) select aus.id, aur.id from au_service aus, au_rule aur where aus.name='getRequestActionById' and aur.role_type='REGULATOR' and aur.resource_type='REQUEST_ACTION' and aur.resource_sub_type='PHASE_3_WORKFLOWS_CLOSURE' and aur.handler='requestActionViewHandler' and scope is null;
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using
+                au_rule r,
+                au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name = 'getRequestActionById'
+                and r.resource_type = 'REQUEST_ACTION'
+                and r.resource_sub_type = 'PHASE_3_WORKFLOWS_CLOSURE'
+                and r.handler = 'requestActionViewHandler'
+                and r.role_type in ('REGULATOR', 'OPERATOR')
+                and r.scope is null;
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_remove_updateOrganisationAccount_service_and_EDIT_ACCOUNT_DETAILS_rule_OPERATOR" author="dimitrios.mavroforakis@keyes.eu">
+        <comment>
+            Remove the authorization of the old update account endpoint
+            - au_service_rule and au_service for updateOrganisationAccount
+            - au_rule (ACCOUNT, accountAccessHandler, OPERATOR, EDIT_ACCOUNT_DETAILS)
+        </comment>
+        <sql>
+            delete from au_service_rule asr
+            using au_service aus
+            where asr.service_id = aus.id
+            and aus.name = 'updateOrganisationAccount';
+
+            delete from au_service where name = 'updateOrganisationAccount';
+
+            delete from au_rule aur
+            where aur.resource_type = 'ACCOUNT'
+            and aur.resource_sub_type is null
+            and aur.handler = 'accountAccessHandler'
+            and aur.role_type = 'OPERATOR'
+            and aur.scope = 'EDIT_ACCOUNT_DETAILS'
+            and not exists (select 1 from au_service_rule asr where asr.rule_id = aur.id);
+        </sql>
+        <rollback>
+            <sql>
+                insert into au_rule(id, resource_type, handler, role_type, scope)
+                select nextval('au_rule_seq'), 'ACCOUNT', 'accountAccessHandler', 'OPERATOR', 'EDIT_ACCOUNT_DETAILS'
+                where not exists (select 1
+                                  from au_rule
+                                  where resource_type = 'ACCOUNT'
+                                  and resource_sub_type is null
+                                  and handler = 'accountAccessHandler'
+                                  and role_type = 'OPERATOR'
+                                  and scope = 'EDIT_ACCOUNT_DETAILS');
+
+                insert into au_service(id, name)
+                values (nextval('au_service_seq'), 'updateOrganisationAccount');
+
+                insert into au_service_rule(service_id, rule_id)
+                select aus.id, aur.id
+                from au_service aus, au_rule aur
+                where aus.name = 'updateOrganisationAccount'
+                and aur.resource_type = 'ACCOUNT'
+                and aur.resource_sub_type is null
+                and aur.handler = 'accountAccessHandler'
+                and aur.role_type = 'OPERATOR'
+                and aur.scope = 'EDIT_ACCOUNT_DETAILS';
+            </sql>
+        </rollback>
+    </changeSet>
+
 
 </databaseChangeLog>

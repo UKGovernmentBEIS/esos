@@ -1,4 +1,4 @@
-import { NgForOf, NgIf, NgSwitch, NgSwitchCase, NgTemplateOutlet } from '@angular/common';
+import { NgIf, NgSwitch, NgSwitchCase, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
@@ -8,7 +8,6 @@ import {
 } from '@tasks/notification/subtasks/reporting-obligation/reporting-obligation.helper';
 
 import {
-  ButtonDirective,
   LinkDirective,
   SummaryListComponent,
   SummaryListRowActionsDirective,
@@ -23,7 +22,6 @@ import { reportingObligationContentMap } from './reporting-obligation-summary-pa
 
 @Component({
   selector: 'esos-reporting-obligation-summary-page',
-  standalone: true,
   imports: [
     SummaryListComponent,
     SummaryListRowActionsDirective,
@@ -35,8 +33,6 @@ import { reportingObligationContentMap } from './reporting-obligation-summary-pa
     NgTemplateOutlet,
     NgIf,
     NgSwitchCase,
-    NgForOf,
-    ButtonDirective,
     LinkDirective,
   ],
   templateUrl: './reporting-obligation-summary-page.component.html',

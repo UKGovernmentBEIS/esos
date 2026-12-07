@@ -7,7 +7,6 @@ import { ClassificationCodes } from 'esos-api';
 
 @Component({
   selector: 'esos-show-activity-codes',
-  standalone: true,
   imports: [ShowHideComponent, NgIf, NgForOf],
   template: `
     <esos-show-hide header="activity codes" [label]="organisationName" [itemIndex]="itemIndex">

@@ -10,7 +10,6 @@ import { OrganisationAccountStore } from '../../+state';
   selector: 'esos-organisation-location-container',
   template: ` <esos-organisation-location-form (submitForm)="onSubmit($event)"> </esos-organisation-location-form> `,
   imports: [OrganisationLocationFormComponent],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OrganisationLocationContainerComponent {
@@ -25,9 +24,9 @@ export class OrganisationLocationContainerComponent {
       if (formGroup.dirty) {
         const location = formGroup.get('location').value;
         this.organisationAccountStore.setLocation(location);
-        this.router.navigate(['../summary'], { relativeTo: this.route });
+        this.router.navigate(['../phase-3'], { relativeTo: this.route });
       } else {
-        this.router.navigate(['../summary'], { relativeTo: this.route });
+        this.router.navigate(['../phase-3'], { relativeTo: this.route });
       }
     }
   }

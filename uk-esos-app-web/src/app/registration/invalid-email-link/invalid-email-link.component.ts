@@ -24,6 +24,7 @@ import { AuthService } from '../../core/services/auth.service';
     </p>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class InvalidEmailLinkComponent implements OnInit {
   errorCode: string;

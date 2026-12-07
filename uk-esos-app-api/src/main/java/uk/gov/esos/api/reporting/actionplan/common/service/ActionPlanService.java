@@ -9,7 +9,7 @@ import uk.gov.esos.api.reporting.actionplan.common.domain.ActionPlanSubmitParams
 import uk.gov.esos.api.reporting.actionplan.common.repository.ActionPlanRepository;
 import uk.gov.esos.api.reporting.actionplan.common.util.ActionPlanIdentifierGenerator;
 import uk.gov.esos.api.reporting.actionplan.common.validation.ActionPlanValidatorService;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 
 @Service
 @RequiredArgsConstructor

@@ -9,7 +9,6 @@ import { ButtonDirective } from 'govuk-components';
 
 @Component({
   selector: 'esos-notification-submit-action',
-  standalone: true,
   imports: [ButtonDirective, PageHeadingComponent],
   template: `
     <esos-page-heading size="xl"> Submit to regulator </esos-page-heading>
@@ -29,7 +28,10 @@ import { ButtonDirective } from 'govuk-components';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NotificationSubmitActionComponent {
-  constructor(private readonly service: TaskService<NotificationTaskPayload>, readonly route: ActivatedRoute) {}
+  constructor(
+    private readonly service: TaskService<NotificationTaskPayload>,
+    readonly route: ActivatedRoute,
+  ) {}
 
   submit() {
     this.service.submit({

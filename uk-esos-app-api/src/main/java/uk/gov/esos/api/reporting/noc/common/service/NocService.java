@@ -3,7 +3,7 @@ package uk.gov.esos.api.reporting.noc.common.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.reporting.noc.common.domain.NocContainer;
 import uk.gov.esos.api.reporting.noc.common.domain.NocEntity;
 import uk.gov.esos.api.reporting.noc.common.domain.NocSubmitParams;
@@ -24,7 +24,7 @@ public class NocService {
         Long accountId = nocSubmitParams.getAccountId();
         Phase phase = nocContainer.getPhase();
 
-        nocValidatorService.validate(nocContainer);
+        nocValidatorService.validate(nocContainer, accountId);
 
         NocEntity nocEntity = NocEntity.builder()
             .id(NocIdentifierGenerator.generate(accountId, phase))

@@ -19,6 +19,6 @@ public class AccountOpeningDecisionPayload {
     private Decision decision;
 
     @NotBlank(message = "{accountOpeningDecision.reason.notEmpty}")
-    @Size(max = 255, message = "{accountOpeningDecision.reason.typeMismatch}")
+    @Size(max = 10000, message = "{accountOpeningDecision.reason.typeMismatch}")
     private String reason;
 }

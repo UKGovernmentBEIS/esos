@@ -24,7 +24,6 @@ import { TextInputComponent } from 'govuk-components';
 
 @Component({
   selector: 'esos-total-energy-consumption-breakdown',
-  standalone: true,
   imports: [ReactiveFormsModule, TextInputComponent, WizardStepComponent],
   templateUrl: './organisational-energy-consumption.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

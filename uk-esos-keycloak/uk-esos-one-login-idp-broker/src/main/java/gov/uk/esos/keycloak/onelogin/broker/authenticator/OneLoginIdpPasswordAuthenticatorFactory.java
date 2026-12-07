@@ -5,7 +5,6 @@ import org.keycloak.models.KeycloakSession;
 
 public class OneLoginIdpPasswordAuthenticatorFactory implements BaseOneLoginIdpAuthenticatorFactory {
     public static final String PROVIDER_ID = "ol-idp-password-form";
-    private static final OneLoginIdpPasswordAuthenticator SINGLETON = new OneLoginIdpPasswordAuthenticator();
 
     @Override
     public String getDisplayType() {
@@ -19,7 +18,7 @@ public class OneLoginIdpPasswordAuthenticatorFactory implements BaseOneLoginIdpA
 
     @Override
     public Authenticator create(KeycloakSession session) {
-        return SINGLETON;
+        return new OneLoginIdpPasswordAuthenticator(session);
     }
 
     @Override

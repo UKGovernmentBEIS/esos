@@ -31,13 +31,14 @@ describe('NotifyOperatorComponent', () => {
   let tasksService: MockType<TasksService>;
 
   @Component({
+    standalone: false,
     template: `
       <esos-notify-operator
         [taskId]="237"
         [accountId]="1"
         [pendingRfi]="false"
         [pendingRde]="true"
-        [confirmationMessage]="'Surrender completed'"
+        confirmationMessage="Surrender completed"
       ></esos-notify-operator>
     `,
   })

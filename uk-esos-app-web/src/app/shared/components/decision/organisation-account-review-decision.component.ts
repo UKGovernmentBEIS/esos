@@ -14,7 +14,6 @@ import { UserFullNamePipe } from '../../pipes/user-full-name.pipe';
   selector: 'esos-organisation-account-review-decision',
   templateUrl: './organisation-account-review-decision.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
   providers: [UserFullNamePipe],
   imports: [SharedModule, PendingButtonDirective],
 })

@@ -19,7 +19,7 @@ export interface ReviewOrganisationDetails {
   city: string;
   county?: string;
   postcode: string;
-  type: 'SIC' | 'OTHER';
+  type: 'SIC' | 'OTHER' | 'INV_SIC';
   otherTypeName?: string;
   codes: Array<string>;
 }

@@ -17,7 +17,6 @@ import { TermsDTO, UsersService } from 'esos-api';
 
 @Component({
   selector: 'esos-terms-and-conditions',
-  standalone: true,
   templateUrl: './terms-and-conditions.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DestroySubject],

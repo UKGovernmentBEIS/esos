@@ -11,6 +11,7 @@ import uk.gov.esos.api.account.organisation.domain.OrganisationAccount;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccountStatus;
 import uk.gov.esos.api.account.organisation.domain.dto.OrganisationAccountDTO;
 import uk.gov.esos.api.account.organisation.domain.transform.ClassificationCodesMapper;
+import uk.gov.esos.api.account.organisation.domain.transform.QualificationStatusesMapper;
 import uk.gov.esos.api.account.organisation.repository.OrganisationAccountRepository;
 import uk.gov.esos.api.account.organisation.transform.OrganisationAccountMapper;
 import uk.gov.esos.api.account.organisation.utils.AccountOrganisationIdGenerator;
@@ -24,8 +25,10 @@ public class OrganisationAccountCreateService {
     private final OrganisationAccountValidationService organisationAccountValidationService;
     private final OrganisationAccountRepository organisationAccountRepository;
     private static final OrganisationAccountMapper organisationAccountMapper = Mappers.getMapper(OrganisationAccountMapper.class);
+    private static final QualificationStatusesMapper qualificationStatusesMapper = Mappers.getMapper(QualificationStatusesMapper.class);
 
     public OrganisationAccountDTO createOrganisationAccount(@Valid OrganisationAccountDTO creationDTO) {
+        organisationAccountValidationService.validateSicCodes(creationDTO.getCodes());
         organisationAccountValidationService.validateActiveAccountRegistrationNumberExistence(creationDTO.getRegistrationNumber());
 
         Long accountId = organisationAccountRepository.generateId();
@@ -34,7 +37,11 @@ public class OrganisationAccountCreateService {
         OrganisationAccount account =
             organisationAccountMapper.toOrganisationAccount(creationDTO, accountId,organisationId, AccountType.ORGANISATION, OrganisationAccountStatus.AWAITING_APPROVAL);
         account.setClassificationCodes(ClassificationCodesMapper.toClassificationCodeList(creationDTO.getCodes(), account));
+        account.setQualificationStatuses(qualificationStatusesMapper.toQualificationStatusList(creationDTO.getQualificationStatuses(), account));
 
-        return organisationAccountMapper.toOrganisationAccountDTO(organisationAccountRepository.save(account));
+        OrganisationAccount savedAccount = organisationAccountRepository.save(account);
+        OrganisationAccountDTO response = organisationAccountMapper.toOrganisationAccountDTO(savedAccount);
+        response.setQualificationStatuses(qualificationStatusesMapper.toQualificationStatusDTOList(savedAccount.getQualificationStatuses()));
+        return response;
     }
 }

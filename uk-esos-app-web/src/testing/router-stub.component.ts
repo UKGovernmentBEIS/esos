@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 
 @Component({
+  standalone: false,
   selector: 'esos-router-stub',
   template: '',
   changeDetection: ChangeDetectionStrategy.OnPush,

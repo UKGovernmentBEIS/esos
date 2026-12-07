@@ -7,7 +7,6 @@ import { ActivityCodesGuidanceTemplateComponent } from '@shared/components/activ
 import { ActivityCodesInputComponent } from '@shared/components/activity-codes-input/activity-codes-input.component';
 import { SharedModule } from '@shared/shared.module';
 import { responsibleUndertakingMap } from '@shared/subtask-list-maps/subtask-list-maps';
-import { SummaryHeaderComponent } from '@shared/summary-header/summary-header.component';
 import { WizardStepComponent } from '@shared/wizard/wizard-step.component';
 import { NotificationTaskPayload } from '@tasks/notification/notification.types';
 import {
@@ -21,8 +20,7 @@ import { organisationDetailsFormProvider } from './organisation-details-form.pro
 
 @Component({
   selector: 'esos-organisation-details',
-  standalone: true,
-  imports: [WizardStepComponent, SharedModule, SummaryHeaderComponent, ActivityCodesInputComponent, ActivityCodesGuidanceTemplateComponent],
+  imports: [WizardStepComponent, SharedModule, ActivityCodesInputComponent, ActivityCodesGuidanceTemplateComponent],
   templateUrl: './organisation-details.component.html',
   providers: [organisationDetailsFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,

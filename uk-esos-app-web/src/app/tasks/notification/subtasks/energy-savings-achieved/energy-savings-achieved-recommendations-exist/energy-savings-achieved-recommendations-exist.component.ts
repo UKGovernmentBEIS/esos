@@ -17,7 +17,6 @@ import { energySavingsAchievedRecommendationsExistFormProvider } from './energy-
 @Component({
   selector: 'esos-energy-savings-achieved-recommendations-exist',
   templateUrl: './energy-savings-achieved-recommendations-exist.component.html',
-  standalone: true,
   imports: [GovukComponentsModule, ReactiveFormsModule, SkipQuestionPipe, WizardStepComponent],
   providers: [energySavingsAchievedRecommendationsExistFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,

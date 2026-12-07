@@ -13,6 +13,7 @@ import { UsersTableItem } from './users-table-item';
 @Directive({
   selector: 'govuk-table[esosUsersTable]',
   providers: [UserFullNamePipe, DestroySubject],
+  standalone: false,
 })
 export class UsersTableDirective implements OnInit {
   @Input() users: Observable<UsersTableItem[]>;
@@ -86,8 +87,8 @@ export class UsersTableDirective implements OnInit {
           return !a.value.authorityCreationDate
             ? 1
             : !b.value.authorityCreationDate
-            ? -1
-            : new Date(a.value.authorityCreationDate).valueOf() - new Date(b.value.authorityCreationDate).valueOf();
+              ? -1
+              : new Date(a.value.authorityCreationDate).valueOf() - new Date(b.value.authorityCreationDate).valueOf();
       }
     };
   }

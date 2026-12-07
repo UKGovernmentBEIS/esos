@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { QualificationStatusDTO } from './qualificationStatusDTO';
 import { RequestCreateActionPayload } from './requestCreateActionPayload';
 
 export interface OrganisationAccountOpeningSubmitApplicationCreateActionPayload extends RequestCreateActionPayload {
@@ -20,7 +21,8 @@ export interface OrganisationAccountOpeningSubmitApplicationCreateActionPayload 
   city: string;
   county?: string;
   postcode: string;
-  type: 'SIC' | 'OTHER';
+  type: 'SIC' | 'OTHER' | 'INV_SIC';
   otherTypeName?: string;
   codes: Array<string>;
+  qualificationStatuses: Array<QualificationStatusDTO>;
 }

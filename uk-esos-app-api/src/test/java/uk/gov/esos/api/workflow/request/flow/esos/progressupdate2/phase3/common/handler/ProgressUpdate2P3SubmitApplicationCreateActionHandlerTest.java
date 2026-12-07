@@ -6,7 +6,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import uk.gov.esos.api.authorization.core.domain.AppUser;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.workflow.request.StartProcessRequestService;
 import uk.gov.esos.api.workflow.request.core.domain.Request;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestCreateActionType;
@@ -14,9 +14,9 @@ import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestMetadataT
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestPayloadType;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestType;
 import uk.gov.esos.api.workflow.request.flow.common.domain.dto.RequestParams;
+import uk.gov.esos.api.workflow.request.flow.esos.progressupdate2.common.domain.ProgressUpdate2RequestCreateActionPayload;
 import uk.gov.esos.api.workflow.request.flow.esos.progressupdate2.phase3.common.domain.ProgressUpdate2P3RequestMetadata;
 import uk.gov.esos.api.workflow.request.flow.esos.progressupdate2.phase3.common.domain.ProgressUpdate2P3RequestPayload;
-import uk.gov.esos.api.workflow.request.flow.esos.progressupdate2.phase3.common.domain.ProgressUpdate2RequestCreateActionPayload;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.times;
@@ -69,5 +69,4 @@ class ProgressUpdate2P3SubmitApplicationCreateActionHandlerTest {
     void getType() {
         assertThat(handler.getType()).isEqualTo(RequestCreateActionType.PROGRESS_UPDATE_2_P3);
     }
-
 }

@@ -15,7 +15,7 @@ import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestActionTyp
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestCreateActionType;
 import uk.gov.esos.api.workflow.request.core.service.OrganisationAccountDetailsQueryService;
 import uk.gov.esos.api.workflow.request.core.service.RequestService;
-import uk.gov.esos.api.workflow.request.flow.common.actionhandler.RequestCreateActionHandler;
+import uk.gov.esos.api.workflow.request.flow.common.actionhandler.RequestAccountCreateActionHandler;
 import uk.gov.esos.api.workflow.request.flow.common.constants.BpmnProcessConstants;
 import uk.gov.esos.api.workflow.request.flow.common.domain.dto.RequestParams;
 import uk.gov.esos.api.workflow.request.flow.esos.accountorganisationopening.submit.domain.OrganisationAccountOpeningSubmitApplicationCreateActionPayload;
@@ -27,7 +27,7 @@ import static uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestTy
 
 @Component
 @RequiredArgsConstructor
-public class OrganisationAccountOpeningSubmitApplicationCreateActionHandler implements RequestCreateActionHandler<OrganisationAccountOpeningSubmitApplicationCreateActionPayload> {
+public class OrganisationAccountOpeningSubmitApplicationCreateActionHandler implements RequestAccountCreateActionHandler<OrganisationAccountOpeningSubmitApplicationCreateActionPayload> {
 
     private final StartProcessRequestService startProcessRequestService;
     private final RequestService requestService;

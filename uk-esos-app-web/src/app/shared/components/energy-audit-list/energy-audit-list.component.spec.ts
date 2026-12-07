@@ -1,5 +1,5 @@
 import { computed } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 
@@ -66,12 +66,14 @@ describe('EnergyAuditListComponent', () => {
     expect(headingElement.nativeElement.textContent).toBe('Energy audits added');
   });
 
-  it('should display the table with values', () => {
-    const cells = Array.from(page.organisationsTable.querySelectorAll('td'));
+  it('should display the table with values', waitForAsync(() => {
+    fixture.whenStable().then(() => {
+      const cells = Array.from(page.organisationsTable.querySelectorAll('td'));
 
-    expect(cells.map((cell) => cell.textContent.trim())).toEqual([
-      ...['1', 'desc1', '5', '10', 'reason1', ''],
-      ...['2', 'desc2', '999', '999', 'reason2', ''],
-    ]);
-  });
+      expect(cells.map((cell) => cell.textContent.trim())).toEqual([
+        ...['1', 'desc1', '5', '10', 'reason1', ''],
+        ...['2', 'desc2', '999', '999', 'reason2', ''],
+      ]);
+    });
+  }));
 });

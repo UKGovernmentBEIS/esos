@@ -15,7 +15,6 @@ import { energyConsumptionProfilingFormProvider } from './energy-consumption-pro
 
 @Component({
   selector: 'esos-energy-consumption-profiling',
-  standalone: true,
   imports: [SharedModule, WizardStepComponent, NotApplicablePipe],
   templateUrl: './energy-consumption-profiling.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

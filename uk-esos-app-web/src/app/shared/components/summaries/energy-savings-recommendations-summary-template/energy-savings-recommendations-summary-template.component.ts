@@ -1,4 +1,4 @@
-import { NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
+import { NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { Params, RouterLink } from '@angular/router';
 
@@ -22,7 +22,6 @@ import { EnergySavingsRecommendations } from 'esos-api';
 @Component({
   selector: 'esos-energy-savings-recommendations-summary-template',
   templateUrl: './energy-savings-recommendations-summary-template.component.html',
-  standalone: true,
   imports: [
     SummaryListComponent,
     SummaryListRowDirective,
@@ -33,9 +32,6 @@ import { EnergySavingsRecommendations } from 'esos-api';
     SummaryListColumnValueDirective,
     SummaryListColumnActionsDirective,
     NgIf,
-    NgSwitch,
-    NgSwitchCase,
-    NgSwitchDefault,
     RouterLink,
     SkipQuestionPipe,
     NoDataEnteredPipe,

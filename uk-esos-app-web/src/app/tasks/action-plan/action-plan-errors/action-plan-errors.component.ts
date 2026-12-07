@@ -8,7 +8,6 @@ import { ActionPlanErrorService } from './action-plan-errors.service';
 
 @Component({
   selector: 'esos-action-plan-error',
-  standalone: true,
   imports: [ActionPlanSubmitActionComponent, RouterLink],
   templateUrl: './action-plan-errors.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

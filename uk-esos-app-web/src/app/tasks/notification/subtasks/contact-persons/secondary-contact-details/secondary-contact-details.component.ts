@@ -15,7 +15,6 @@ import { secondaryContactDetailsFormProvider } from './secondary-contact-details
 
 @Component({
   selector: 'esos-contact-persons-secondary-details',
-  standalone: true,
   imports: [SharedModule, WizardStepComponent],
   templateUrl: './secondary-contact-details.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

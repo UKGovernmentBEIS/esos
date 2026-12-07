@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
 
-import { DetailsComponent, GovukTableColumn, LinkDirective, TableComponent } from 'govuk-components';
+import { DetailsComponent, GovukTableColumn, TableComponent } from 'govuk-components';
 
 /* eslint-disable @angular-eslint/prefer-on-push-component-change-detection */
 @Component({
   selector: 'esos-activity-codes-guidance-template',
-  standalone: true,
-  imports: [LinkDirective, DetailsComponent, TableComponent],
+  imports: [DetailsComponent, TableComponent],
   templateUrl: './activity-codes-guidance-template.component.html',
 })
 export class ActivityCodesGuidanceTemplateComponent {

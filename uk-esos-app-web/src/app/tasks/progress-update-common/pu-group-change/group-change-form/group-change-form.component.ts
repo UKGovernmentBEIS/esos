@@ -21,7 +21,6 @@ import { PU_GROUP_CHANGE_FORM_CONTENT } from './group-change-form-content';
 
 @Component({
   selector: 'esos-group-change-form',
-  standalone: true,
   imports: [ReactiveFormsModule, WizardStepComponent, SharedModule],
   templateUrl: './group-change-form.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

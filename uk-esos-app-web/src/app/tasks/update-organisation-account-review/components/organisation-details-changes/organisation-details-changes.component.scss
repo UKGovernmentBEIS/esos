@@ -1,0 +1,10 @@
+.esos-changes-table {
+  table-layout: fixed;
+  word-wrap: break-word;
+}
+
+.esos-changes-table__cell--changed {
+  padding-left: 10px;
+  background-color: #fff7bf;
+  border-left: 5px solid #ffdd00;
+}

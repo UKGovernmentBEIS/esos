@@ -9,6 +9,7 @@ import { SelectComponent } from 'govuk-components';
 
 @Directive({
   selector: 'govuk-select[esosCountries],[govuk-select][esosCountries]',
+  standalone: false,
 })
 export class CountriesDirective implements OnInit {
   constructor(

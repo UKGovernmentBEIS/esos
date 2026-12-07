@@ -19,7 +19,6 @@ import { EnergyIntensityRatioTableSummaryTemplateComponent } from '../energy-int
 
 @Component({
   selector: 'esos-energy-consumption-summary-page',
-  standalone: true,
   imports: [
     SummaryListComponent,
     SummaryListColumnDirective,

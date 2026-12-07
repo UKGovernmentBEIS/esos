@@ -16,6 +16,7 @@ import { UserRegistrationStore } from '../store/user-registration.store';
   templateUrl: './contact-details.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DestroySubject],
+  standalone: false,
 })
 export class ContactDetailsComponent implements OnInit {
   isSummaryDisplayed = false;

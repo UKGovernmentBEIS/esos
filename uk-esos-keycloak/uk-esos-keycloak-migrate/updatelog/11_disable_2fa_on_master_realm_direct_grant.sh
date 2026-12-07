@@ -13,7 +13,7 @@ UPDATE_REALM_URL="$BASE_URL/admin/realms/"
 KEYCLOAK_ADMIN_ACCESS_TOKEN=$(getKeycloakAdminAccessToken)
 
 #Get list of direct grant executions
-GET_DIRECT_GRANT_EXECUTIONS=$(curl -s -L -X GET "$UPDATE_REALM_URL"/master/authentication/flows/direct%20grant/executions \
+GET_DIRECT_GRANT_EXECUTIONS=$(curl -s -L -X GET "${UPDATE_REALM_URL}"master/authentication/flows/direct%20grant/executions \
 -H 'Content-Type: application/json' \
 -H "Authorization: Bearer $KEYCLOAK_ADMIN_ACCESS_TOKEN")
 
@@ -21,7 +21,7 @@ GET_DIRECT_GRANT_EXECUTIONS=$(curl -s -L -X GET "$UPDATE_REALM_URL"/master/authe
 DIRECT_GRANT_CONDITIONAL_OTP=$(echo "$GET_DIRECT_GRANT_EXECUTIONS" | jq -r '.[] | select(.displayName=="Direct Grant - Conditional OTP") | .requirement = "DISABLED"')
 
 #Update conditional OTP direct grant flow execution
-UPDATE_DIRECT_GRANT_EXECUTION=$(curl -s -L -X PUT "$UPDATE_REALM_URL"/master/authentication/flows/direct%20grant/executions \
+UPDATE_DIRECT_GRANT_EXECUTION=$(curl -s -L -X PUT "${UPDATE_REALM_URL}"master/authentication/flows/direct%20grant/executions \
 -H 'Content-Type: application/json' \
 -H "Authorization: Bearer $KEYCLOAK_ADMIN_ACCESS_TOKEN" \
 --data-raw "$DIRECT_GRANT_CONDITIONAL_OTP")

@@ -9,6 +9,7 @@ import { TextInputComponent } from 'govuk-components';
 @Directive({
   selector: 'govuk-text-input[esosAsyncValidationField],[govuk-text-input][esosAsyncValidationField]',
   providers: [DestroySubject],
+  standalone: false,
 })
 export class AsyncValidationFieldDirective implements OnInit {
   constructor(

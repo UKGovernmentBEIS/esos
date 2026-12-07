@@ -28,7 +28,6 @@ type ViewModel = {
 
 @Component({
   selector: 'esos-reporting-obligation-summary',
-  standalone: true,
   imports: [NgIf, ButtonDirective, ReportingObligationSummaryPageComponent, PageHeadingComponent],
   templateUrl: './reporting-obligation-summary.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -35,6 +35,14 @@ export class ActionTypeToBreadcrumbPipe implements PipeTransform {
       case 'PROGRESS_UPDATE_2_P3_APPLICATION_SUBMITTED':
         return 'Progress update 2 submitted';
 
+      case 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_SUBMITTED':
+        return 'Change submitted';
+
+      case 'ORGANISATION_ACCOUNT_UPDATE_APPROVED':
+        return 'Change approved';
+      case 'ORGANISATION_ACCOUNT_UPDATE_REJECTED':
+        return 'Change rejected';
+
       case 'ACCOUNT_CLOSURE_APPLICATION_SUBMITTED':
         return submitter ? `Account closed by ${submitter}` : 'Account closed';
 

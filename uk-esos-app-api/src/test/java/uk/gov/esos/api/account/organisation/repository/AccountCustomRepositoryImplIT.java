@@ -1,11 +1,14 @@
 package uk.gov.esos.api.account.organisation.repository;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import uk.gov.esos.api.account.domain.Account;
 import uk.gov.esos.api.account.organisation.domain.ClassificationCode;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccount;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccountStatus;
+import uk.gov.esos.api.common.domain.Phase;
+import uk.gov.esos.api.account.organisation.domain.QualificationStatus;
 import uk.gov.esos.api.account.service.AbstractAccountCustomRepositoryIT;
 import uk.gov.esos.api.common.domain.ClassificationType;
 import uk.gov.esos.api.common.domain.CountyAddress;
@@ -31,13 +34,17 @@ public class AccountCustomRepositoryImplIT extends AbstractAccountCustomReposito
                 .build())
 			.location(location)
             .build();
-    	
+
     	account.setClassificationCodes(List.of(ClassificationCode.builder()
         		.account(account)
         		.type(ClassificationType.SIC)
         		.code("sicCode")
         		.build()));
-    	
+
+    	account.setQualificationStatuses(new ArrayList<>(List.of(
+    			QualificationStatus.builder().account(account).phase(Phase.PHASE_3).qualified(true).build(),
+    			QualificationStatus.builder().account(account).phase(Phase.PHASE_4).qualified(true).build())));
+
     	return account;
     }
 }

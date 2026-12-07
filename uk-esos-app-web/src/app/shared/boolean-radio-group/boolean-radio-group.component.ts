@@ -24,7 +24,6 @@ import { existingControlContainer } from '../providers/control-container.factory
   templateUrl: './boolean-radio-group.component.html',
   providers: [existingControlContainer],
   viewProviders: [existingControlContainer],
-  standalone: true,
   imports: [GovukComponentsModule, ReactiveFormsModule, AsyncPipe],
 })
 export class BooleanRadioGroupComponent implements AfterContentInit, AfterViewInit, OnInit {

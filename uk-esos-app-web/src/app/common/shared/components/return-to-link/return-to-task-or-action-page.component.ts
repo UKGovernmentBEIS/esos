@@ -9,7 +9,6 @@ import { ITEM_TYPE_TO_RETURN_TEXT_MAPPER, selectType, TYPE_AWARE_STORE } from '.
 
 @Component({
   selector: 'esos-return-to-task-or-action-page',
-  standalone: true,
   imports: [RouterLinkWithHref, GovukComponentsModule],
   template: `<a govukLink [routerLink]="returnToUrl()"> Return to: {{ returnToText() }} </a> `,
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -19,7 +19,6 @@ import { TextInputComponent } from 'govuk-components';
 
 @Component({
   selector: 'esos-total-energy-consumption-reduction',
-  standalone: true,
   imports: [TextInputComponent, WizardStepComponent, ReactiveFormsModule],
   templateUrl: './total-energy-consumption-reduction.component.html',
   providers: [totalEnergyConsumptionReductionFormProvider],

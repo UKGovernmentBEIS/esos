@@ -29,6 +29,6 @@
 
   <div class="govuk-button-group">
     <button type="button" govukSecondaryButton (click)="fileInput.click()">Choose file</button>
-    <p class="govuk-body" *ngIf="this.uploadedFile">{{ this.uploadedFile?.name }}</p>
+    <p class="govuk-body" *ngIf="uploadedFile">{{ uploadedFile?.name }}</p>
   </div>
 </esos-csv-wizard-step>

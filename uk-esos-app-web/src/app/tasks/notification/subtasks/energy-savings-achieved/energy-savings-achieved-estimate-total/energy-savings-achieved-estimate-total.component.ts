@@ -16,7 +16,6 @@ import { energySavingsAchievedEstimateTotalFormProvider } from './energy-savings
 @Component({
   selector: 'esos-energy-savings-achieved-estimate-total',
   templateUrl: './energy-savings-achieved-estimate-total.component.html',
-  standalone: true,
   imports: [GovukComponentsModule, ReactiveFormsModule, WizardStepComponent],
   providers: [energySavingsAchievedEstimateTotalFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,

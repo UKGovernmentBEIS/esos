@@ -1,16 +1,21 @@
-import { Injectable } from '@angular/core';
+import { effect, inject, Injectable } from '@angular/core';
 
-import { BehaviorSubject, EMPTY, filter, map, switchMap, tap, timer } from 'rxjs';
+import { BehaviorSubject, EMPTY, switchMap, tap, timer } from 'rxjs';
 
 import { AuthService } from '@core/services/auth.service';
-import { KeycloakEventType, KeycloakService } from 'keycloak-angular';
+import { KEYCLOAK_EVENT_SIGNAL, KeycloakEventType } from 'keycloak-angular';
+import Keycloak from 'keycloak-js';
 
 import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class TimeoutBannerService {
+  private readonly keycloak = inject(Keycloak);
+  private readonly keycloakEvent = inject(KEYCLOAK_EVENT_SIGNAL);
+  private readonly authService = inject(AuthService);
+
   private get refreshTokenParsed() {
-    return this.keycloak.getKeycloakInstance()?.refreshTokenParsed;
+    return this.keycloak.refreshTokenParsed;
   }
 
   private get refreshTokenParsedExp() {
@@ -33,28 +38,24 @@ export class TimeoutBannerService {
   countDownTime$ = new BehaviorSubject<number>(this.calculateCountdownTime());
   private initialRefreshTokenExpOffset = this.refreshTokenExpOffset;
 
-  constructor(private readonly keycloak: KeycloakService, private readonly authService: AuthService) {
-    this.keycloak.keycloakEvents$
-      .pipe(
-        map((event) => event?.type),
-        filter((eventType) =>
-          [KeycloakEventType.OnAuthRefreshSuccess, KeycloakEventType.OnAuthLogout].includes(eventType),
-        ),
-      )
-      .subscribe((eventType) => {
-        switch (eventType) {
-          case KeycloakEventType.OnAuthRefreshSuccess:
-            this.countDownTime$.next(this.calculateCountdownTime());
+  constructor() {
+    effect(() => {
+      const event = this.keycloakEvent();
+      if (!event) return;
 
-            if (this.refreshTokenExpOffset < this.initialRefreshTokenExpOffset) {
-              this.timeExtensionAllowed$.next(false);
-            }
-            break;
-          case KeycloakEventType.OnAuthLogout:
-            this.idleLogout();
-            break;
-        }
-      });
+      switch (event.type) {
+        case KeycloakEventType.AuthRefreshSuccess:
+          this.countDownTime$.next(this.calculateCountdownTime());
+
+          if (this.refreshTokenExpOffset < this.initialRefreshTokenExpOffset) {
+            this.timeExtensionAllowed$.next(false);
+          }
+          break;
+        case KeycloakEventType.AuthLogout:
+          this.idleLogout();
+          break;
+      }
+    });
 
     this.countDownTime$
       .pipe(
@@ -81,9 +82,7 @@ export class TimeoutBannerService {
   }
 
   extendSession() {
-    if (this.keycloak.getKeycloakInstance()) {
-      this.keycloak.updateToken(-1).then(() => this.isVisible$.next(false));
-    }
+    this.keycloak.updateToken(-1).then(() => this.isVisible$.next(false));
   }
 
   signOut() {
@@ -93,7 +92,7 @@ export class TimeoutBannerService {
 
   private idleLogout() {
     const idleTime = this.refreshTokenParsedExp - this.refreshTokenParsedIat;
-    this.keycloak.logout(location.origin + '/timed-out?idle=' + idleTime);
+    this.authService.logout('/timed-out?idle=' + idleTime);
   }
 
   private calculateCountdownTime(): number {

@@ -11,6 +11,7 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import uk.gov.esos.api.AbstractContainerBaseTest;
 import uk.gov.esos.api.competentauthority.CompetentAuthorityEnum;
+import uk.gov.esos.api.workflow.WorkflowEngineType;
 import uk.gov.esos.api.workflow.request.core.domain.Request;
 import uk.gov.esos.api.workflow.request.core.domain.RequestTask;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestStatus;
@@ -179,6 +180,7 @@ class RequestTaskRepositoryIT extends AbstractContainerBaseTest {
 		Request request =
 			Request.builder()
 				.id(RandomStringUtils.random(5))
+				.engine(WorkflowEngineType.CAMUNDA)
 				.type(type)
 				.status(status)
 				.competentAuthority(ca)

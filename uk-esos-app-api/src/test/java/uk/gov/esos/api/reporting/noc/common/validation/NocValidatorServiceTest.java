@@ -10,7 +10,7 @@ import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 import uk.gov.esos.api.common.exception.BusinessException;
 import uk.gov.esos.api.common.exception.ErrorCode;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.reporting.noc.common.domain.NocContainer;
 
 import java.util.ArrayList;
@@ -42,36 +42,38 @@ class NocValidatorServiceTest {
     @Test
     void validate() {
         Phase phase = Phase.PHASE_3;
+        Long accountId = 123L;
         NocContainer nocContainer = Mockito.mock(NocContainer.class);
 
         when(nocContainer.getPhase()).thenReturn(phase);
         when(testNocPhaseValidatorService.getPhase()).thenReturn(phase);
 
-        nocValidatorService.validate(nocContainer);
+        nocValidatorService.validate(nocContainer, accountId);
 
         verify(testNocPhaseValidatorService, times(1)).getPhase();
-        verify(testNocPhaseValidatorService, times(1)).validate(nocContainer);
+        verify(testNocPhaseValidatorService, times(1)).validate(nocContainer, accountId);
     }
 
     @Test
     void validate_no_validator_found() {
         Phase phase = Phase.PHASE_3;
+        Long accountId = 123L;
         NocContainer nocContainer = Mockito.mock(NocContainer.class);
 
         when(nocContainer.getPhase()).thenReturn(phase);
         when(testNocPhaseValidatorService.getPhase()).thenReturn(null);
 
-        BusinessException be = assertThrows(BusinessException.class, () -> nocValidatorService.validate(nocContainer));
+        BusinessException be = assertThrows(BusinessException.class, () -> nocValidatorService.validate(nocContainer, accountId));
 
         assertThat(be.getErrorCode()).isEqualTo(ErrorCode.RESOURCE_NOT_FOUND);
         verify(testNocPhaseValidatorService, times(1)).getPhase();
-        verify(testNocPhaseValidatorService, never()).validate(nocContainer);
+        verify(testNocPhaseValidatorService, never()).validate(nocContainer, accountId);
     }
 
     private static class TestNocPhaseValidatorService implements NocPhaseValidatorService<NocContainer> {
 
         @Override
-        public void validate(NocContainer nocContainer) {
+        public void validate(NocContainer nocContainer, Long accountId) {
         }
 
         @Override

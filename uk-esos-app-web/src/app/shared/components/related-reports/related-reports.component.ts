@@ -12,7 +12,6 @@ import { PrintComponent } from '../print/print.component';
 
 @Component({
   selector: 'esos-related-reports',
-  standalone: true,
   template: `
     <esos-related-content header="Related actions">
       <ul class="govuk-list govuk-!-font-size-16">

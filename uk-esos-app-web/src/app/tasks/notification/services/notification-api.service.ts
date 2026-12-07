@@ -94,6 +94,7 @@ export class NotificationApiService extends TaskApiServiceExtended<NotificationT
             return this.businessErrorService.showError(organisationCompaniesHouseApiUnauthorizedError);
           case 'NOC1001':
           case 'NOC1002':
+          case 'NOC1003':
             return this.notificationErrorService.showError(
               notificationValidationError,
               err.error as NotificationErrorData,

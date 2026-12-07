@@ -14,7 +14,7 @@ describe('PaginationComponent', () => {
   let route: ActivatedRoute;
 
   const getActiveLinks = () => element.querySelectorAll<HTMLAnchorElement>('li a.govuk-pagination__link');
-  const getCurrentLink = () => element.querySelector<HTMLAnchorElement>('li.govuk-pagination__item--current a');
+  const getCurrentLink = () => element.querySelectorAll<HTMLLIElement>('.govuk-pagination__item--current');
   const getPreviousButton = () => element.querySelector<HTMLAnchorElement>('.govuk-pagination__prev a');
   const getNextButton = () => element.querySelector<HTMLAnchorElement>('.govuk-pagination__next a');
   const getEllipsisItems = () => element.querySelectorAll<HTMLLIElement>('li.govuk-pagination__item--ellipses');
@@ -90,7 +90,7 @@ describe('PaginationComponent', () => {
   it('should emit currentPage', async () => {
     const links = getCurrentLink();
     expect(hostComponent.currentPage).toEqual(1);
-    expect(links).toBeFalsy;
+    expect(links?.length).toEqual(0);
 
     hostComponent.count = 36;
     hostComponent.pageSize = 10;

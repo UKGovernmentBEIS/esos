@@ -1,4 +1,4 @@
-import { HTTP_INTERCEPTORS } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptors, withInterceptorsFromDi } from '@angular/common/http';
 import { ApplicationRef, DoBootstrap, ErrorHandler, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { TitleStrategy } from '@angular/router';
@@ -13,7 +13,14 @@ import { AuthService } from '@core/services/auth.service';
 import { GlobalErrorHandlingService } from '@core/services/global-error-handling.service';
 import { SharedModule } from '@shared/shared.module';
 import { provideZxvbnServiceForPSM } from 'angular-password-strength-meter/zxcvbn';
-import { KeycloakAngularModule, KeycloakService } from 'keycloak-angular';
+import {
+  createKeycloakSignal,
+  INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG,
+  includeBearerTokenInterceptor,
+  KEYCLOAK_EVENT_SIGNAL,
+  KeycloakAngularModule,
+} from 'keycloak-angular';
+import Keycloak from 'keycloak-js';
 
 import { ApiModule, Configuration } from 'esos-api';
 
@@ -31,7 +38,9 @@ import { TermsAndConditionsComponent } from './terms-and-conditions/terms-and-co
 import { TimeoutModule } from './timeout/timeout.module';
 import { VersionComponent } from './version/version.component';
 
-const keycloakService = new KeycloakService();
+const keycloakConfig = { ...environment.keycloakConfig };
+const keycloakInstance = new Keycloak(keycloakConfig);
+const keycloakEventSignal = createKeycloakSignal(keycloakInstance);
 
 @NgModule({
   declarations: [AppComponent, CookiesContainerComponent],
@@ -53,9 +62,16 @@ const keycloakService = new KeycloakService();
   ],
   providers: [
     provideZxvbnServiceForPSM(),
+    { provide: Keycloak, useValue: keycloakInstance },
+    { provide: KEYCLOAK_EVENT_SIGNAL, useValue: keycloakEventSignal },
+    provideHttpClient(withInterceptors([includeBearerTokenInterceptor]), withInterceptorsFromDi()),
     {
-      provide: KeycloakService,
-      useValue: keycloakService,
+      provide: INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG,
+      useValue: [
+        {
+          urlPattern: new RegExp('^' + environment.apiOptions.baseUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
+        },
+      ],
     },
     {
       provide: ErrorHandler,
@@ -82,10 +98,10 @@ export class AppModule implements DoBootstrap {
     firstValueFrom(featuresService.initFeatureState())
       .then(async () => {
         try {
-          return await keycloakService.init(environment.keycloakOptions);
+          return await keycloakInstance.init(environment.keycloakInitOptions);
         } catch (error) {
           console.warn('Keycloak first init failed - retrying after replacement with clean url', error);
-          return await keycloakService.init(environment.keycloakOptions);
+          return await keycloakInstance.init(environment.keycloakInitOptions);
         }
       })
       .then(() => firstValueFrom(authService.checkUser()))

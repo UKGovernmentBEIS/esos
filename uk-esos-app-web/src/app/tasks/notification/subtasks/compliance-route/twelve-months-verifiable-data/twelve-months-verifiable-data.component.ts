@@ -14,7 +14,6 @@ import { twelveMonthsVerifiableDataFormProvider } from './twelve-months-verifiab
 
 @Component({
   selector: 'esos-twelve-months-verifiable-data',
-  standalone: true,
   imports: [SharedModule, WizardStepComponent],
   templateUrl: './twelve-months-verifiable-data.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

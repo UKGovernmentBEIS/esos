@@ -13,7 +13,7 @@
 export interface OrganisationDetails {
   name?: string;
   registrationNumber?: string;
-  type: 'SIC' | 'OTHER';
+  type: 'SIC' | 'OTHER' | 'INV_SIC';
   otherTypeName?: string;
   codes: Array<string>;
   line1: string;

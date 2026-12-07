@@ -6,7 +6,6 @@ import { uploadOrganisationAccountsGuard } from '@accounts/upload-organisation-a
 import { PendingRequestGuard } from '@core/guards/pending-request.guard';
 import { NoteFileDownloadComponent } from '@shared/components/note-file-download/note-file-download.component';
 import { FileDownloadComponent } from '@shared/file-download/file-download.component';
-import { ORGANISATION_ACCOUNT_STATE_PROVIDER } from '@shared/providers/organisation-account.state.provider';
 
 import {
   AccountComponent,
@@ -29,9 +28,8 @@ import {
   ProcessActionsComponent,
   ReplaceGuard,
   resolveAccount,
+  WorkflowsAboutPagesComponent,
 } from '.';
-import { UpdateOrganisationAccountStateProvider } from './store/update-organisation-account.state.provider';
-import { UpdateAccountComponent } from './update-account/update-account.component';
 
 const workflowDetailsRoutes: Routes = [
   {
@@ -87,28 +85,6 @@ const routes: Routes = [
           {
             path: 'permit/:permitId/:fileType/:uuid',
             component: FileDownloadComponent,
-          },
-          {
-            path: 'update',
-            providers: [
-              {
-                provide: ORGANISATION_ACCOUNT_STATE_PROVIDER,
-                useClass: UpdateOrganisationAccountStateProvider,
-              },
-            ],
-            data: { breadcrumb: 'Update account details' },
-            title: 'Update account details',
-            children: [
-              {
-                path: '',
-                component: UpdateAccountComponent,
-                canDeactivate: [PendingRequestGuard],
-              },
-              {
-                path: 'details',
-                redirectTo: '',
-              },
-            ],
           },
           {
             path: 'cancel',
@@ -199,6 +175,7 @@ const routes: Routes = [
                 component: DisaggregatedStartComponent,
                 canDeactivate: [PendingRequestGuard],
               },
+              { path: 'workflows-about-page', component: WorkflowsAboutPagesComponent },
             ],
           },
           {

@@ -9,7 +9,6 @@ import { LinkDirective } from 'govuk-components';
 
 @Component({
   selector: 'esos-pu2-submit-confirmation',
-  standalone: true,
   imports: [ConfirmationSharedComponent, LinkDirective, RouterLink],
   template: `
     <esos-confirmation-shared

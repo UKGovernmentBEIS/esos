@@ -11,7 +11,6 @@ import { ButtonDirective } from 'govuk-components';
 
 @Component({
   selector: 'esos-account-closure-submit',
-  standalone: true,
   imports: [ButtonDirective, PageHeadingComponent],
   template: `<div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">

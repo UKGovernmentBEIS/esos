@@ -5,7 +5,6 @@ import { PageHeadingComponent } from '@shared/page-heading/page-heading.componen
 
 @Component({
   selector: 'esos-privacy-notice',
-  standalone: true,
   templateUrl: './privacy-notice.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [PageHeadingComponent, BackToTopComponent],

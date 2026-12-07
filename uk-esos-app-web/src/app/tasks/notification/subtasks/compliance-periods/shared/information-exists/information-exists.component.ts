@@ -1,4 +1,3 @@
-import { NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Inject, OnInit } from '@angular/core';
 import { ReactiveFormsModule, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
@@ -25,9 +24,8 @@ import { COMPLIANCE_PERIOD_SUB_TASK, CompliancePeriod, CompliancePeriodSubtask }
 @Component({
   selector: 'esos-information-exists',
   templateUrl: './information-exists.component.html',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, RadioOptionComponent, WizardStepComponent, RadioComponent, NgIf, SkipQuestionPipe],
+  imports: [ReactiveFormsModule, RadioOptionComponent, WizardStepComponent, RadioComponent, SkipQuestionPipe],
   providers: [informationExistsFormProvider],
 })
 export class InformationExistsComponent implements OnInit {

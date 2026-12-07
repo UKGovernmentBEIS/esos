@@ -16,6 +16,7 @@ import { ResetPasswordStore } from '../store/reset-password.store';
   templateUrl: './reset-password.component.html',
   providers: [passwordFormFactory],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class ResetPasswordComponent implements OnInit {
   isSummaryDisplayed = false;

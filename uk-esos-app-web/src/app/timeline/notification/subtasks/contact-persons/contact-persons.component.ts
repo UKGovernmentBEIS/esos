@@ -14,7 +14,6 @@ interface ViewModel {
 
 @Component({
   selector: 'esos-timeline-contact-persons',
-  standalone: true,
   imports: [PageHeadingComponent, NgIf, ContactPersonsSummaryPageComponent],
   templateUrl: './contact-persons.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

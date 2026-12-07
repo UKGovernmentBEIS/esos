@@ -8,7 +8,6 @@ import { actionPlanApplicationTimelineQuery } from '@timeline/action-plan/+state
 
 @Component({
   selector: 'esos-timeline-energy-efficiency-measures',
-  standalone: true,
   imports: [PageHeadingComponent, EnergyEfficiencyMeasuresSummaryPageComponent],
   templateUrl: './energy-efficiency-measures.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

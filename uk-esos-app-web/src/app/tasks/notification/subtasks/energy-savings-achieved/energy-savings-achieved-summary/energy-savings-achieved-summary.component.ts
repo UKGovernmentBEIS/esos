@@ -1,6 +1,6 @@
 import { NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, Signal } from '@angular/core';
-import { ActivatedRoute, Params, RouterLink } from '@angular/router';
+import { ActivatedRoute, Params } from '@angular/router';
 
 import { TaskService } from '@common/forms/services/task.service';
 import { requestTaskQuery, RequestTaskStore } from '@common/request-task/+state';
@@ -30,8 +30,7 @@ interface ViewModel {
 @Component({
   selector: 'esos-energy-savings-achieved-summary',
   templateUrl: './energy-savings-achieved-summary.component.html',
-  standalone: true,
-  imports: [GovukComponentsModule, NgIf, RouterLink, PageHeadingComponent, EnergySavingsAchievedSummaryPageComponent],
+  imports: [GovukComponentsModule, NgIf, PageHeadingComponent, EnergySavingsAchievedSummaryPageComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class EnergySavingsAchievedSummaryComponent {

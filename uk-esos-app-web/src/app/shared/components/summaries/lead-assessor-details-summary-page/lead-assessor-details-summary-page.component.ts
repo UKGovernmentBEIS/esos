@@ -21,7 +21,6 @@ import { LeadAssessor } from 'esos-api';
 
 @Component({
   selector: 'esos-lead-assessor-details-summary-page',
-  standalone: true,
   imports: [
     InternalExternalPipe,
     LinkDirective,

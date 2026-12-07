@@ -11,7 +11,7 @@ import uk.gov.esos.api.reporting.actionplan.common.domain.ActionPlanSubmitParams
 import uk.gov.esos.api.reporting.actionplan.common.repository.ActionPlanRepository;
 import uk.gov.esos.api.reporting.actionplan.common.validation.ActionPlanValidatorService;
 import uk.gov.esos.api.reporting.actionplan.phase3.domain.ActionPlanP3Container;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;

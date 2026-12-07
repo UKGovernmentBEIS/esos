@@ -3,8 +3,8 @@ import { ActivatedRouteSnapshot, createUrlTreeFromSnapshot, Params, RouterLink }
 
 // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
 @Component({
-  selector: 'govuk-back-link',
   standalone: true,
+  selector: 'govuk-back-link',
   imports: [RouterLink],
   template: ` <a [routerLink]="routerLink" [queryParams]="queryParams" class="govuk-back-link"> Back </a> `,
 })

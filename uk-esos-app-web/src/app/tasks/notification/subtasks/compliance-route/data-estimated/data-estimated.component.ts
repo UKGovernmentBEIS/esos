@@ -15,7 +15,6 @@ import { dataEstimatedFormProvider } from './data-estimated-form.provider';
 
 @Component({
   selector: 'esos-data-estimated',
-  standalone: true,
   imports: [SharedModule, WizardStepComponent],
   templateUrl: './data-estimated.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

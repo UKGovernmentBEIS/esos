@@ -74,7 +74,7 @@ class AccountClosureApplicationSubmitActionHandlerTest {
 
         when(requestTaskService.findTaskById(requestTaskId)).thenReturn(requestTask);
 
-        when(requestQueryService.findInProgressRequestsByAccount(accountId)).thenReturn(List.of(activeRequest));
+        when(requestQueryService.findRequestsByAccountAndStatus(accountId, RequestStatus.IN_PROGRESS)).thenReturn(List.of(activeRequest));
 
         submitActionHandler.process(requestTaskId,
                 RequestTaskActionType.ACCOUNT_CLOSURE_SUBMIT_APPLICATION,
@@ -85,7 +85,7 @@ class AccountClosureApplicationSubmitActionHandlerTest {
 
         verify(workflowService, times(1)).deleteProcessInstance(processInstanceId, reason);
 
-        verify(requestQueryService, times(1)).findInProgressRequestsByAccount(accountId);
+        verify(requestQueryService, times(1)).findRequestsByAccountAndStatus(accountId, RequestStatus.IN_PROGRESS);
 
         verify(requestTaskService, times(1)).findTaskById(requestTaskId);
 

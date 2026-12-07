@@ -9,7 +9,25 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { RequestTaskPayload } from './requestTaskPayload';
+import { AccountClosureApplicationRequestTaskPayload } from './accountClosureApplicationRequestTaskPayload';
+import { ActionPlanP3ApplicationSubmitRequestTaskPayload } from './actionPlanP3ApplicationSubmitRequestTaskPayload';
+import { ActionPlanP4ApplicationSubmitRequestTaskPayload } from './actionPlanP4ApplicationSubmitRequestTaskPayload';
+import { NotificationOfComplianceP3ApplicationEditRequestTaskPayload } from './notificationOfComplianceP3ApplicationEditRequestTaskPayload';
+import { NotificationOfComplianceP3ApplicationSubmitRequestTaskPayload } from './notificationOfComplianceP3ApplicationSubmitRequestTaskPayload';
+import { NotificationOfComplianceP4ApplicationSubmitRequestTaskPayload } from './notificationOfComplianceP4ApplicationSubmitRequestTaskPayload';
+import { OrganisationAccountOpeningApplicationRequestTaskPayload } from './organisationAccountOpeningApplicationRequestTaskPayload';
+import { OrganisationAccountUpdateApplicationRequestTaskPayload } from './organisationAccountUpdateApplicationRequestTaskPayload';
+import { OrganisationAccountUpdateReviewRequestTaskPayload } from './organisationAccountUpdateReviewRequestTaskPayload';
+import { PaymentConfirmRequestTaskPayload } from './paymentConfirmRequestTaskPayload';
+import { PaymentMakeRequestTaskPayload } from './paymentMakeRequestTaskPayload';
+import { PaymentTrackRequestTaskPayload } from './paymentTrackRequestTaskPayload';
+import { ProgressUpdate1P3ApplicationSubmitRequestTaskPayload } from './progressUpdate1P3ApplicationSubmitRequestTaskPayload';
+import { ProgressUpdate1P4ApplicationSubmitRequestTaskPayload } from './progressUpdate1P4ApplicationSubmitRequestTaskPayload';
+import { ProgressUpdate2P3ApplicationSubmitRequestTaskPayload } from './progressUpdate2P3ApplicationSubmitRequestTaskPayload';
+import { ProgressUpdate2P4ApplicationSubmitRequestTaskPayload } from './progressUpdate2P4ApplicationSubmitRequestTaskPayload';
+import { RdeForceDecisionRequestTaskPayload } from './rdeForceDecisionRequestTaskPayload';
+import { RdeResponseRequestTaskPayload } from './rdeResponseRequestTaskPayload';
+import { RfiResponseSubmitRequestTaskPayload } from './rfiResponseSubmitRequestTaskPayload';
 
 export interface RequestTaskDTO {
   id?: number;
@@ -21,8 +39,33 @@ export interface RequestTaskDTO {
     | 'ACTION_PLAN_P3_APPLICATION_SUBMIT'
     | 'ACCOUNT_CLOSURE_SUBMIT'
     | 'PROGRESS_UPDATE_1_P3_APPLICATION_SUBMIT'
-    | 'PROGRESS_UPDATE_2_P3_APPLICATION_SUBMIT';
-  payload?: RequestTaskPayload;
+    | 'PROGRESS_UPDATE_2_P3_APPLICATION_SUBMIT'
+    | 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION'
+    | 'ORGANISATION_ACCOUNT_UPDATE_REVIEW'
+    | 'NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT'
+    | 'ACTION_PLAN_P4_APPLICATION_SUBMIT'
+    | 'PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT'
+    | 'PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT';
+  payload?:
+    | AccountClosureApplicationRequestTaskPayload
+    | ActionPlanP3ApplicationSubmitRequestTaskPayload
+    | ActionPlanP4ApplicationSubmitRequestTaskPayload
+    | NotificationOfComplianceP3ApplicationEditRequestTaskPayload
+    | NotificationOfComplianceP3ApplicationSubmitRequestTaskPayload
+    | NotificationOfComplianceP4ApplicationSubmitRequestTaskPayload
+    | OrganisationAccountOpeningApplicationRequestTaskPayload
+    | OrganisationAccountUpdateApplicationRequestTaskPayload
+    | OrganisationAccountUpdateReviewRequestTaskPayload
+    | PaymentConfirmRequestTaskPayload
+    | PaymentMakeRequestTaskPayload
+    | PaymentTrackRequestTaskPayload
+    | ProgressUpdate1P3ApplicationSubmitRequestTaskPayload
+    | ProgressUpdate1P4ApplicationSubmitRequestTaskPayload
+    | ProgressUpdate2P3ApplicationSubmitRequestTaskPayload
+    | ProgressUpdate2P4ApplicationSubmitRequestTaskPayload
+    | RdeForceDecisionRequestTaskPayload
+    | RdeResponseRequestTaskPayload
+    | RfiResponseSubmitRequestTaskPayload;
   assignable?: boolean;
   assigneeUserId?: string;
   assigneeFullName?: string;

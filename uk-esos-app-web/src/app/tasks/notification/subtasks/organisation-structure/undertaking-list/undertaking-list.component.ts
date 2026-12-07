@@ -19,7 +19,6 @@ import produce from 'immer';
 
 @Component({
   selector: 'esos-undertaking-list',
-  standalone: true,
   imports: [SharedModule, WizardStepComponent, RouterLink],
   templateUrl: './undertaking-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

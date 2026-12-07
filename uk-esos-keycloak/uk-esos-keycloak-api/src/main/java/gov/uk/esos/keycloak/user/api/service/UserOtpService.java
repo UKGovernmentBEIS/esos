@@ -13,6 +13,8 @@ import org.keycloak.models.UserModel;
 import org.keycloak.models.credential.OTPCredentialModel;
 import org.keycloak.services.managers.BruteForceProtector;
 
+import java.util.Set;
+
 public class UserOtpService {
 
     private final KeycloakSession session;
@@ -24,7 +26,13 @@ public class UserOtpService {
         this.userSessionService = userSessionService;
     }
 
-    public void validateUserOtp(UserOtpValidationDTO userOtpValidationDTO) {
+    /**
+     * Validates the OTP and records the attempt for brute force protection.
+     * An invalid OTP is returned as {@code false} instead of thrown: an exception rolls back the request transaction,
+     * which since Keycloak 26.8 also holds the brute force failure count.
+     * @return true if the OTP is valid, false otherwise
+     */
+    public boolean validateUserOtp(UserOtpValidationDTO userOtpValidationDTO) {
 
         if (StringUtils.isEmpty(userOtpValidationDTO.getOtp())) {
             throw new BadRequestException("Otp is not provided in request");
@@ -34,10 +42,10 @@ public class UserOtpService {
             ? userSessionService.getUserByEmail(userOtpValidationDTO.getEmail())
             : userSessionService.getAuthenticatedUser();
 
-        validateUserOtp(userOtpValidationDTO.getOtp(), user);
+        return validateUserOtp(userOtpValidationDTO.getOtp(), user);
     }
 
-    private void validateUserOtp(String otp, UserModel user) {
+    private boolean validateUserOtp(String otp, UserModel user) {
         OTPCredentialProvider credentialProvider =
             (OTPCredentialProvider) session.getProvider(CredentialProvider.class, "keycloak-otp");
         RealmModel realm = session.getContext().getRealm();
@@ -62,15 +70,18 @@ public class UserOtpService {
         if (!otpValid) {
             //Users should be disabled when multiple incorrect 2FA codes are attempted in succession.
             if (realm.isBruteForceProtected() && user != null) {
-                protector.failedLogin(realm, user, session.getContext().getConnection(), uriInfo);
+                protector.failedLogin(realm, user, session.getContext().getConnection(), uriInfo,
+                    Set.of(OTPCredentialModel.TYPE));
             }
-            throw new BadRequestException("Invalid OTP");
+            return false;
         } else {
             //If a valid 2FA code has subsequently been entered within the allowed incorrect count range,
             //the incorrect 2FA count should be reset to zero
             if (realm.isBruteForceProtected() && user != null) {
-                protector.successfulLogin(realm, user, session.getContext().getConnection(), uriInfo);
+                protector.successfulLogin(realm, user, session.getContext().getConnection(), uriInfo,
+                    Set.of(OTPCredentialModel.TYPE));
             }
+            return true;
         }
     }
 

@@ -81,32 +81,102 @@ export class ReferenceDataService {
   }
 
   /**
+   * Returns the provided SIC codes that are not valid. An empty list means that all codes are valid
+   * @param requestBody
+   * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+   * @param reportProgress flag to report request and response progress.
+   */
+  public getInvalidSicCodes(requestBody: Array<string>): Observable<Array<string>>;
+  public getInvalidSicCodes(
+    requestBody: Array<string>,
+    observe: 'response',
+    reportProgress?: boolean,
+    options?: { httpHeaderAccept?: 'application/json' },
+  ): Observable<HttpResponse<Array<string>>>;
+  public getInvalidSicCodes(
+    requestBody: Array<string>,
+    observe: 'events',
+    reportProgress?: boolean,
+    options?: { httpHeaderAccept?: 'application/json' },
+  ): Observable<HttpEvent<Array<string>>>;
+  public getInvalidSicCodes(
+    requestBody: Array<string>,
+    observe: 'body',
+    reportProgress?: boolean,
+    options?: { httpHeaderAccept?: 'application/json' },
+  ): Observable<Array<string>>;
+  public getInvalidSicCodes(
+    requestBody: Array<string>,
+    observe: any = 'body',
+    reportProgress: boolean = false,
+    options?: { httpHeaderAccept?: 'application/json' },
+  ): Observable<any> {
+    if (requestBody === null || requestBody === undefined) {
+      throw new Error('Required parameter requestBody was null or undefined when calling getInvalidSicCodes.');
+    }
+
+    let headers = this.defaultHeaders;
+
+    let httpHeaderAcceptSelected: string | undefined = options && options.httpHeaderAccept;
+    if (httpHeaderAcceptSelected === undefined) {
+      // to determine the Accept header
+      const httpHeaderAccepts: string[] = ['application/json'];
+      httpHeaderAcceptSelected = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+    }
+    if (httpHeaderAcceptSelected !== undefined) {
+      headers = headers.set('Accept', httpHeaderAcceptSelected);
+    }
+
+    // to determine the Content-Type header
+    const consumes: string[] = ['application/json'];
+    const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+    if (httpContentTypeSelected !== undefined) {
+      headers = headers.set('Content-Type', httpContentTypeSelected);
+    }
+
+    let responseType_: 'text' | 'json' = 'json';
+    if (httpHeaderAcceptSelected && httpHeaderAcceptSelected.startsWith('text')) {
+      responseType_ = 'text';
+    }
+
+    return this.httpClient.post<Array<string>>(`${this.configuration.basePath}/v1.0/data/sic-codes`, requestBody, {
+      responseType: <any>responseType_,
+      withCredentials: this.configuration.withCredentials,
+      headers: headers,
+      observe: observe,
+      reportProgress: reportProgress,
+    });
+  }
+
+  /**
    * Retrieves reference data by type
    * @param types The reference data types.
    * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
    * @param reportProgress flag to report request and response progress.
    */
-  public getReferenceData(types: Array<'COUNTRIES' | 'COUNTIES'>): Observable<{ [key: string]: Array<object> }>;
   public getReferenceData(
-    types: Array<'COUNTRIES' | 'COUNTIES'>,
+    types: Array<'COUNTRIES' | 'COUNTIES' | 'SIC_CODES'>,
+  ): Observable<{ [key: string]: Array<object> }>;
+  public getReferenceData(
+    types: Array<'COUNTRIES' | 'COUNTIES' | 'SIC_CODES'>,
     observe: 'response',
     reportProgress?: boolean,
     options?: { httpHeaderAccept?: '*/*' | 'application/json' },
   ): Observable<HttpResponse<{ [key: string]: Array<object> }>>;
   public getReferenceData(
-    types: Array<'COUNTRIES' | 'COUNTIES'>,
+    types: Array<'COUNTRIES' | 'COUNTIES' | 'SIC_CODES'>,
     observe: 'events',
     reportProgress?: boolean,
     options?: { httpHeaderAccept?: '*/*' | 'application/json' },
   ): Observable<HttpEvent<{ [key: string]: Array<object> }>>;
   public getReferenceData(
-    types: Array<'COUNTRIES' | 'COUNTIES'>,
+    types: Array<'COUNTRIES' | 'COUNTIES' | 'SIC_CODES'>,
     observe: 'body',
     reportProgress?: boolean,
     options?: { httpHeaderAccept?: '*/*' | 'application/json' },
   ): Observable<{ [key: string]: Array<object> }>;
   public getReferenceData(
-    types: Array<'COUNTRIES' | 'COUNTIES'>,
+    types: Array<'COUNTRIES' | 'COUNTIES' | 'SIC_CODES'>,
     observe: any = 'body',
     reportProgress: boolean = false,
     options?: { httpHeaderAccept?: '*/*' | 'application/json' },

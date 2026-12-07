@@ -20,6 +20,8 @@ import uk.gov.esos.api.account.repository.AccountCustomRepositoryImpl;
 import uk.gov.esos.api.account.repository.AccountRepository;
 import uk.gov.esos.api.account.transform.AccountMapper;
 import uk.gov.esos.api.competentauthority.CompetentAuthorityEnum;
+import uk.gov.esos.api.workflow.WorkflowTypeServiceDelegator;
+import uk.gov.esos.api.workflow.bpmn.camunda.CamundaWorkflowService;
 import uk.gov.esos.api.workflow.request.WorkflowService;
 
 import java.util.concurrent.CountDownLatch;
@@ -57,6 +59,12 @@ public abstract class AbstractAccountCustomRepositoryIT extends AbstractContaine
 
     @MockBean
     WorkflowService workflowService;
+
+    @MockBean
+    CamundaWorkflowService camundaWorkflowService;
+
+    @MockBean
+    WorkflowTypeServiceDelegator workflowTypeServiceDelegator;
 
     @BeforeEach
     @BeforeTransaction // without this annotation, the test does not see the db entry

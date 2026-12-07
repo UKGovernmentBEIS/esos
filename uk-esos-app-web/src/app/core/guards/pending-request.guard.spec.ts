@@ -16,14 +16,14 @@ describe('PendingRequestGuard', () => {
   let router: Router;
   let windowAlert: jest.SpyInstance;
 
-  @Component({ selector: 'esos-test-1', template: '', providers: [PendingRequestService] })
+  @Component({ standalone: false, template: '', providers: [PendingRequestService] })
   class TestComponent implements PendingRequest {
     someRequest = timer(3000).pipe(this.pendingRequest.trackRequest());
 
     constructor(readonly pendingRequest: PendingRequestService) {}
   }
 
-  @Component({ selector: 'esos-test-2', template: '' })
+  @Component({ standalone: false, template: '' })
   class EmptyTestComponent {}
 
   beforeEach(() => {
@@ -37,6 +37,10 @@ describe('PendingRequestGuard', () => {
     router = TestBed.inject(Router);
     windowAlert = jest.spyOn(window, 'alert').mockImplementation();
     fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
   });
 
   it('should be created', () => {

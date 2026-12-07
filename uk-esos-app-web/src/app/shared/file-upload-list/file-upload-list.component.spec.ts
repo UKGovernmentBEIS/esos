@@ -15,6 +15,7 @@ describe('FileUploadListComponent', () => {
   let page: Page;
 
   @Component({
+    standalone: false,
     template: `
       <esos-file-upload-list
         [listTitle]="listTitle"
@@ -36,8 +37,8 @@ describe('FileUploadListComponent', () => {
       return this.query<HTMLDivElement>('.govuk-heading-m');
     }
 
-    get hidden() {
-      return this.query<HTMLDivElement>('.moj-hidden');
+    get fileList() {
+      return this.query<HTMLDivElement>('.moj-multi-file__uploaded-files');
     }
 
     get rows() {
@@ -81,7 +82,7 @@ describe('FileUploadListComponent', () => {
   });
 
   it('should hide the element when there are no items', () => {
-    expect(page.hidden).toBeTruthy();
+    expect(page.fileList.hidden).toBeTruthy();
   });
 
   it('should list the files and their status', () => {
@@ -93,7 +94,7 @@ describe('FileUploadListComponent', () => {
     ];
     fixture.detectChanges();
 
-    expect(page.hidden).toBeFalsy();
+    expect(page.fileList.hidden).toBeFalsy();
     expect(page.rows).toHaveLength(4);
     expect(page.files.map((row) => row.textContent.trim())).toEqual([
       'Uploaded file',

@@ -15,10 +15,10 @@ import uk.gov.esos.api.workflow.request.core.domain.dto.OrganisationParticipantD
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestTaskPayloadType;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestTaskType;
 import uk.gov.esos.api.workflow.request.core.service.InitializeRequestTaskHandler;
+import uk.gov.esos.api.workflow.request.flow.esos.noc.common.transform.ContactDetailsMapper;
 import uk.gov.esos.api.workflow.request.flow.esos.noc.phase3.common.domain.NotificationOfComplianceP3RequestPayload;
 import uk.gov.esos.api.workflow.request.flow.esos.noc.phase3.submit.domain.NotificationOfComplianceP3ApplicationSubmitRequestTaskPayload;
 import uk.gov.esos.api.workflow.request.core.service.OrganisationAccountDetailsQueryService;
-import uk.gov.esos.api.workflow.request.flow.esos.noc.phase3.submit.transform.NotificationOfComplianceP3SubmitMapper;
 
 import java.util.Optional;
 import java.util.Set;
@@ -28,8 +28,7 @@ import java.util.Set;
 public class NotificationOfComplianceP3ApplicationSubmitInitializerRequestTaskHandler implements InitializeRequestTaskHandler {
 
     private final OrganisationAccountDetailsQueryService organisationAccountDetailsQueryService;
-    private static final NotificationOfComplianceP3SubmitMapper NOTIFICATION_OF_COMPLIANCE_P_3_SUBMIT_MAPPER =
-            Mappers.getMapper(NotificationOfComplianceP3SubmitMapper.class);
+    private static final ContactDetailsMapper MAPPER = Mappers.getMapper(ContactDetailsMapper.class);
 
     @Override
     public RequestTaskPayload initializePayload(Request request) {
@@ -62,13 +61,13 @@ public class NotificationOfComplianceP3ApplicationSubmitInitializerRequestTaskHa
                 .getOrganisationPrimaryContactParticipantDetails(accountId);
         Optional<ContactPerson> secondaryContact = organisationAccountDetailsQueryService
                 .getOrganisationSecondaryContactParticipantDetails(accountId)
-                .map(NOTIFICATION_OF_COMPLIANCE_P_3_SUBMIT_MAPPER::toContactPerson);
+                .map(MAPPER::toContactPerson);
 
         return NotificationOfComplianceP3ApplicationSubmitRequestTaskPayload.builder()
                 .payloadType(RequestTaskPayloadType.NOTIFICATION_OF_COMPLIANCE_P3_APPLICATION_SUBMIT_PAYLOAD)
                 .accountOriginatedData(AccountOriginatedData.builder()
                         .organisationDetails(organisationDetails)
-                        .primaryContact(NOTIFICATION_OF_COMPLIANCE_P_3_SUBMIT_MAPPER.toContactPerson(primaryContact))
+                        .primaryContact(MAPPER.toContactPerson(primaryContact))
                         .secondaryContact(secondaryContact.orElse(null))
                         .build())
                 .build();

@@ -15,7 +15,6 @@ import { addSecondaryContactFormProvider } from './add-secondary-contact-form.pr
 
 @Component({
   selector: 'esos-contact-persons-add-secondary-contact',
-  standalone: true,
   imports: [SharedModule, WizardStepComponent],
   templateUrl: './add-secondary-contact.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

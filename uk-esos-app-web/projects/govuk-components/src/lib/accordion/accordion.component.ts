@@ -16,8 +16,8 @@ import { ACCORDION, Accordion, accordionFactory } from './accordion';
 import { AccordionItemComponent } from './accordion-item/accordion-item.component';
 
 @Component({
-  selector: 'govuk-accordion',
   standalone: true,
+  selector: 'govuk-accordion',
   imports: [AsyncPipe],
   template: `
     <div class="govuk-accordion" [id]="id">

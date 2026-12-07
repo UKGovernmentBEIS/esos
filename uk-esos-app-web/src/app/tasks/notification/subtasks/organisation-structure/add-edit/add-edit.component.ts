@@ -23,7 +23,6 @@ import { addEditFormProvider } from './add-edit-form.provider';
 
 @Component({
   selector: 'esos-organisation-structure-add-edit',
-  standalone: true,
   imports: [
     HelpContentComponent,
     SharedModule,

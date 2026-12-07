@@ -2,7 +2,7 @@ package uk.gov.esos.api.workflow.request.flow.esos.progressupdate2.phase3.submit
 
 import org.mapstruct.Mapper;
 import uk.gov.esos.api.common.transform.MapperConfig;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.reporting.progressupdate.progressupdate2.phase3.domain.ProgressUpdate2P3Container;
 import uk.gov.esos.api.workflow.request.flow.esos.progressupdate2.phase3.common.domain.ProgressUpdate2P3RequestPayload;
 

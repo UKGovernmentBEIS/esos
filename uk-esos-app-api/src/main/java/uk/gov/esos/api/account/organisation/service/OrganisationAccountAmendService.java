@@ -38,6 +38,10 @@ public class OrganisationAccountAmendService {
                 existingAccount.getAccountType(),
                 existingAccount.getStatus()
             );
+        // qualification status isn't editable via this flow - carry the existing rows forward so
+        // orphanRemoval doesn't delete them on save (the mapper ignores this field, leaving it null).
+        updatedAccount.setQualificationStatuses(existingAccount.getQualificationStatuses());
+
         // replace codes with the amended ones
         existingCodes.clear();
         updatedAccount.setClassificationCodes(ClassificationCodesMapper.toClassificationCodeList(updatedAccountDTO.getCodes(), updatedAccount));

@@ -15,7 +15,6 @@ import { SecondResponsibleOfficerEnergyTypesFormProvider } from './second-respon
 @Component({
   selector: 'esos-second-responsible-officer-energy-types',
   templateUrl: './second-responsible-officer-energy-types.component.html',
-  standalone: true,
   imports: [SharedModule, WizardStepComponent],
   providers: [SecondResponsibleOfficerEnergyTypesFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,

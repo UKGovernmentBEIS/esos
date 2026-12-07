@@ -24,7 +24,6 @@ import { tradingDetailsFormProvider } from './trading-details-form.provider';
 
 @Component({
   selector: 'esos-trading-details',
-  standalone: true,
   imports: [
     ReactiveFormsModule,
     TextInputComponent,

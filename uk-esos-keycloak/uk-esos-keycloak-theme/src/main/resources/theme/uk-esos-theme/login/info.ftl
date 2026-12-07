@@ -3,8 +3,11 @@
 <@layout.registrationLayout displayMessage=false; section>
     <#assign isUpdateOtp = (requiredActions?has_content && requiredActions?seq_contains("OL_IDP_VERIFY_PASSWORD"))>
     <#if section = "header">
-        <#if messageHeader??>
-            ${messageHeader}
+        <#if message?? && message.summary == msg("accountUpdatedMessage")>
+            <#-- success page: the confirmation panel in the form section has the heading -->
+        <#elseif messageHeader??>
+            <#-- messageHeader is a message key (since Keycloak 26.8 also set on the account updated page) -->
+            ${msg(messageHeader)}
         <#elseif isUpdateOtp>
             ${msg("confirmUpdateTotp")}
         <#elseif message.summary != msg("accountUpdatedMessage")>

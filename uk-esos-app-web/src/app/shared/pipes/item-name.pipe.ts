@@ -23,6 +23,18 @@ export class ItemNamePipe implements PipeTransform {
         return 'Submit Phase 3 Progress Update 1';
       case 'PROGRESS_UPDATE_2_P3_APPLICATION_SUBMIT':
         return 'Submit Phase 3 Progress Update 2';
+      case 'NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT':
+        return 'Submit Phase 4 notification';
+      case 'ACTION_PLAN_P4_APPLICATION_SUBMIT':
+        return 'Submit Phase 4 Action Plan';
+      case 'PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT':
+        return 'Submit Phase 4 Progress Update 1';
+      case 'PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT':
+        return 'Submit Phase 4 Progress Update 2';
+      case 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION':
+        return 'Account details update';
+      case 'ORGANISATION_ACCOUNT_UPDATE_REVIEW':
+        return 'Review account details update';
 
       default:
         return null;

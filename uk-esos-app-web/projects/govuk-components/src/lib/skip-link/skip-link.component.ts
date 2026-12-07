@@ -6,8 +6,8 @@ import { filter, map } from 'rxjs';
 
 /* eslint-disable @angular-eslint/prefer-on-push-component-change-detection */
 @Component({
-  selector: 'govuk-skip-link',
   standalone: true,
+  selector: 'govuk-skip-link',
   imports: [RouterLink, AsyncPipe],
   template: `
     <a class="govuk-skip-link" [routerLink]="routerLink | async" [fragment]="anchor"> Skip to main content </a>

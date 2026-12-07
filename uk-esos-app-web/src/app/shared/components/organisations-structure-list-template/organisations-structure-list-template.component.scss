@@ -1,4 +1,4 @@
-@import '/projects/govuk-components/src/styles/settings/colours-applied';
+@use '/projects/govuk-components/src/styles/settings/colours-applied' as govuk;
 
 :host ::ng-deep .org-details-width {
   width: 210px !important;
@@ -6,5 +6,5 @@
 
 .remove-link {
   cursor: pointer;
-  color: $govuk-link-colour;
+  color: govuk.$govuk-link-colour;
 }

@@ -23,7 +23,6 @@ import { PersonListFormProvider } from './personnel-list-form.provider';
 @Component({
   selector: 'esos-personnel-list',
   templateUrl: './personnel-list.component.html',
-  standalone: true,
   imports: [GovukComponentsModule, WizardStepComponent, RouterLink, PersonnelListTemplateComponent],
   providers: [PersonListFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,

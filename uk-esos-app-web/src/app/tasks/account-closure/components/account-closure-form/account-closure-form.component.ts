@@ -9,14 +9,13 @@ import { AccountClosureTaskService } from '@tasks/account-closure/services/accou
 import { TASK_FORM } from '@tasks/task-form.token';
 import produce from 'immer';
 
-import { ButtonDirective, TextareaComponent } from 'govuk-components';
+import { TextareaComponent } from 'govuk-components';
 
 import { accountClosureFormProvider } from './account-closure-form.provider';
 
 @Component({
   selector: 'esos-account-closure-form',
-  standalone: true,
-  imports: [ButtonDirective, ReactiveFormsModule, RouterLink, TextareaComponent, WizardStepComponent],
+  imports: [ReactiveFormsModule, RouterLink, TextareaComponent, WizardStepComponent],
   templateUrl: './account-closure-form.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [accountClosureFormProvider],

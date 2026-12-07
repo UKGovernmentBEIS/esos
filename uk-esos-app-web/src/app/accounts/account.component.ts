@@ -17,6 +17,7 @@ import { AccountsStore } from './store';
   selector: 'esos-account',
   templateUrl: './account.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class AccountComponent {
   accountDetails$ = this.accountsStore.pipe(
@@ -27,11 +28,16 @@ export class AccountComponent {
   userRoleType$ = this.authStore.pipe(selectUserRoleType);
 
   currentTab$ = new BehaviorSubject<string>(null);
+  startUpdateError$ = new BehaviorSubject<string | null>(null);
 
   private hasAccountClosurePermission$ = this.authStore.pipe(
     selectHasRegulatorPermission('ACCOUNT_CLOSURE', 'EXECUTE'),
   );
   private regulatorPermissions$ = this.authStore.pipe(selectRegulatorPermissions);
+
+  onStartUpdateError(error: string | null): void {
+    this.startUpdateError$.next(error);
+  }
 
   showStartTask$ = combineLatest([
     this.userRoleType$,
@@ -41,7 +47,7 @@ export class AccountComponent {
   ]).pipe(
     map(
       ([role, hasAccountClosurePermission, accountDetails]) =>
-        accountDetails.status !== 'CLOSED' && (role !== 'REGULATOR' || hasAccountClosurePermission),
+        accountDetails.status !== 'CLOSED' && role === 'REGULATOR' && hasAccountClosurePermission,
     ),
   );
 
@@ -54,6 +60,7 @@ export class AccountComponent {
   ) {}
 
   selectedTab(selected: string) {
+    this.startUpdateError$.next(null);
     // upon pagination queryParams is shown, for example "?page=3". In order to avoid any bug from navigation to tabs, clear query params.
     this.router.navigate([], {
       relativeTo: this.route,

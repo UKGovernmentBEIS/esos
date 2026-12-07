@@ -15,6 +15,7 @@
 
     <include file="changelog_ref_country.xml" relativeToChangelogFile="true" />
     <include file="changelog_ref_county.xml" relativeToChangelogFile="true" />
+    <include file="changelog_ref_sic_code.xml" relativeToChangelogFile="true" />
 
     <include file="changelog_competent_authority_ddl.xml" relativeToChangelogFile="true" />
     <include file="changelog_competent_authority.xml" relativeToChangelogFile="true" />
@@ -57,5 +58,10 @@
     <include file="changelog_action_plan.xml" relativeToChangelogFile="true" />
     <include file="changelog_progress_update_1.xml" relativeToChangelogFile="true" />
     <include file="changelog_progress_update_2.xml" relativeToChangelogFile="true" />
+
+    <!-- flowable db changes -->
+    <include file="changelog_flowable_create_schema.xml" relativeToChangelogFile="true" />
+    <include file="changelog_flowable_ddl.xml" relativeToChangelogFile="true" />
+
 
 </databaseChangeLog>

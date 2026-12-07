@@ -1,17 +1,13 @@
-import { AsyncPipe, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 
 import { AuthService } from '@core/services/auth.service';
-import { BackToTopComponent } from '@shared/back-to-top/back-to-top.component';
-import { RelatedContentComponent } from '@shared/components/related-content/related-content.component';
 import { PageHeadingComponent } from '@shared/page-heading/page-heading.component';
 
 import { GovukComponentsModule } from 'govuk-components';
 
 @Component({
   selector: 'esos-start-login',
-  standalone: true,
   template: `
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
@@ -27,15 +23,7 @@ import { GovukComponentsModule } from 'govuk-components';
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    NgIf,
-    AsyncPipe,
-    PageHeadingComponent,
-    RouterLink,
-    RelatedContentComponent,
-    BackToTopComponent,
-    GovukComponentsModule,
-  ],
+  imports: [PageHeadingComponent, GovukComponentsModule],
 })
 export class StartLoginComponent implements OnInit {
   private redirectUrl: string = '';

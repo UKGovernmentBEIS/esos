@@ -12,12 +12,15 @@ import uk.gov.esos.api.AbstractContainerBaseTest;
 import uk.gov.esos.api.account.domain.Account;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccount;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccountStatus;
+import uk.gov.esos.api.common.domain.Phase;
+import uk.gov.esos.api.account.organisation.domain.QualificationStatus;
 import uk.gov.esos.api.common.domain.CountyAddress;
 import uk.gov.esos.api.common.domain.enumeration.AccountType;
 import uk.gov.esos.api.competentauthority.CompetentAuthorityEnum;
 import uk.gov.esos.api.mireport.common.MiReportType;
 import uk.gov.esos.api.mireport.common.executedactions.ExecutedRequestAction;
 import uk.gov.esos.api.mireport.common.executedactions.ExecutedRequestActionsMiReportParams;
+import uk.gov.esos.api.workflow.WorkflowEngineType;
 import uk.gov.esos.api.workflow.request.core.domain.Request;
 import uk.gov.esos.api.workflow.request.core.domain.RequestAction;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestActionType;
@@ -27,6 +30,7 @@ import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestType;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -241,6 +245,10 @@ class OrganisationExecutedRequestActionsRepositoryIT extends AbstractContainerBa
             .location(competentAuthority)
             .build();
 
+        account.setQualificationStatuses(new ArrayList<>(List.of(
+                QualificationStatus.builder().account(account).phase(Phase.PHASE_3).qualified(true).build(),
+                QualificationStatus.builder().account(account).phase(Phase.PHASE_4).qualified(true).build())));
+
         entityManager.persist(account);
         return account;
     }
@@ -248,6 +256,7 @@ class OrganisationExecutedRequestActionsRepositoryIT extends AbstractContainerBa
     private Request createRequest(Account account, String requestId, RequestType type, RequestStatus status) {
         Request request = Request.builder()
             .id(requestId)
+            .engine(WorkflowEngineType.CAMUNDA)
             .type(type)
             .status(status)
             .accountId(account.getId())

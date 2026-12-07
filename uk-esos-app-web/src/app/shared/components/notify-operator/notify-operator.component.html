@@ -12,7 +12,7 @@
         [
           'DRE_SUBMIT_NOTIFY_OPERATOR',
           'DOAL_PROCEED_TO_AUTHORITY_AND_NOTIFY_OPERATOR_FOR_DECISION',
-          'DOAL_AUTHORITY_RESPONSE_NOTIFY_OPERATOR_FOR_DECISION'
+          'DOAL_AUTHORITY_RESPONSE_NOTIFY_OPERATOR_FOR_DECISION',
         ].includes(requestTaskActionType)
           ? 'the official notice'
           : 'the official determination notice'
@@ -212,7 +212,7 @@
           <strong>Your reference code is:</strong><br />{{ referenceCode }}
         </ng-container>
       </govuk-panel>
-      <a govukLink [routerLink]="'/dashboard'"> Return to dashboard </a>
+      <a govukLink routerLink="/dashboard"> Return to dashboard </a>
     </div>
   </ng-template>
 </ng-template>

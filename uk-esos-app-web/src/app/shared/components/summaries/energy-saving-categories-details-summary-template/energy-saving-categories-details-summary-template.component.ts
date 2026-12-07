@@ -15,7 +15,6 @@ import { EnergySavingsCategories } from 'esos-api';
 
 @Component({
   selector: 'esos-energy-saving-categories-details-summary-template',
-  standalone: true,
   imports: [
     NgIf,
     RouterLink,

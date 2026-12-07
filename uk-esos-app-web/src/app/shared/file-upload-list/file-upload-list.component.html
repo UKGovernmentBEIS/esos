@@ -1,4 +1,4 @@
-<div [class.moj-hidden]="files.length === 0" class="moj-multi-file__uploaded-files">
+<div [hidden]="files.length === 0" class="moj-multi-file__uploaded-files">
   <h2 [class]="'govuk-heading-' + headerSize">{{ listTitle }}</h2>
 
   <div *ngIf="files.length === 1; else multiple_files" class="govuk-summary-list moj-multi-file-upload__list">

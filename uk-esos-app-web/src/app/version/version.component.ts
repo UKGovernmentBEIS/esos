@@ -6,7 +6,6 @@ import { VERSION } from '../../environments/version';
 
 @Component({
   selector: 'esos-version',
-  standalone: true,
   template: `
     <esos-page-heading caption="Information about the application version" size="l">About</esos-page-heading>
     <p class="govuk-body">Version: <span class="govuk-!-font-weight-bold">RELEASE_VERSION</span></p>

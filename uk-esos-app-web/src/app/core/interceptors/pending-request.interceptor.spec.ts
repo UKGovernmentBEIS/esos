@@ -19,6 +19,10 @@ describe('PendingRequestInterceptor', () => {
     pendingRequestService = TestBed.inject(PendingRequestService);
   });
 
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
   it('should be created', () => {
     expect(interceptor).toBeTruthy();
   });
@@ -32,6 +36,7 @@ describe('PendingRequestInterceptor', () => {
     expect(pendingRequestService.hasPendingRequests()).toBeTruthy();
 
     jest.advanceTimersByTime(3000);
+    jest.runAllTimers();
 
     expect(pendingRequestService.hasPendingRequests()).toBeFalsy();
   });

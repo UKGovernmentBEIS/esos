@@ -9,7 +9,16 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { RequestMetadata } from './requestMetadata';
+import { ActionPlanP3RequestMetadata } from './actionPlanP3RequestMetadata';
+import { ActionPlanP4RequestMetadata } from './actionPlanP4RequestMetadata';
+import { NotificationOfComplianceP3RequestMetadata } from './notificationOfComplianceP3RequestMetadata';
+import { NotificationOfComplianceP4RequestMetadata } from './notificationOfComplianceP4RequestMetadata';
+import { PhaseWorkflowsClosureAccountProcessingRequestMetadata } from './phaseWorkflowsClosureAccountProcessingRequestMetadata';
+import { PhaseWorkflowsClosureRequestMetadata } from './phaseWorkflowsClosureRequestMetadata';
+import { ProgressUpdate1P3RequestMetadata } from './progressUpdate1P3RequestMetadata';
+import { ProgressUpdate1P4RequestMetadata } from './progressUpdate1P4RequestMetadata';
+import { ProgressUpdate2P3RequestMetadata } from './progressUpdate2P3RequestMetadata';
+import { ProgressUpdate2P4RequestMetadata } from './progressUpdate2P4RequestMetadata';
 
 export interface RequestDetailsDTO {
   id?: string;
@@ -19,8 +28,17 @@ export interface RequestDetailsDTO {
     | 'ACTION_PLAN_P3'
     | 'ACCOUNT_CLOSURE'
     | 'PROGRESS_UPDATE_1_P3'
-    | 'PROGRESS_UPDATE_2_P3';
+    | 'PROGRESS_UPDATE_2_P3'
+    | 'NOTIFICATION_OF_COMPLIANCE_P4'
+    | 'ACTION_PLAN_P4'
+    | 'PROGRESS_UPDATE_1_P4'
+    | 'PROGRESS_UPDATE_2_P4'
+    | 'PROGRESS_UPDATE_3_P4'
+    | 'ORGANISATION_ACCOUNT_UPDATE'
+    | 'PHASE_WORKFLOWS_CLOSURE'
+    | 'PHASE_WORKFLOWS_CLOSURE_ACCOUNT_PROCESSING';
   requestStatus?:
+    | 'NOT_STARTED'
     | 'IN_PROGRESS'
     | 'COMPLETED'
     | 'CANCELLED'
@@ -29,7 +47,19 @@ export interface RequestDetailsDTO {
     | 'REJECTED'
     | 'CLOSED'
     | 'EXEMPT'
-    | 'TERMINATED';
+    | 'TERMINATED'
+    | 'DISCONTINUED'
+    | 'COMPLETED_WITH_FAILURES';
   creationDate?: string;
-  requestMetadata?: RequestMetadata;
+  requestMetadata?:
+    | ActionPlanP3RequestMetadata
+    | ActionPlanP4RequestMetadata
+    | NotificationOfComplianceP3RequestMetadata
+    | NotificationOfComplianceP4RequestMetadata
+    | PhaseWorkflowsClosureAccountProcessingRequestMetadata
+    | PhaseWorkflowsClosureRequestMetadata
+    | ProgressUpdate1P3RequestMetadata
+    | ProgressUpdate1P4RequestMetadata
+    | ProgressUpdate2P3RequestMetadata
+    | ProgressUpdate2P4RequestMetadata;
 }

@@ -11,7 +11,6 @@ import { notificationApplicationTimelineQuery } from '@timeline/notification/+st
 
 @Component({
   selector: 'esos-timeline-organisation-structure',
-  standalone: true,
   imports: [PageHeadingComponent, NgIf, OrganisationStructureSummaryPageComponent],
   templateUrl: './organisation-structure.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

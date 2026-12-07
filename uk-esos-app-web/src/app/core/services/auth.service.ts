@@ -4,8 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { combineLatest, from, map, Observable, of, switchMap, tap } from 'rxjs';
 
 import { AuthStore } from '@core/store/auth/auth.store';
-import { KeycloakService } from 'keycloak-angular';
-import { KeycloakLoginOptions, KeycloakProfile } from 'keycloak-js';
+import Keycloak, { KeycloakLoginOptions, KeycloakProfile } from 'keycloak-js';
 
 import {
   ApplicationUserDTO,
@@ -20,7 +19,7 @@ import {
 export class AuthService {
   constructor(
     private readonly store: AuthStore,
-    private readonly keycloakService: KeycloakService,
+    private readonly keycloak: Keycloak,
     private readonly usersService: UsersService,
     private readonly authorityService: AuthoritiesService,
     private readonly termsAndConditionsService: TermsAndConditionsService,
@@ -34,9 +33,9 @@ export class AuthService {
       leaf = leaf.firstChild;
     }
 
-    const redirectUri = (options?.redirectUri && !leaf.data?.blockSignInRedirect) ? options.redirectUri : location.origin;
+    const redirectUri = options?.redirectUri && !leaf.data?.blockSignInRedirect ? options.redirectUri : location.origin;
 
-    return this.keycloakService.login({
+    return this.keycloak.login({
       ...options,
       redirectUri,
     });
@@ -44,7 +43,7 @@ export class AuthService {
 
   logout(redirectPath = ''): Promise<void> {
     this.store.setIsLoggedIn(false);
-    return this.keycloakService.logout(location.origin + redirectPath);
+    return this.keycloak.logout({ redirectUri: location.origin + redirectPath });
   }
 
   loadUser(): Observable<ApplicationUserDTO> {
@@ -70,7 +69,7 @@ export class AuthService {
   }
 
   loadUserProfile(): Observable<KeycloakProfile> {
-    return from(this.keycloakService.loadUserProfile()).pipe(tap((profile) => this.store.setUserProfile(profile)));
+    return from(this.keycloak.loadUserProfile()).pipe(tap((profile) => this.store.setUserProfile(profile)));
   }
 
   loadTerms(): Observable<TermsDTO> {
@@ -78,6 +77,6 @@ export class AuthService {
   }
 
   private loadIsLoggedIn(): Observable<boolean> {
-    return from([this.keycloakService.isLoggedIn()]).pipe(tap((isLoggedIn) => this.store.setIsLoggedIn(isLoggedIn)));
+    return of(!!this.keycloak.authenticated).pipe(tap((isLoggedIn) => this.store.setIsLoggedIn(isLoggedIn)));
   }
 }

@@ -9,7 +9,6 @@ import { ButtonDirective, LinkDirective } from 'govuk-components';
 
 @Component({
   selector: 'esos-return-to-submit-action',
-  standalone: true,
   imports: [ButtonDirective, LinkDirective, PageHeadingComponent, RouterLink],
   template: `
     <esos-page-heading size="xl" caption="Return notification">

@@ -8,14 +8,14 @@ import uk.gov.esos.api.workflow.request.core.domain.Request;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestCreateActionType;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestPayloadType;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestType;
-import uk.gov.esos.api.workflow.request.flow.common.actionhandler.RequestCreateActionHandler;
+import uk.gov.esos.api.workflow.request.flow.common.actionhandler.RequestAccountCreateActionHandler;
 import uk.gov.esos.api.workflow.request.flow.common.domain.RequestCreateActionEmptyPayload;
 import uk.gov.esos.api.workflow.request.flow.common.domain.dto.RequestParams;
 import uk.gov.esos.api.workflow.request.flow.esos.accountclosure.domain.AccountClosureRequestPayload;
 
 @Component
 @RequiredArgsConstructor
-public class AccountClosureSubmitApplicationCreateActionHandler implements RequestCreateActionHandler<RequestCreateActionEmptyPayload> {
+public class AccountClosureSubmitApplicationCreateActionHandler implements RequestAccountCreateActionHandler<RequestCreateActionEmptyPayload> {
 
     private final StartProcessRequestService startProcessRequestService;
 

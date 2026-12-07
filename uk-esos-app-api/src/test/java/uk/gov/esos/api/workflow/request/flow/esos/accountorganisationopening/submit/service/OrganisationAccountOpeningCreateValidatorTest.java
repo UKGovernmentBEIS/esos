@@ -23,7 +23,7 @@ class OrganisationAccountOpeningCreateValidatorTest {
         RequestCreateValidationResult result = validator.validateAction(null);
         
         assertThat(result.isValid()).isTrue();
-        assertThat(result.getReportedRequestTypes()).isEmpty();
+        assertThat(result.getBlockingRequestTypes()).isEmpty();
         assertThat(result.getReportedAccountStatus()).isNull();
     }
     
@@ -34,7 +34,7 @@ class OrganisationAccountOpeningCreateValidatorTest {
         RequestCreateValidationResult result = validator.validateAction(accountId);
         
         assertThat(result.isValid()).isFalse();
-        assertThat(result.getReportedRequestTypes()).isEmpty();
+        assertThat(result.getBlockingRequestTypes()).isEmpty();
         assertThat(result.getReportedAccountStatus()).isNull();
     }
 

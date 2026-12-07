@@ -2,11 +2,14 @@ package uk.gov.esos.api.workflow.request.flow.esos.accountorganisationopening.re
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.account.organisation.domain.dto.OrganisationAccountDTO;
 import uk.gov.esos.api.account.organisation.domain.dto.OrganisationAccountPayload;
+import uk.gov.esos.api.account.organisation.domain.dto.QualificationStatusDTO;
 import uk.gov.esos.api.account.organisation.service.OrganisationAccountAmendService;
 import uk.gov.esos.api.authorization.core.domain.AppUser;
 import uk.gov.esos.api.common.domain.dto.CountyAddressDTO;
@@ -22,6 +25,8 @@ import uk.gov.esos.api.workflow.request.core.service.RequestTaskValidationServic
 import uk.gov.esos.api.workflow.request.flow.esos.accountorganisationopening.review.domain.OrganisationAccountAmendPayload;
 import uk.gov.esos.api.workflow.request.flow.esos.accountorganisationopening.review.domain.OrganisationAccountOpeningAmendApplicationRequestTaskActionPayload;
 import uk.gov.esos.api.workflow.request.flow.esos.accountorganisationopening.review.domain.OrganisationAccountOpeningApplicationRequestTaskPayload;
+
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -104,6 +109,59 @@ class OrganisationAccountOpeningAmendApplicationActionHandlerTest {
 
         assertEquals(updatedAccount, requestTaskPayload.getAccount());
         assertEquals(userDetails, requestTaskPayload.getParticipantDetails());
+    }
+
+    @Test
+    void process_preservesExistingQualificationStatuses() {
+        Long requestTaskId = 1L;
+        RequestTaskActionType requestTaskActionType = RequestTaskActionType.ORGANISATION_ACCOUNT_OPENING_AMEND_APPLICATION;
+        AppUser appUser = AppUser.builder().build();
+
+        OrganisationAccountAmendPayload amendAccount = OrganisationAccountAmendPayload.builder()
+            .name("updatedName")
+            .address(CountyAddressDTO.builder().city("city").build())
+            .build();
+
+        OrganisationAccountOpeningAmendApplicationRequestTaskActionPayload requestTaskActionPayload =
+            OrganisationAccountOpeningAmendApplicationRequestTaskActionPayload.builder().accountPayload(amendAccount).build();
+
+        Long accountId = 101L;
+        Request request = Request.builder().accountId(accountId).build();
+
+        List<QualificationStatusDTO> existingQualificationStatuses = List.of(
+            QualificationStatusDTO.builder().phase(Phase.PHASE_3).qualified(true).build(),
+            QualificationStatusDTO.builder().phase(Phase.PHASE_4).qualified(false).reason("Not yet assessed").build()
+        );
+
+        OrganisationAccountPayload account = OrganisationAccountPayload.builder()
+                .name("name")
+                .registrationNumber("regNbr")
+                .competentAuthority(CompetentAuthorityEnum.WALES)
+                .qualificationStatuses(existingQualificationStatuses)
+                .build();
+        OrganisationAccountOpeningApplicationRequestTaskPayload requestTaskPayload =
+            OrganisationAccountOpeningApplicationRequestTaskPayload.builder()
+                .payloadType(RequestTaskPayloadType.ORGANISATION_ACCOUNT_OPENING_APPLICATION_PAYLOAD)
+                .account(account)
+                .build();
+        RequestTask requestTask = RequestTask.builder()
+            .id(requestTaskId)
+            .request(request)
+            .payload(requestTaskPayload)
+            .build();
+
+        when(requestTaskService.findTaskById(requestTaskId)).thenReturn(requestTask);
+
+        //invoke
+        amendApplicationActionHandler.process(requestTaskId, requestTaskActionType, appUser, requestTaskActionPayload);
+
+        //verify the amend service received the existing qualification statuses, not null
+        ArgumentCaptor<OrganisationAccountDTO> accountDTOCaptor = ArgumentCaptor.forClass(OrganisationAccountDTO.class);
+        verify(organisationAccountAmendService, times(1)).amendAccount(eq(accountId), accountDTOCaptor.capture());
+        assertEquals(existingQualificationStatuses, accountDTOCaptor.getValue().getQualificationStatuses());
+
+        //verify the request task payload keeps the existing qualification statuses instead of losing them
+        assertEquals(existingQualificationStatuses, requestTaskPayload.getAccount().getQualificationStatuses());
     }
 
     @Test

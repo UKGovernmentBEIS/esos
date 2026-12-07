@@ -58,6 +58,7 @@ const getTableColumns = (activeTab: WorkflowItemsAssignmentType): GovukTableColu
   providers: [DestroySubject],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  standalone: false,
 })
 export class DashboardPageComponent implements OnInit {
   vm$: Observable<ViewModel> = combineLatest([

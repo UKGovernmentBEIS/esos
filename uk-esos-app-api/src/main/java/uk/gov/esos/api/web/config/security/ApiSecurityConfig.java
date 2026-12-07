@@ -39,6 +39,7 @@ public class ApiSecurityConfig {
                 .cors(Customizer.withDefaults())
                 .headers(httpSecurityHeadersConfigurer -> httpSecurityHeadersConfigurer.httpStrictTransportSecurity().includeSubDomains(true))
                 .authorizeHttpRequests(authorize -> authorize.requestMatchers(
+                                antMatcher("/flowable-admin/**"),
                                 antMatcher("/v1.0/verifier-users/registration/**"),
                                 antMatcher("/v1.0/users/security-setup/2fa/delete*"),
                                 antMatcher("/v1.0/users/security-setup/2fa/reset-2fa*"),

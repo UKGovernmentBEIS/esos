@@ -95,8 +95,8 @@ describe('AdditionalInfoComponent', () => {
     });
 
     it('should show input values', () => {
-      expect(page.additionalInformationExistsRadios[0].checked).toBeTruthy;
-      expect(page.additionalInformationExistsRadios[1].checked).toBeFalsy;
+      expect(page.additionalInformationExistsRadios[0].checked).toBeTruthy();
+      expect(page.additionalInformationExistsRadios[1].checked).toBeFalsy();
       expect(page.additionalInformation).toEqual('Additional info');
     });
 

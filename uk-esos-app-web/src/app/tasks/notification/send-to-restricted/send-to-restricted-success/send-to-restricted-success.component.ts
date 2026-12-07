@@ -14,7 +14,6 @@ interface State {
 
 @Component({
   selector: 'esos-send-to-restricted-success',
-  standalone: true,
   imports: [NgIf, GovukComponentsModule, ConfirmationSharedComponent],
   templateUrl: './send-to-restricted-success.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

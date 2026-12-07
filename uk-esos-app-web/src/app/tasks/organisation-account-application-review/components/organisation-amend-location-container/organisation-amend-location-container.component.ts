@@ -13,7 +13,6 @@ import { OrganisationApplicationReviewAmendService } from '@tasks/organisation-a
     </esos-organisation-location-form>
   `,
   imports: [OrganisationLocationFormComponent],
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OrganisationAmendLocationContainerComponent {

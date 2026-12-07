@@ -5,6 +5,7 @@ import { PhoneNumberUtil } from 'google-libphonenumber';
 
 @Pipe({
   name: 'phoneNumber',
+  standalone: false,
 })
 export class PhoneNumberPipe implements PipeTransform {
   transform(callingCode: string): string {

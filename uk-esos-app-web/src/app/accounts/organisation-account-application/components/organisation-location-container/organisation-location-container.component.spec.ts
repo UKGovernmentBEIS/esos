@@ -40,7 +40,7 @@ describe('OrganisationLocationContainerComponent', () => {
   });
 
   describe('onSubmit', () => {
-    it('should navigate to ../summary and update store on valid and dirty form', () => {
+    it('should navigate to ../phase-3 and update store on valid and dirty form', () => {
       const mockFormGroup = {
         valid: true,
         dirty: true,
@@ -48,17 +48,17 @@ describe('OrganisationLocationContainerComponent', () => {
       } as any;
       component.onSubmit(mockFormGroup);
       expect(mockCreateOrganisationAccountStore.setLocation).toHaveBeenCalledWith('Test Location');
-      expect(navigateSpy).toHaveBeenCalledWith(['../summary'], expect.anything());
+      expect(navigateSpy).toHaveBeenCalledWith(['../phase-3'], expect.anything());
     });
 
-    it('should navigate to ../summary but not update store on valid and pristine form', () => {
+    it('should navigate to ../phase-3 but not update store on valid and pristine form', () => {
       const mockFormGroup = {
         valid: true,
         dirty: false,
       } as any;
       component.onSubmit(mockFormGroup);
       expect(mockCreateOrganisationAccountStore.setLocation).not.toHaveBeenCalled();
-      expect(navigateSpy).toHaveBeenCalledWith(['../summary'], expect.anything());
+      expect(navigateSpy).toHaveBeenCalledWith(['../phase-3'], expect.anything());
     });
   });
 });

@@ -10,14 +10,13 @@ import { WizardStepComponent } from '@shared/wizard/wizard-step.component';
 import { NotificationTaskPayload } from '@tasks/notification/notification.types';
 import produce from 'immer';
 
-import { LEAD_ASSESSOR_DETAILS_SUB_TASK,LeadAssessorDetailsCurrentStep } from '../lead-assessor-details.helper';
+import { LEAD_ASSESSOR_DETAILS_SUB_TASK, LeadAssessorDetailsCurrentStep } from '../lead-assessor-details.helper';
 import { HelpMeComponent } from './help-me/help-me.component';
 import { LeadAssessorRequirementsFormProvider } from './lead-assessor-requirements-form.provider';
 
 @Component({
   selector: 'esos-lead-assessor-requirements',
   templateUrl: './lead-assessor-requirements.component.html',
-  standalone: true,
   imports: [SharedModule, WizardStepComponent, HelpMeComponent],
   providers: [LeadAssessorRequirementsFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,

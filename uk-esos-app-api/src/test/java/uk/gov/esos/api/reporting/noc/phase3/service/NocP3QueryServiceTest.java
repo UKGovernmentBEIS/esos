@@ -11,7 +11,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import uk.gov.esos.api.common.domain.dto.PagingRequest;
 import uk.gov.esos.api.common.domain.enumeration.AccountType;
 import uk.gov.esos.api.competentauthority.CompetentAuthorityEnum;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.reporting.noc.common.domain.NocSearchCriteria;
 import uk.gov.esos.api.reporting.noc.common.domain.NocSearchResults;
 import uk.gov.esos.api.reporting.noc.common.domain.NocSearchResultsInfo;

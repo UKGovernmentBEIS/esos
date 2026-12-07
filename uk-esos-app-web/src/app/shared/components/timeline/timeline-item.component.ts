@@ -11,10 +11,9 @@ import { RequestActionInfoDTO } from 'esos-api';
 
 @Component({
   selector: 'esos-timeline-item',
-  standalone: true,
   template: `
     <h3 class="govuk-heading-s govuk-!-margin-bottom-1">{{ action | itemActionHeader }}</h3>
-    <p class="govuk-body govuk-!-margin-bottom-1">{{ action.creationDate | govukDate : 'datetime' }}</p>
+    <p class="govuk-body govuk-!-margin-bottom-1">{{ action.creationDate | govukDate: 'datetime' }}</p>
     <span *ngIf="link"><a [routerLink]="link" [relativeTo]="route" [state]="state" govukLink>View details</a></span>
     <hr class="govuk-!-margin-top-6" />
   `,

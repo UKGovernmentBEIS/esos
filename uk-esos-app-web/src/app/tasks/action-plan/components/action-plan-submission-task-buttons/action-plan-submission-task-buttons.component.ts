@@ -8,7 +8,6 @@ import { ButtonDirective } from 'govuk-components';
 
 @Component({
   selector: 'esos-action-plan-submission-task-buttons',
-  standalone: true,
   imports: [ButtonDirective, RouterLink],
   template: `
     @if (isEditable()) {

@@ -21,6 +21,7 @@ interface Permissions {
   selector: 'esos-root',
   templateUrl: './app.component.html',
   providers: [DestroySubject],
+  standalone: false,
 })
 export class AppComponent implements OnInit {
   permissions$: Observable<null | Permissions>;

@@ -25,7 +25,6 @@ import { PersonFormFormProvider } from './personnel-form.provider';
 @Component({
   selector: 'esos-personnel',
   templateUrl: './personnel.component.html',
-  standalone: true,
   imports: [GovukComponentsModule, InternalExternalPipe, ReactiveFormsModule, WizardStepComponent],
   providers: [PersonFormFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,

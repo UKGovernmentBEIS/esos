@@ -3,7 +3,7 @@ package uk.gov.esos.api.reporting.progressupdate.progressupdate2.common.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.reporting.progressupdate.progressupdate2.common.domain.ProgressUpdate2Entity;
 import uk.gov.esos.api.reporting.progressupdate.progressupdate2.common.domain.ProgressUpdate2SubmitParams;
 import uk.gov.esos.api.reporting.progressupdate.progressupdate2.common.repository.ProgressUpdate2Repository;

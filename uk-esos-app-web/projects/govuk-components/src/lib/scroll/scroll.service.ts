@@ -1,5 +1,5 @@
-import { DOCUMENT, Location, ViewportScroller } from '@angular/common';
-import { Inject, Injectable } from '@angular/core';
+import { Location, ViewportScroller } from '@angular/common';
+import { DOCUMENT, Inject, Injectable } from '@angular/core';
 import { Router, Scroll } from '@angular/router';
 
 import { filter } from 'rxjs';

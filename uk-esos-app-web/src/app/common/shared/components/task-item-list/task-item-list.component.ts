@@ -17,7 +17,6 @@ import { TaskItemComponent } from '../task-item';
     ></li>
     <ng-content></ng-content>
   `,
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TaskItemComponent, NgFor],
 })

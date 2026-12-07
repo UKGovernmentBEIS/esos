@@ -1,13 +1,12 @@
 import { UntypedFormBuilder } from '@angular/forms';
 
+import { ORGANISATION_ACCOUNT_FORM } from '@accounts/core/organisation-account-form.token';
 import {
   ORGANISATION_ACCOUNT_STATE_PROVIDER,
   OrganisationAccountStateProvider,
 } from '@shared/providers/organisation-account.state.provider';
 
 import { GovukValidators } from 'govuk-components';
-
-import { ORGANISATION_ACCOUNT_FORM } from '../../../accounts/core/organisation-account-form.token';
 
 export const organisationLocationFormProvider = {
   provide: ORGANISATION_ACCOUNT_FORM,

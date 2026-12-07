@@ -5,8 +5,13 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+
+import uk.gov.esos.api.account.organisation.domain.OrganisationAccount;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccountStatus;
+import uk.gov.esos.api.account.organisation.service.OrganisationAccountQueryService;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestCreateActionType;
+import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestStatus;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestType;
 import uk.gov.esos.api.workflow.request.core.service.RequestQueryService;
 import uk.gov.esos.api.workflow.request.flow.common.domain.dto.RequestCreateValidationResult;
@@ -16,7 +21,7 @@ import uk.gov.esos.api.workflowperiod.service.WorkFlowValidPeriodService;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anySet;
 import static org.mockito.Mockito.never;
@@ -38,41 +43,118 @@ class NotificationOfComplianceP3CreateValidatorTest {
 
     @Mock
     private WorkFlowValidPeriodService workFlowValidPeriodService;
+    
+    @Mock
+    private OrganisationAccountQueryService organisationAccountQueryService;
 
     @Test
     void validateAction() {
         final long accountId = 1L;
-        final RequestCreateValidationResult validationResult = RequestCreateValidationResult.builder().valid(true).build();
+        final OrganisationAccount account = OrganisationAccount.builder()
+                .id(accountId)
+                .build();
 
-        when(requestQueryService.existsRequestByAccountAndType(accountId, RequestType.NOTIFICATION_OF_COMPLIANCE_P3))
-                .thenReturn(false);
-        when(requestCreateValidatorService
-                .validate(accountId, Set.of(OrganisationAccountStatus.LIVE), Set.of()))
-                .thenReturn(validationResult);
+        final RequestCreateValidationResult validationResult =
+                RequestCreateValidationResult.builder()
+                        .valid(true)
+                        .build();
 
         when(workFlowValidPeriodService.isValidStartDate(RequestType.NOTIFICATION_OF_COMPLIANCE_P3)).thenReturn(true);
-
+        when(requestQueryService.existsRequestByAccountAndTypeAndStatus(
+        		accountId, RequestType.NOTIFICATION_OF_COMPLIANCE_P3, RequestStatus.CLOSED)).thenReturn(false);
+        when(requestQueryService
+                .existsRequestByAccountAndType(
+                        accountId,
+                        RequestType.NOTIFICATION_OF_COMPLIANCE_P3))
+                .thenReturn(false);
+        when(organisationAccountQueryService.getAccountById(accountId)).thenReturn(account);
+        when(requestCreateValidatorService.validate(
+                account,
+                Set.of(OrganisationAccountStatus.LIVE),
+                Set.of(),
+                Phase.PHASE_3))
+                .thenReturn(validationResult);
 
         // Invoke
         RequestCreateValidationResult result = validator.validateAction(accountId);
 
         // Verify
         assertThat(result).isEqualTo(validationResult);
+        verify(workFlowValidPeriodService, times(1)).isValidStartDate(RequestType.NOTIFICATION_OF_COMPLIANCE_P3);
         verify(requestQueryService, times(1))
-                .existsRequestByAccountAndType(accountId, RequestType.NOTIFICATION_OF_COMPLIANCE_P3);
+                .existsRequestByAccountAndTypeAndStatus(
+                        accountId,
+                        RequestType.NOTIFICATION_OF_COMPLIANCE_P3,
+                        RequestStatus.CLOSED);
+        verify(requestQueryService, times(1))
+                .existsRequestByAccountAndType(
+                        accountId,
+                        RequestType.NOTIFICATION_OF_COMPLIANCE_P3);
         verify(requestCreateValidatorService, times(1))
-                .validate(accountId, Set.of(OrganisationAccountStatus.LIVE), Set.of());
+                .validate(
+                        account,
+                        Set.of(OrganisationAccountStatus.LIVE),
+                        Set.of(),
+                        Phase.PHASE_3);
     }
 
     @Test
-    void validateAction_not_valid_when_request_exist() {
+    void validateAction_not_valid_when_closed_request_exists() {
         final long accountId = 1L;
-        final RequestCreateValidationResult validationResult = RequestCreateValidationResult.builder()
-                .valid(false)
-                .reportedRequestTypes(Set.of(RequestType.NOTIFICATION_OF_COMPLIANCE_P3))
-                .build();
 
-        when(requestQueryService.existsRequestByAccountAndType(accountId, RequestType.NOTIFICATION_OF_COMPLIANCE_P3))
+        final RequestCreateValidationResult validationResult =
+                RequestCreateValidationResult.builder()
+                        .valid(false)
+                        .build();
+
+        when(workFlowValidPeriodService.isValidStartDate(RequestType.NOTIFICATION_OF_COMPLIANCE_P3)).thenReturn(true);
+        when(requestQueryService
+                .existsRequestByAccountAndTypeAndStatus(
+                        accountId,
+                        RequestType.NOTIFICATION_OF_COMPLIANCE_P3,
+                        RequestStatus.CLOSED))
+                .thenReturn(true);
+
+        // Invoke
+        RequestCreateValidationResult result = validator.validateAction(accountId);
+
+        // Verify
+        assertThat(result).isEqualTo(validationResult);
+        verify(workFlowValidPeriodService, times(1)).isValidStartDate(RequestType.NOTIFICATION_OF_COMPLIANCE_P3);
+        verify(requestQueryService, times(1))
+                .existsRequestByAccountAndTypeAndStatus(
+                        accountId,
+                        RequestType.NOTIFICATION_OF_COMPLIANCE_P3,
+                        RequestStatus.CLOSED);
+        verify(requestQueryService, never()).existsRequestByAccountAndType(anyLong(), any(RequestType.class));
+        verify(requestCreateValidatorService, never())
+                .validate(any(OrganisationAccount.class), anySet(), anySet(), any(Phase.class));
+    }
+
+    @Test
+    void validateAction_not_valid_when_request_exists() {
+        final long accountId = 1L;
+
+        final RequestCreateValidationResult validationResult =
+                RequestCreateValidationResult.builder()
+                        .valid(false)
+                        .blockingRequestTypes(
+                                Set.of(RequestType.NOTIFICATION_OF_COMPLIANCE_P3))
+                        .build();
+
+        when(workFlowValidPeriodService
+                .isValidStartDate(RequestType.NOTIFICATION_OF_COMPLIANCE_P3))
+                .thenReturn(true);
+        when(requestQueryService
+                .existsRequestByAccountAndTypeAndStatus(
+                        accountId,
+                        RequestType.NOTIFICATION_OF_COMPLIANCE_P3,
+                        RequestStatus.CLOSED))
+                .thenReturn(false);
+        when(requestQueryService
+                .existsRequestByAccountAndType(
+                        accountId,
+                        RequestType.NOTIFICATION_OF_COMPLIANCE_P3))
                 .thenReturn(true);
 
         // Invoke
@@ -81,16 +163,21 @@ class NotificationOfComplianceP3CreateValidatorTest {
         // Verify
         assertThat(result).isEqualTo(validationResult);
         verify(requestQueryService, times(1))
-                .existsRequestByAccountAndType(accountId, RequestType.NOTIFICATION_OF_COMPLIANCE_P3);
-        verify(requestCreateValidatorService, never()).validate(anyLong(), anySet(), anySet());
+                .existsRequestByAccountAndTypeAndStatus(
+                        accountId,
+                        RequestType.NOTIFICATION_OF_COMPLIANCE_P3,
+                        RequestStatus.CLOSED);
+        verify(requestQueryService, times(1))
+                .existsRequestByAccountAndType(
+                        accountId,
+                        RequestType.NOTIFICATION_OF_COMPLIANCE_P3);
+        verify(requestCreateValidatorService, never())
+                .validate(any(OrganisationAccount.class), anySet(), anySet(), any(Phase.class));
     }
 
     @Test
     void validateAction_not_valid_when_invalid_start_date() {
         final long accountId = 1L;
-
-        when(requestQueryService.existsRequestByAccountAndType(accountId, RequestType.NOTIFICATION_OF_COMPLIANCE_P3))
-                .thenReturn(false);
 
         when(workFlowValidPeriodService.isValidStartDate(RequestType.NOTIFICATION_OF_COMPLIANCE_P3)).thenReturn(false);
 
@@ -98,10 +185,14 @@ class NotificationOfComplianceP3CreateValidatorTest {
         RequestCreateValidationResult result = validator.validateAction(accountId);
 
         // Verify
-        assertFalse(result.isValid());
-        verify(requestQueryService, times(1))
-                .existsRequestByAccountAndType(accountId, RequestType.NOTIFICATION_OF_COMPLIANCE_P3);
-        verify(requestCreateValidatorService, never()).validate(anyLong(), anySet(), anySet());
+        assertThat(result).isEqualTo(RequestCreateValidationResult.builder().valid(false).build());
+
+        verify(workFlowValidPeriodService, times(1)).isValidStartDate(RequestType.NOTIFICATION_OF_COMPLIANCE_P3);
+        verify(requestQueryService, never()).existsRequestByAccountAndTypeAndStatus(
+        		anyLong(),any(RequestType.class),any(RequestStatus.class));
+        verify(requestQueryService, never()).existsRequestByAccountAndType(anyLong(), any(RequestType.class));
+        verify(requestCreateValidatorService, never())
+                .validate(any(OrganisationAccount.class), anySet(), anySet(), any(Phase.class));
     }
 
     @Test
@@ -117,5 +208,10 @@ class NotificationOfComplianceP3CreateValidatorTest {
     @Test
     void getType() {
         assertThat(validator.getType()).isEqualTo(RequestCreateActionType.NOTIFICATION_OF_COMPLIANCE_P3);
+    }
+
+    @Test
+    void getApplicablePhase() {
+        assertThat(validator.getApplicablePhase()).isEqualTo(Phase.PHASE_3);
     }
 }

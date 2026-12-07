@@ -1,4 +1,14 @@
-<ng-container *ngIf="accountDetails$ | async as account">
+@if (startUpdateError$ | async; as startUpdateError) {
+  <div aria-labelledby="error-summary-title" class="govuk-error-summary" role="alert" tabindex="-1">
+    <h2 class="govuk-error-summary__title" id="error-summary-title">There is a problem</h2>
+    <div class="govuk-error-summary__body">
+      <ul class="govuk-list govuk-error-summary__list">
+        <li class="govuk-error-message">{{ startUpdateError }}</li>
+      </ul>
+    </div>
+  </div>
+}
+@if (accountDetails$ | async; as account) {
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-three-quarters">
       <esos-page-heading size="xl">
@@ -9,26 +19,40 @@
       </esos-page-heading>
     </div>
 
-    <div *ngIf="showStartTask$ | async" class="govuk-grid-column-one-quarter">
-      <button govukButton type="button" routerLink="process-actions" class="float-right">Start a new task</button>
-    </div>
+    @if (showStartTask$ | async) {
+      <div class="govuk-grid-column-one-quarter">
+        <button govukButton type="button" routerLink="process-actions" class="float-right">Start a new task</button>
+      </div>
+    }
   </div>
-</ng-container>
+}
 
 <govuk-tabs (selectedTab)="selectedTab($event)">
   <ng-template govukTab id="details" label="Details">
-    <esos-account-details *ngIf="(currentTab$ | async) === 'details'"></esos-account-details>
+    @if ((currentTab$ | async) === 'details') {
+      <esos-account-details (startUpdateError)="onStartUpdateError($event)"></esos-account-details>
+    }
   </ng-template>
   <ng-template govukTab id="phases" label="Phases">
-    <esos-phases *ngIf="(currentTab$ | async) === 'phases'"></esos-phases>
+    @if ((currentTab$ | async) === 'phases') {
+      <esos-phases></esos-phases>
+    }
   </ng-template>
-  <ng-template *ngIf="(userRoleType$ | async) !== 'VERIFIER'" govukTab id="users" label="Users and contacts">
-    <esos-operators *ngIf="(currentTab$ | async) === 'users'"></esos-operators>
-  </ng-template>
+  @if ((userRoleType$ | async) !== 'VERIFIER') {
+    <ng-template govukTab id="users" label="Users and contacts">
+      @if ((currentTab$ | async) === 'users') {
+        <esos-operators></esos-operators>
+      }
+    </ng-template>
+  }
   <ng-template govukTab id="workflows" label="Workflow history">
-    <esos-workflows *ngIf="(currentTab$ | async) === 'workflows'"></esos-workflows>
+    @if ((currentTab$ | async) === 'workflows') {
+      <esos-workflows></esos-workflows>
+    }
   </ng-template>
   <ng-template govukTab id="notes" label="Notes">
-    <esos-account-notes *ngIf="(currentTab$ | async) === 'notes'"></esos-account-notes>
+    @if ((currentTab$ | async) === 'notes') {
+      <esos-account-notes></esos-account-notes>
+    }
   </ng-template>
 </govuk-tabs>

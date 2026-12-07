@@ -21,4 +21,17 @@ public class ClassificationCodesMapper {
     					.build())
     			.toList();
 	}
+
+	public ClassificationCodes toClassificationCodes(List<ClassificationCode> codes) {
+		if (codes == null || codes.isEmpty()) {
+			return null;
+		}
+		// all codes of an account share the same type and name
+		ClassificationCode first = codes.getFirst();
+		return ClassificationCodes.builder()
+				.type(first.getType())
+				.otherTypeName(first.getName())
+				.codes(codes.stream().map(ClassificationCode::getCode).toList())
+				.build();
+	}
 }

@@ -6,9 +6,12 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import uk.gov.esos.api.account.service.AccountQueryService;
+import uk.gov.esos.api.account.organisation.domain.OrganisationAccount;
+import uk.gov.esos.api.account.organisation.domain.QualificationStatus;
+import uk.gov.esos.api.account.organisation.service.OrganisationAccountQueryService;
 import uk.gov.esos.api.authorization.core.domain.AppUser;
 import uk.gov.esos.api.authorization.rules.services.resource.AccountRequestAuthorizationResourceService;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.common.domain.enumeration.AccountType;
 import uk.gov.esos.api.workflow.request.core.domain.Request;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestCreateActionPayloadType;
@@ -23,6 +26,7 @@ import uk.gov.esos.api.workflow.request.flow.common.service.RequestCreateByReque
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -58,7 +62,7 @@ class AvailableRequestServiceTest {
     private EnabledWorkflowValidator enabledWorkflowValidator;
 
     @Mock
-    private AccountQueryService accountQueryService;
+    private OrganisationAccountQueryService organisationAccountQueryService;
 
     @BeforeEach
     public void setUp() {
@@ -70,7 +74,7 @@ class AvailableRequestServiceTest {
         requestCreateByRequestValidators.add(requestCreateValidatorC);
 
         availableRequestService = new AvailableRequestService(requestRepository, accountRequestAuthorizationResourceService,
-            requestCreateByAccountValidators, enabledWorkflowValidator, requestCreateByRequestValidators, accountQueryService);
+            requestCreateByAccountValidators, enabledWorkflowValidator, requestCreateByRequestValidators, organisationAccountQueryService);
     }
 
     @Test
@@ -78,12 +82,21 @@ class AvailableRequestServiceTest {
         final AppUser user = AppUser.builder().userId("user").build();
         final long accountId = 1L;
         final AccountType accountType = AccountType.ORGANISATION;
+        final QualificationStatus phase3Qualification = QualificationStatus.builder()
+                .phase(Phase.PHASE_3)
+                .qualified(true)
+                .build();
+        final OrganisationAccount account = OrganisationAccount.builder()
+        		.id(accountId)
+        		.accountType(accountType)
+        		.qualificationStatuses(List.of(phase3Qualification))
+        		.build();
         final RequestCreateValidationResult result = RequestCreateValidationResult.builder().valid(true).build();
         final HashSet<String> actionTypes = new HashSet<>();
         actionTypes.add(RequestCreateActionType.NOTIFICATION_OF_COMPLIANCE_P3.name());
         actionTypes.add(RequestCreateActionType.ORGANISATION_ACCOUNT_OPENING_SUBMIT_APPLICATION.name());
 
-        when(accountQueryService.getAccountType(accountId)).thenReturn(accountType);
+        when(organisationAccountQueryService.getAccountById(accountId)).thenReturn(account);
         when(enabledWorkflowValidator.isWorkflowEnabled(any(RequestType.class))).thenReturn(true);
         when(accountRequestAuthorizationResourceService.findRequestCreateActionsByAccountId(user, accountId))
                 .thenReturn(actionTypes);
@@ -95,7 +108,7 @@ class AvailableRequestServiceTest {
                 availableRequestService.getAvailableAccountWorkflows(accountId, user);
 
         // Verify
-        verify(accountQueryService, times(1)).getAccountType(accountId);
+        verify(organisationAccountQueryService, times(1)).getAccountById(accountId);
         verify(enabledWorkflowValidator, times(2)).isWorkflowEnabled(any());
         verify(accountRequestAuthorizationResourceService, times(1))
                 .findRequestCreateActionsByAccountId(user, accountId);
@@ -103,17 +116,79 @@ class AvailableRequestServiceTest {
 
         assertThat(availableWorkflows).containsExactly(Map.entry(RequestCreateActionType.NOTIFICATION_OF_COMPLIANCE_P3, result));
     }
+    
+    @Test
+    void getAvailableAccountWorkflows_exclude_unqualified_phase_actions_but_keep_phase_neutral_actions() {
+        final AppUser user = AppUser.builder().userId("user").build();
+        final long accountId = 1L;
+        final AccountType accountType = AccountType.ORGANISATION;
+
+        // Account is qualified for P4 only
+        final QualificationStatus phase4Qualification = QualificationStatus.builder()
+                .phase(Phase.PHASE_4)
+                .qualified(true)
+                .build();
+
+        final OrganisationAccount account = OrganisationAccount.builder()
+                .id(accountId)
+                .accountType(accountType)
+                .qualificationStatuses(List.of(phase4Qualification))
+                .build();
+
+        final RequestCreateValidationResult result = RequestCreateValidationResult.builder()
+                .valid(true)
+                .build();
+
+        final HashSet<String> actionTypes = new HashSet<>();
+        actionTypes.add(RequestCreateActionType.NOTIFICATION_OF_COMPLIANCE_P3.name());
+        actionTypes.add(RequestCreateActionType.ACCOUNT_CLOSURE.name());
+
+        when(organisationAccountQueryService.getAccountById(accountId)).thenReturn(account);
+        when(accountRequestAuthorizationResourceService.findRequestCreateActionsByAccountId(user, accountId))
+                .thenReturn(actionTypes);
+        when(enabledWorkflowValidator.isWorkflowEnabled(RequestType.NOTIFICATION_OF_COMPLIANCE_P3))
+                .thenReturn(true);
+        when(enabledWorkflowValidator.isWorkflowEnabled(RequestType.ACCOUNT_CLOSURE))
+                .thenReturn(true);
+        when(requestCreateValidatorA.getType())
+                .thenReturn(RequestCreateActionType.ACCOUNT_CLOSURE);
+        when(requestCreateValidatorA.validateAction(accountId))
+                .thenReturn(result);
+
+        // Invoke
+        final Map<RequestCreateActionType, RequestCreateValidationResult> availableWorkflows =
+                availableRequestService.getAvailableAccountWorkflows(accountId, user);
+
+        // Verify
+        assertThat(availableWorkflows)
+                .containsExactly(
+                        Map.entry(
+                                RequestCreateActionType.ACCOUNT_CLOSURE,
+                                result
+                        ))
+                .doesNotContainKey(RequestCreateActionType.NOTIFICATION_OF_COMPLIANCE_P3);
+        verify(organisationAccountQueryService, times(1))
+                .getAccountById(accountId);
+        verify(accountRequestAuthorizationResourceService, times(1))
+                .findRequestCreateActionsByAccountId(user, accountId);
+        verify(enabledWorkflowValidator, times(1))
+                .isWorkflowEnabled(RequestType.NOTIFICATION_OF_COMPLIANCE_P3);
+        verify(enabledWorkflowValidator, times(1))
+                .isWorkflowEnabled(RequestType.ACCOUNT_CLOSURE);
+        verify(requestCreateValidatorA, times(1)).validateAction(accountId);
+    }
 
     @Test
     void getAvailableAccountWorkflows_exclude_disallowed_workflows() {
         final AppUser user = AppUser.builder().userId("user").build();
         final long accountId = 1L;
         final AccountType accountType = AccountType.ORGANISATION;
+        final OrganisationAccount account = OrganisationAccount.builder().id(accountId).accountType(accountType).build();
         final HashSet<String> actionTypes = new HashSet<>();
         actionTypes.add(RequestCreateActionType.NOTIFICATION_OF_COMPLIANCE_P3.name());
         actionTypes.add(RequestCreateActionType.ORGANISATION_ACCOUNT_OPENING_SUBMIT_APPLICATION.name());
 
-        when(accountQueryService.getAccountType(accountId)).thenReturn(accountType);
+        when(organisationAccountQueryService.getAccountById(accountId)).thenReturn(account);
         when(enabledWorkflowValidator.isWorkflowEnabled(RequestType.NOTIFICATION_OF_COMPLIANCE_P3)).thenReturn(false);
         when(enabledWorkflowValidator.isWorkflowEnabled(RequestType.ORGANISATION_ACCOUNT_OPENING)).thenReturn(true);
         when(accountRequestAuthorizationResourceService.findRequestCreateActionsByAccountId(user, accountId))
@@ -124,7 +199,7 @@ class AvailableRequestServiceTest {
                 availableRequestService.getAvailableAccountWorkflows(accountId, user);
 
         // Verify
-        verify(accountQueryService, times(1)).getAccountType(accountId);
+        verify(organisationAccountQueryService, times(1)).getAccountById(accountId);
         verify(enabledWorkflowValidator, times(2)).isWorkflowEnabled(any());
         verify(accountRequestAuthorizationResourceService, times(1))
                 .findRequestCreateActionsByAccountId(user, accountId);
@@ -139,6 +214,15 @@ class AvailableRequestServiceTest {
         final long accountId = 1L;
         final String requestId = "NOC000001-P3";
         final AccountType accountType = AccountType.ORGANISATION;
+        final QualificationStatus phase3Qualification = QualificationStatus.builder()
+                .phase(Phase.PHASE_3)
+                .qualified(true)
+                .build();
+        final OrganisationAccount account = OrganisationAccount.builder()
+        		.id(accountId)
+        		.accountType(accountType)
+        		.qualificationStatuses(List.of(phase3Qualification))
+        		.build();
         final Request request = Request.builder().accountId(accountId).build();
         final HashSet<String> actionTypes = new HashSet<>();
         actionTypes.add(RequestCreateActionType.NOTIFICATION_OF_COMPLIANCE_P3.name());
@@ -150,7 +234,7 @@ class AvailableRequestServiceTest {
         final RequestCreateValidationResult result = RequestCreateValidationResult.builder().valid(true).build();
 
         when(requestRepository.findById(requestId)).thenReturn(Optional.of(request));
-        when(accountQueryService.getAccountType(accountId)).thenReturn(accountType);
+        when(organisationAccountQueryService.getAccountById(accountId)).thenReturn(account);
         when(accountRequestAuthorizationResourceService.findRequestCreateActionsByAccountId(user, accountId))
                 .thenReturn(actionTypes);
         when(enabledWorkflowValidator.isWorkflowEnabled(RequestType.NOTIFICATION_OF_COMPLIANCE_P3)).thenReturn(true);
@@ -164,7 +248,7 @@ class AvailableRequestServiceTest {
         // Verify
         assertThat(availableWorkflows).containsExactly(Map.entry(RequestCreateActionType.NOTIFICATION_OF_COMPLIANCE_P3, result));
         verify(requestRepository, times(1)).findById(requestId);
-        verify(accountQueryService, times(1)).getAccountType(accountId);
+        verify(organisationAccountQueryService, times(1)).getAccountById(accountId);
         verify(accountRequestAuthorizationResourceService, times(1))
                 .findRequestCreateActionsByAccountId(user, accountId);
         verify(enabledWorkflowValidator, times(1))

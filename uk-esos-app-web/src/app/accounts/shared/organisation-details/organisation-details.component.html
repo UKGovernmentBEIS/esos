@@ -3,15 +3,16 @@
   heading="Enter the organisation details"
   [caption]="headerCaption"
   (formSubmit)="submit()"
+  [showReturnLink]="showReturnLink"
   [showBackLink]="true"
-  [showCancelLink]="true"
-  [cancelLinkPath]="'../cancel'"
+  [showCancelLink]="showCancelLink"
+  cancelLinkPath="../cancel"
 >
   <div
     formControlName="registeredName"
     govuk-text-input
     label="Organisation name"
-    [widthClass]="'govuk-!-width-two-thirds'"
+    widthClass="govuk-!-width-two-thirds"
     autoComplete="organisation-name"
   ></div>
 

@@ -11,6 +11,7 @@ import { AccountNotesService } from 'esos-api';
   selector: 'esos-delete-account-note',
   templateUrl: './delete-account-note.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class DeleteAccountNoteComponent {
   accountId$ = this.route.paramMap.pipe(map((parameters) => +parameters.get('accountId')));

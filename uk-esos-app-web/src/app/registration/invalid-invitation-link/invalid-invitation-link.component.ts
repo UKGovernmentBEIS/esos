@@ -8,6 +8,7 @@ import { BehaviorSubject, map, tap } from 'rxjs';
   selector: 'esos-invalid-invitation-link',
   templateUrl: './invalid-invitation-link.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class InvalidInvitationLinkComponent {
   title$ = new BehaviorSubject<string>('');

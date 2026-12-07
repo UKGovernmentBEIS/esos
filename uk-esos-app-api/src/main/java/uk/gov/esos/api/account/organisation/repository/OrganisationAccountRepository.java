@@ -1,6 +1,8 @@
 package uk.gov.esos.api.account.organisation.repository;
 
 import jakarta.persistence.LockModeType;
+
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -10,6 +12,7 @@ import uk.gov.esos.api.account.organisation.domain.OrganisationAccountStatus;
 import uk.gov.esos.api.account.repository.AccountBaseRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface OrganisationAccountRepository
@@ -27,4 +30,7 @@ public interface OrganisationAccountRepository
 
     @Lock(value = LockModeType.PESSIMISTIC_READ)
     List<OrganisationAccount> findAllByRegistrationNumber(String registrationNumber);
+    
+    @EntityGraph(attributePaths = "qualificationStatuses")
+    Optional<OrganisationAccount> findById(Long accountId);
 }

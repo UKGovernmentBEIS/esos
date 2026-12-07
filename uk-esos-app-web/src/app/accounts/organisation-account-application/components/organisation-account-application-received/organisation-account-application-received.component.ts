@@ -12,7 +12,6 @@ import { UserStateDTO } from 'esos-api';
 @Component({
   selector: 'esos-organisation-account-application-received',
   templateUrl: './organisation-account-application-received.component.html',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SharedModule],
 })
@@ -26,7 +25,10 @@ export class OrganisationAccountApplicationReceivedComponent extends BaseSuccess
     map((newUserState) => newUserState?.status === 'ENABLED'),
   );
 
-  constructor(private readonly authStore: AuthStore, private readonly authService: AuthService) {
+  constructor(
+    private readonly authStore: AuthStore,
+    private readonly authService: AuthService,
+  ) {
     super();
   }
 }

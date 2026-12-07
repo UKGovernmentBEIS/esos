@@ -109,8 +109,53 @@ public enum RequestTaskType {
 
             );
         }
-    };
+    },
 
+    ORGANISATION_ACCOUNT_UPDATE_APPLICATION(true, RequestType.ORGANISATION_ACCOUNT_UPDATE) {
+        @Override
+        public List<RequestTaskActionType> getAllowedRequestTaskActionTypes() {
+            return List.of(
+                    RequestTaskActionType.ORGANISATION_ACCOUNT_UPDATE_SUBMIT_APPLICATION,
+                    RequestTaskActionType.ORGANISATION_ACCOUNT_UPDATE_SAVE_APPLICATION,
+                    RequestTaskActionType.ORGANISATION_ACCOUNT_UPDATE_CANCEL_APPLICATION
+            );
+        }
+    },
+
+    ORGANISATION_ACCOUNT_UPDATE_REVIEW(true, RequestType.ORGANISATION_ACCOUNT_UPDATE) {
+        @Override
+        public List<RequestTaskActionType> getAllowedRequestTaskActionTypes() {
+            return List.of(RequestTaskActionType.ORGANISATION_ACCOUNT_UPDATE_REVIEW_SUBMIT_DECISION);
+        }
+    },
+
+    NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT(true, RequestType.NOTIFICATION_OF_COMPLIANCE_P4) {
+        @Override
+        public List<RequestTaskActionType> getAllowedRequestTaskActionTypes() {
+            return List.of();
+        }
+    },
+
+    ACTION_PLAN_P4_APPLICATION_SUBMIT(true, RequestType.ACTION_PLAN_P4) {
+        @Override
+        public List<RequestTaskActionType> getAllowedRequestTaskActionTypes() {
+            return List.of();
+        }
+    },
+
+    PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT(true, RequestType.PROGRESS_UPDATE_1_P4) {
+        @Override
+        public List<RequestTaskActionType> getAllowedRequestTaskActionTypes() {
+            return List.of();
+        }
+    },
+
+    PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT(true, RequestType.PROGRESS_UPDATE_2_P4) {
+        @Override
+        public List<RequestTaskActionType> getAllowedRequestTaskActionTypes() {
+            return List.of();
+        }
+    };
 
     private final boolean assignable;
     private final RequestType requestType;

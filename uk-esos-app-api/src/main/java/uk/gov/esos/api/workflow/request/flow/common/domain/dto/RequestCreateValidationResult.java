@@ -35,9 +35,14 @@ public class RequestCreateValidationResult {
     @Builder.Default
     private Set<AccountStatus> applicableAccountStatuses = new HashSet<>();
 
-    @JsonProperty("requests")
+    @JsonProperty("blockingRequests")
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
     @Builder.Default
-    private Set<RequestType> reportedRequestTypes = new HashSet<>();
+    private Set<RequestType> blockingRequestTypes = new HashSet<>();
+    
+    @JsonProperty("prerequisiteRequests")
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    @Builder.Default
+    private Set<RequestType> prerequisiteRequestTypes = new HashSet<>();
 
 }

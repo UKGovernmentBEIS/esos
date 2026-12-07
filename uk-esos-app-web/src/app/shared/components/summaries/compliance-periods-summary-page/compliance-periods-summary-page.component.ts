@@ -3,7 +3,6 @@ import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core
 import { ActivatedRoute, Params, RouterLink } from '@angular/router';
 
 import { EnergyConsumptionDetailsSummaryTemplateComponent, WIZARD_STEP_HEADINGS } from '@shared/components/summaries';
-import { BooleanToTextPipe } from '@shared/pipes/boolean-to-text.pipe';
 import { PipesModule } from '@shared/pipes/pipes.module';
 import { SkipQuestionPipe } from '@shared/pipes/skip-question.pipe';
 
@@ -13,29 +12,19 @@ import {
   SummaryListColumnDirective,
   SummaryListColumnValueDirective,
   SummaryListComponent,
-  SummaryListRowActionsDirective,
-  SummaryListRowDirective,
-  SummaryListRowKeyDirective,
-  SummaryListRowValueDirective,
 } from 'govuk-components';
 
 import { SecondCompliancePeriod } from 'esos-api';
 
 @Component({
   selector: 'esos-compliance-periods-summary-page',
-  standalone: true,
   imports: [
     NgIf,
     PipesModule,
     RouterLink,
     EnergyConsumptionDetailsSummaryTemplateComponent,
-    BooleanToTextPipe,
     LinkDirective,
     SummaryListComponent,
-    SummaryListRowDirective,
-    SummaryListRowKeyDirective,
-    SummaryListRowValueDirective,
-    SummaryListRowActionsDirective,
     SummaryListColumnDirective,
     SummaryListColumnValueDirective,
     SummaryListColumnActionsDirective,

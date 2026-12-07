@@ -32,10 +32,12 @@ public class DatabaseLockRepository {
     }
 
     // Lock table due to insert race condition just to avoid the error log of constraint violation.
+    // The table holds more than one row (Keycloak keeps its own lock rows, e.g. ids 1 and 1000),
+    // so read a result list: every row is locked and the row count does not matter.
     public void obtainLock() {
         entityManager
                 .createNativeQuery("select 1 from public.databasechangeloglock for update")
-                .getSingleResult();
+                .getResultList();
     }
 
     public void unlock() {

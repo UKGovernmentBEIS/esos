@@ -42,6 +42,7 @@ import { AuthorityStatusPipe } from '../pipes/authority-status.pipe';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DestroySubject],
+  standalone: false,
 })
 export class AccountsUsersContactsComponent implements OnInit {
   readonly pageSize = pageSize;

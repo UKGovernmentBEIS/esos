@@ -16,7 +16,7 @@ import uk.gov.esos.api.mireport.common.progressupdate2submitteddata.ProgressUpda
 import uk.gov.esos.api.mireport.common.domain.dto.ReportingSearchCriteria;
 import uk.gov.esos.api.mireport.organisation.progressupdate2submitteddata.ProgressUpdate2CustomRepositoryImpl;
 import uk.gov.esos.api.mireport.organisation.progressupdate2submitteddata.ProgressUpdate2ReportGeneratorHandler;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 
 import java.time.LocalDateTime;
 import java.util.List;

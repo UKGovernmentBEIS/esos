@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { TaskService } from '@common/forms/services/task.service';
 import { requestTaskQuery, RequestTaskStore } from '@common/request-task/+state';
@@ -22,19 +22,17 @@ import {
 
 @Component({
   selector: 'esos-responsible-officer-confirmation-summary',
-  standalone: true,
   imports: [
     PageHeadingComponent,
     PendingButtonDirective,
     ButtonDirective,
-    RouterLink,
     ReturnToTaskOrActionPageComponent,
     ActionPlanResponsibleOfficerConfirmationComponent,
   ],
   templateUrl: './summary.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SummaryComponent {
+export class SummaryComponent implements OnInit {
   data = this.store.select(actionPlanQuery.selectResponsibleOfficerConfirmation)();
   isEditable = this.store.select(requestTaskQuery.selectIsEditable)();
   isSubTaskCompleted =
@@ -49,7 +47,9 @@ export class SummaryComponent {
     private readonly store: RequestTaskStore,
     private readonly route: ActivatedRoute,
     private readonly router: Router,
-  ) {
+  ) {}
+
+  ngOnInit(): void {
     if (this.route.snapshot.queryParams?.['change'] === 'true') {
       this.router.navigate([], { queryParams: { change: null }, queryParamsHandling: 'merge', replaceUrl: true });
     }

@@ -5,11 +5,17 @@ import { catchError, EmptyError, of, take, tap } from 'rxjs';
 import { CountryService } from '@core/services/country.service';
 
 // eslint-disable-next-line @angular-eslint/no-pipe-impure
-@Pipe({ name: 'country', pure: false })
+@Pipe({
+  name: 'country',
+  standalone: false,
+})
 export class CountryPipe implements PipeTransform {
   private latestValue = '';
 
-  constructor(private readonly countryService: CountryService, private readonly changeDetectorRef: ChangeDetectorRef) {}
+  constructor(
+    private readonly countryService: CountryService,
+    private readonly changeDetectorRef: ChangeDetectorRef,
+  ) {}
 
   transform(value: string): string {
     this.countryService

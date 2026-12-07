@@ -204,7 +204,6 @@ describe('TableComponent', () => {
     nameSortButton.click();
     fixture.detectChanges();
     expect(nameSortButton.getAttribute('aria-label')).toContain('Name sorted in descending order');
-
   });
 
   it('should display custom template', () => {

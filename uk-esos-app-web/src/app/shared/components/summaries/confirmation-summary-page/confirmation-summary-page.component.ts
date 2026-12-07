@@ -23,7 +23,6 @@ import { Confirmations } from 'esos-api';
 
 @Component({
   selector: 'esos-confirmation-summary-page',
-  standalone: true,
   imports: [
     GovukDatePipe,
     LinkDirective,

@@ -1,6 +1,6 @@
 import { NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, Signal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 
 import { TaskService } from '@common/forms/services/task.service';
 import { requestTaskQuery, RequestTaskStore } from '@common/request-task/+state';
@@ -29,8 +29,7 @@ interface ViewModel {
 
 @Component({
   selector: 'esos-contact-persons-summary',
-  standalone: true,
-  imports: [GovukComponentsModule, NgIf, PageHeadingComponent, RouterLink, ContactPersonsSummaryPageComponent],
+  imports: [GovukComponentsModule, NgIf, PageHeadingComponent, ContactPersonsSummaryPageComponent],
   templateUrl: './summary.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

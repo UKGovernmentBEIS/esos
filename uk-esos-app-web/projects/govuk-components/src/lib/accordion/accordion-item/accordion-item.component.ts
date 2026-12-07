@@ -15,8 +15,8 @@ import { BehaviorSubject, Observable, Subject, takeUntil, tap } from 'rxjs';
 import { ACCORDION, Accordion, isSessionStorageAvailable } from '../accordion';
 
 @Component({
-  selector: 'govuk-accordion-item',
   standalone: true,
+  selector: 'govuk-accordion-item',
   imports: [AsyncPipe, NgIf],
   templateUrl: './accordion-item.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

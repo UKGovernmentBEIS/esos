@@ -10,7 +10,6 @@ import uk.gov.esos.api.workflow.request.core.service.RequestTaskService;
 import uk.gov.esos.api.workflow.request.flow.common.actionhandler.RequestTaskActionHandler;
 import uk.gov.esos.api.workflow.request.flow.common.constants.BpmnProcessConstants;
 import uk.gov.esos.api.workflow.request.flow.common.domain.RequestTaskActionEmptyPayload;
-import uk.gov.esos.api.workflow.request.flow.esos.progressupdate1.phase3.submit.service.ProgressUpdate1P3SubmitService;
 import uk.gov.esos.api.workflow.request.flow.esos.progressupdate2.phase3.submit.service.ProgressUpdate2P3SubmitService;
 
 import java.time.LocalDateTime;

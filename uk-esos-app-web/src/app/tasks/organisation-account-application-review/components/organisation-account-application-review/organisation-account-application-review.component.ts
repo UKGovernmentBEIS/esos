@@ -12,7 +12,6 @@ import { OrganisationAccountOpeningApplicationRequestTaskPayload } from 'esos-ap
 @Component({
   selector: 'esos-organisation-account-application-review',
   templateUrl: './organisation-account-application-review.component.html',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     OrganisationAccountReviewDecisionComponent,

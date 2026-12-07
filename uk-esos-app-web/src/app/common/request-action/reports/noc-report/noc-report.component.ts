@@ -58,7 +58,6 @@ interface ViewModel {
 @Component({
   selector: 'esos-noc-report',
   templateUrl: './noc-report.component.html',
-  standalone: true,
   imports: [
     NgIf,
     PageHeadingComponent,

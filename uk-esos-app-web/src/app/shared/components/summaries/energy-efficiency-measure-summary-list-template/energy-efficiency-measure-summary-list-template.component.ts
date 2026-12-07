@@ -12,7 +12,6 @@ import { EnergyEfficiencyMeasure } from 'esos-api';
 
 @Component({
   selector: 'esos-energy-efficiency-measure-summary-list-template',
-  standalone: true,
   imports: [
     SummaryListRowDirective,
     SummaryListRowKeyDirective,

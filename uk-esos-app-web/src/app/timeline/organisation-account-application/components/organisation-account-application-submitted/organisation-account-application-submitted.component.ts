@@ -16,7 +16,6 @@ type ViewModel = {
 
 @Component({
   selector: 'esos-organisation-account-application-submitted',
-  standalone: true,
   imports: [OrganisationAccountSummaryComponent, ParticipantUserDetailsComponent, NgIf],
   templateUrl: './organisation-account-application-submitted.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

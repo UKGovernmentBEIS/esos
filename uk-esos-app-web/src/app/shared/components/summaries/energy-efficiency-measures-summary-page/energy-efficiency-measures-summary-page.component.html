@@ -37,25 +37,19 @@
   <h2 class="govuk-heading-m govuk-!-margin-bottom-7">Energy efficiency measures added</h2>
 }
 
-@for (energyEfficiencyMeasure of data?.energyEfficiencyMeasures; track measureIndex; let measureIndex = $index) {
+@for (energyEfficiencyMeasure of data?.energyEfficiencyMeasures; track $index) {
   <div class="govuk-summary-card">
     <div class="govuk-summary-card__title-wrapper">
       <h2 class="govuk-summary-card__title">{{ energyEfficiencyMeasure.measureName }}</h2>
       @if (isEditable) {
         <ul class="govuk-summary-card__actions">
           <li class="govuk-summary-card__action">
-            <a
-              govukLink
-              class="govuk-link--no-visited-state"
-              [routerLink]="[measureIndex + '/' + stepUrls.EDIT_MEASURE]"
+            <a govukLink class="govuk-link--no-visited-state" [routerLink]="[$index + '/' + stepUrls.EDIT_MEASURE]"
               >Edit</a
             >
           </li>
           <li class="govuk-summary-card__action">
-            <a
-              govukLink
-              class="govuk-link--no-visited-state"
-              [routerLink]="[measureIndex + '/' + stepUrls.REMOVE_MEASURE]"
+            <a govukLink class="govuk-link--no-visited-state" [routerLink]="[$index + '/' + stepUrls.REMOVE_MEASURE]"
               >Remove</a
             >
           </li>

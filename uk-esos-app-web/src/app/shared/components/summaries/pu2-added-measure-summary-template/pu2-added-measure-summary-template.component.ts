@@ -10,7 +10,6 @@ import { ProgressUpdate2P3AddedMeasure } from 'esos-api';
 
 @Component({
   selector: 'esos-pu2-added-measure-summary-template',
-  standalone: true,
   imports: [EstimationMethodTypePipe, GovukComponentsModule, MeasureSchemePipe],
   templateUrl: './pu2-added-measure-summary-template.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

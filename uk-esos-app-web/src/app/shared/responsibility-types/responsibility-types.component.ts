@@ -11,7 +11,6 @@ import { existingControlContainer } from '../providers/control-container.factory
 @Component({
   selector: 'esos-responsibility-types',
   templateUrl: './responsibility-types.component.html',
-  standalone: true,
   imports: [EnergyAssessmentTypesPipe, GovukComponentsModule, ReactiveFormsModule],
   viewProviders: [existingControlContainer],
 })

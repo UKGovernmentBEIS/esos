@@ -1,14 +1,11 @@
-import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
 import { TagColor } from './tag-color.type';
 
 @Component({
   selector: 'govuk-tag',
-  standalone: true,
-  imports: [NgClass],
   template: `
-    <strong class="govuk-tag" [ngClass]="color ? 'govuk-tag--' + color : null">
+    <strong class="govuk-tag {{ color ? 'govuk-tag--' + color : '' }}">
       <ng-content></ng-content>
     </strong>
   `,

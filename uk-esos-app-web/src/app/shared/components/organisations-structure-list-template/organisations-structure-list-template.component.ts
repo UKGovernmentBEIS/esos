@@ -29,7 +29,6 @@ type OrganisationTableElement = Partial<OrganisationAssociatedWithRU> & { index:
 
 @Component({
   selector: 'esos-organisation-structure-list-table',
-  standalone: true,
   imports: [
     LinkDirective,
     MoreLessComponent,

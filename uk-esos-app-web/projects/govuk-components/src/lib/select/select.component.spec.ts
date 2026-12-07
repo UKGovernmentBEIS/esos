@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 
+import { GovukValidators } from '../error-message';
 import { SelectComponent } from './select.component';
 
 describe('SelectComponent', () => {
@@ -14,7 +15,7 @@ describe('SelectComponent', () => {
         govuk-select
         [options]="[
           { text: 'First', value: 1 },
-          { text: 'Second', value: 2 }
+          { text: 'Second', value: 2 },
         ]"
         [formControl]="control"
       >
@@ -82,4 +83,63 @@ describe('SelectComponent', () => {
 
     expect(hostComponent.control.value).toEqual(1);
   });
+});
+
+describe('SelectComponent errors', () => {
+  @Component({
+    standalone: true,
+    imports: [SelectComponent, ReactiveFormsModule],
+    template: `
+      <form [formGroup]="form">
+        <div govuk-select label="User" formControlName="user" [options]="[{ text: 'First', value: 1 }]"></div>
+        <button type="submit">Submit</button>
+      </form>
+    `,
+  })
+  class TestComponent {
+    form: FormGroup;
+  }
+
+  const submitEmpty = (updateOn: 'submit' | 'change'): ComponentFixture<TestComponent> => {
+    const fixture = TestBed.createComponent(TestComponent);
+    fixture.componentInstance.form = new FormGroup(
+      { user: new FormControl(null, GovukValidators.required('Select a user')) },
+      { updateOn },
+    );
+    fixture.detectChanges();
+
+    fixture.nativeElement.querySelector('button').click();
+    fixture.detectChanges();
+
+    return fixture;
+  };
+
+  it.each(['submit', 'change'] as const)('should show a single error once submitted (updateOn: %s)', (updateOn) => {
+    const element: HTMLElement = submitEmpty(updateOn).nativeElement;
+    const errors = element.querySelectorAll('.govuk-error-message');
+
+    expect(errors).toHaveLength(1);
+    expect(errors[0].textContent).toContain('Select a user');
+    expect(element.querySelector('select').classList).toContain('govuk-select--error');
+    expect(element.querySelector('div[govuk-select]').classList).toContain('govuk-form-group--error');
+  });
+
+  it.each(['submit', 'change'] as const)(
+    'should clear the error once a value is selected and submitted (updateOn: %s)',
+    (updateOn) => {
+      const fixture = submitEmpty(updateOn);
+      const element: HTMLElement = fixture.nativeElement;
+      const select = element.querySelector('select');
+
+      select.value = select.options[0].value;
+      select.dispatchEvent(new Event('change'));
+      element.querySelector('button').click();
+      fixture.detectChanges();
+
+      expect(fixture.componentInstance.form.value).toEqual({ user: 1 });
+      expect(element.querySelectorAll('.govuk-error-message')).toHaveLength(0);
+      expect(select.classList).not.toContain('govuk-select--error');
+      expect(element.querySelector('div[govuk-select]').classList).not.toContain('govuk-form-group--error');
+    },
+  );
 });

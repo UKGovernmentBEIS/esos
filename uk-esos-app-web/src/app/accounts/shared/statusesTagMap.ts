@@ -10,4 +10,7 @@ export const statusesTagMap: Record<RequestDetailsDTO['requestStatus'], string> 
   CLOSED: 'CLOSED',
   EXEMPT: 'EXEMPT',
   TERMINATED: 'TERMINATED',
+  DISCONTINUED: 'DISCONTINUED',
+  NOT_STARTED: 'NOT STARTED',
+  COMPLETED_WITH_FAILURES: 'COMPLETED WITH FAILURES',
 };

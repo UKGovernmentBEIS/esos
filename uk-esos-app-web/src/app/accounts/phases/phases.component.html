@@ -1,32 +1,47 @@
-<h2 class="govuk-heading-m">Phases</h2>
-@if (report$ | async; as reports) {
-  @for (report of reports; track report) {
-    <h3 class="govuk-heading-s">{{ report.phase | phases }}</h3>
-    <ul class="govuk-list">
-      @for (details of report.reportsDetails; track details) {
-        <li class="search-results-list_item">
-          <div class="govuk-grid-row">
-            <div class="govuk-grid-column-three-quarters">
-              <a [routerLink]="['phases', details.id]" govukLink>
-                {{ details.requestType | i18nSelect: reportsTypesTagsMap }}
-              </a>
-            </div>
-            <div class="govuk-grid-column-one-quarter govuk-!-text-align-right">
-              <govuk-tag [color]="details.requestStatus | statusTagColor">
-                {{ details.requestStatus | i18nSelect: reportsStatusesTagMap }}
-              </govuk-tag>
-            </div>
-          </div>
-        </li>
-      }
-    </ul>
+<div class="govuk-grid-row">
+  <h2 class="govuk-heading-m govuk-grid-column-three-quarters">Phases</h2>
+  @if (showStartTask$ | async) {
+    <div class="govuk-grid-column-one-quarter">
+      <button govukButton type="button" routerLink="process-actions" class="float-right">Start a new task</button>
+    </div>
   }
+</div>
+@if (report$ | async; as reports) {
+  @if ((noAvailableProcesses$ | async) === false && (accountDetails$ | async)?.status !== 'DENIED') {
+    @for (report of reports; track report) {
+      <h3 class="govuk-heading-s">{{ report.phase | phases }}</h3>
+      <ul class="govuk-list">
+        @for (details of report.reportsDetails; track details) {
+          <li class="search-results-list_item">
+            <div class="govuk-grid-row">
+              <div class="govuk-grid-column-three-quarters">
+                @if (details.requestStatus !== 'NOT_STARTED') {
+                  <a [routerLink]="['phases', details.id]" govukLink>
+                    {{ details.requestType | i18nSelect: reportsTypesTagsMap }}
+                  </a>
+                } @else {
+                  {{ details.requestType | i18nSelect: reportsTypesTagsMap }}
+                }
+              </div>
+              <div class="govuk-grid-column-one-quarter govuk-!-text-align-right">
+                <govuk-tag [color]="details.requestStatus | statusTagColor">
+                  {{ details.requestStatus | i18nSelect: reportsStatusesTagMap }}
+                </govuk-tag>
+              </div>
+            </div>
+          </li>
+        }
+      </ul>
+    }
 
-  @if ((totalReportsNumber$ | async) > 0 && showPagination$ | async) {
-    <govuk-pagination
-      [count]="totalReportsNumber$ | async"
-      (currentPageChange)="page$.next($event)"
-      [pageSize]="pageSize"
-    ></govuk-pagination>
+    @if ((totalReportsNumber$ | async) > 0 && showPagination$ | async) {
+      <govuk-pagination
+        [count]="totalReportsNumber$ | async"
+        (currentPageChange)="page$.next($event)"
+        [pageSize]="pageSize"
+      ></govuk-pagination>
+    }
+  } @else {
+    <p class="govuk-body">There are no available processes.</p>
   }
 }

@@ -1,4 +1,4 @@
-import { AsyncPipe, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -8,7 +8,6 @@ import { catchBadRequest, ErrorCodes } from '@error/business-errors';
 import { UserInputSummaryTemplateComponent } from '@shared/components/user-input-summary/user-input-summary.component';
 import { PageHeadingComponent } from '@shared/page-heading/page-heading.component';
 import { PipesModule } from '@shared/pipes/pipes.module';
-import { SummaryHeaderComponent } from '@shared/summary-header/summary-header.component';
 
 import { ButtonDirective } from 'govuk-components';
 
@@ -19,16 +18,7 @@ import { UserRegistrationStore } from '../store/user-registration.store';
 @Component({
   selector: 'esos-summary',
   templateUrl: './summary.component.html',
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    ButtonDirective,
-    NgIf,
-    PageHeadingComponent,
-    PipesModule,
-    SummaryHeaderComponent,
-    UserInputSummaryTemplateComponent,
-  ],
+  imports: [AsyncPipe, ButtonDirective, PageHeadingComponent, PipesModule, UserInputSummaryTemplateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SummaryComponent {

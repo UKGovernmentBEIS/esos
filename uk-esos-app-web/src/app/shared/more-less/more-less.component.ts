@@ -3,7 +3,6 @@ import { ChangeDetectionStrategy, Component, computed, Input, OnInit, Signal, si
 
 @Component({
   selector: 'esos-more-less-text',
-  standalone: true,
   imports: [NgIf, NgStyle],
   templateUrl: './more-less.component.html',
   styleUrls: ['./more-less.component.scss'],

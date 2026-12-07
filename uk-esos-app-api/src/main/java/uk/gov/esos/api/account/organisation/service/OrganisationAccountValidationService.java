@@ -6,10 +6,15 @@ import uk.gov.esos.api.account.client.service.CompanyInformationService;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccount;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccountStatus;
 import uk.gov.esos.api.account.organisation.repository.OrganisationAccountRepository;
+import uk.gov.esos.api.common.domain.ClassificationCodes;
+import uk.gov.esos.api.common.domain.ClassificationType;
 import uk.gov.esos.api.common.exception.BusinessException;
 import uk.gov.esos.api.common.exception.ErrorCode;
+import uk.gov.esos.api.referencedata.service.SicCodeService;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -17,6 +22,7 @@ public class OrganisationAccountValidationService {
 
     private final OrganisationAccountRepository repository;
     private final CompanyInformationService companyInformationService;
+    private final SicCodeService sicCodeService;
 
     /**
      * Validates whether there is a LIVE organisation account with the provided registration number.
@@ -55,5 +61,34 @@ public class OrganisationAccountValidationService {
         if(registrationNumber != null) {
             companyInformationService.getCompanyProfile(registrationNumber);
         }
+    }
+
+    public void validateSicCodes(ClassificationCodes classificationCodes) {
+        this.validateSicClassificationType(classificationCodes);
+        this.validateUniqueSicCodes(classificationCodes);
+        sicCodeService.validateSicCodes(classificationCodes);
+    }
+
+    private void validateUniqueSicCodes(ClassificationCodes classificationCodes) {
+        List<String> codes = Objects.requireNonNullElse(classificationCodes.getCodes(), List.of());
+        List<String> duplicateCodes = codes.stream()
+                .filter(code -> Collections.frequency(codes, code) > 1)
+                .distinct()
+                .toList();
+        if (!duplicateCodes.isEmpty()) {
+            throw new BusinessException(ErrorCode.DUPLICATE_SIC_CODES, duplicateCodes.toArray());
+        }
+    }
+
+    private void validateSicClassificationType(ClassificationCodes classificationCodes) {
+        if (classificationCodes == null || classificationCodes.getType() != ClassificationType.SIC) {
+            throw new BusinessException(ErrorCode.INVALID_SIC_CODES, getCodes(classificationCodes));
+        }
+    }
+
+    private Object[] getCodes(ClassificationCodes classificationCodes) {
+        return classificationCodes == null || classificationCodes.getCodes() == null
+                ? new Object[0]
+                : classificationCodes.getCodes().toArray();
     }
 }

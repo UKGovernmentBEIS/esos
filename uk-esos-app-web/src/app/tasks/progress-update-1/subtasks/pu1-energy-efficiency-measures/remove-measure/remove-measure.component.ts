@@ -17,7 +17,6 @@ import {
 @Component({
   selector: 'esos-remove-measure',
   templateUrl: './remove-measure.component.html',
-  standalone: true,
   imports: [GovukComponentsModule, PageHeadingComponent, RouterLink, PendingButtonDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -11,7 +11,6 @@ import { EnergySavingsOpportunities } from 'esos-api';
 
 @Component({
   selector: 'esos-energy-savings-opportunities-summary-page',
-  standalone: true,
   imports: [
     EnergyConsumptionDetailsWithCostSummaryTemplateComponent,
     EnergySavingsCategoriesDetailsWithCostSummaryTemplateComponent,

@@ -5,7 +5,7 @@ interface ErrorData {
 }
 
 export interface NotificationErrorData {
-  code: 'NOC1001' | 'NOC1002';
+  code: 'NOC1001' | 'NOC1002' | 'NOC1003';
   data: Array<Array<ErrorData>>;
   message: string;
 }

@@ -42,8 +42,8 @@ export class ButtonDirective {
     return nativeElement.tagName === 'A';
   }
   @HostListener('keydown', ['$event'])
-  onKeyDown(event: KeyboardEvent): void {
-    if (event.code === 'Space') {
+  onKeyDown(event: Event): void {
+    if ((event as KeyboardEvent)?.code === 'Space') {
       event.target.dispatchEvent(new MouseEvent('click'));
     }
   }

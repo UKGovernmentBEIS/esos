@@ -1,12 +1,15 @@
 package uk.gov.esos.api.workflow.request.flow.esos.actionplan.phase3.common.validation;
 
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+
+import uk.gov.esos.api.account.organisation.domain.OrganisationAccount;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccountStatus;
+import uk.gov.esos.api.account.organisation.service.OrganisationAccountQueryService;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestCreateActionType;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestStatus;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestType;
@@ -18,6 +21,10 @@ import uk.gov.esos.api.workflowperiod.service.WorkFlowValidPeriodService;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.anySet;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -36,63 +43,349 @@ class ActionPlanP3CreateValidatorTest {
 
     @Mock
     private WorkFlowValidPeriodService workFlowValidPeriodService;
+    
+    @Mock
+    private OrganisationAccountQueryService organisationAccountQueryService;
 
     @Test
     void validateAction() {
         final long accountId = 1L;
-        final RequestCreateValidationResult validationResult = RequestCreateValidationResult.builder().valid(true).build();
+        final OrganisationAccount account = OrganisationAccount.builder()
+                .id(accountId)
+                .build();
 
-        when(requestQueryService.existsRequestByAccountAndTypeAndStatus(accountId, RequestType.ACTION_PLAN_P3, RequestStatus.IN_PROGRESS))
+        final RequestCreateValidationResult validationResult =
+                RequestCreateValidationResult.builder()
+                        .valid(true)
+                        .build();
+
+        when(workFlowValidPeriodService.isValidStartDate(RequestType.ACTION_PLAN_P3)).thenReturn(true);
+        when(requestQueryService
+                .existsRequestByAccountAndTypeAndStatus(
+                        accountId,
+                        RequestType.ACTION_PLAN_P3,
+                        RequestStatus.CLOSED))
                 .thenReturn(false);
-
-        when(requestCreateValidatorService
-                .validate(accountId, Set.of(OrganisationAccountStatus.LIVE), Set.of()))
+        when(requestQueryService
+                .existsRequestByAccountAndTypeAndStatusIn(
+                        accountId,
+                        RequestType.ACTION_PLAN_P3,
+                        Set.of(
+                                RequestStatus.IN_PROGRESS,
+                                RequestStatus.COMPLETED)))
+                .thenReturn(false);
+        when(requestQueryService
+        		.existsRequestByAccountAndTypeAndStatusIn(
+                        accountId,
+                        RequestType.PROGRESS_UPDATE_1_P3,
+                        Set.of(
+                                RequestStatus.IN_PROGRESS,
+                                RequestStatus.COMPLETED)))
+                .thenReturn(false);
+        when(requestQueryService
+        		.existsRequestByAccountAndTypeAndStatusIn(
+                        accountId,
+                        RequestType.PROGRESS_UPDATE_2_P3,
+                        Set.of(
+                                RequestStatus.IN_PROGRESS,
+                                RequestStatus.COMPLETED)))
+                .thenReturn(false);
+        when(organisationAccountQueryService.getAccountById(accountId)).thenReturn(account);
+        when(requestCreateValidatorService.validate(
+                account,
+                Set.of(OrganisationAccountStatus.LIVE),
+                Set.of(),
+                Phase.PHASE_3))
                 .thenReturn(validationResult);
-
-        when(workFlowValidPeriodService.isValidStartDate(RequestType.ACTION_PLAN_P3))
-                .thenReturn(true);
-
 
         // Invoke
         RequestCreateValidationResult result = validator.validateAction(accountId);
 
         // Verify
         assertThat(result).isEqualTo(validationResult);
-        verify(requestQueryService, times(1))
-                .existsRequestByAccountAndTypeAndStatus(accountId, RequestType.ACTION_PLAN_P3, RequestStatus.IN_PROGRESS);
-        verify(requestCreateValidatorService, times(1))
-                .validate(accountId, Set.of(OrganisationAccountStatus.LIVE), Set.of());
+        verify(requestCreateValidatorService)
+                .validate(
+                        account,
+                        Set.of(OrganisationAccountStatus.LIVE),
+                        Set.of(),
+                        Phase.PHASE_3);
     }
 
     @Test
-    void validatePU1Canceled() {
+    void validateAction_not_valid_when_invalid_start_date() {
         final long accountId = 1L;
-        final RequestCreateValidationResult validationResult = RequestCreateValidationResult.builder().valid(true).build();
 
-        when(requestQueryService.existsRequestByAccountAndTypeAndStatus(accountId, RequestType.ACTION_PLAN_P3, RequestStatus.IN_PROGRESS))
-                .thenReturn(false);
-
-        when(requestQueryService.existsRequestByAccountAndTypeAndStatus(accountId, RequestType.ACTION_PLAN_P3, RequestStatus.COMPLETED))
-                .thenReturn(false);
-
-        when(requestQueryService.existsRequestByAccountAndTypeAndStatus(accountId, RequestType.PROGRESS_UPDATE_1_P3, RequestStatus.COMPLETED))
-                .thenReturn(false);
-
-        when(requestQueryService.existsRequestByAccountAndTypeAndStatus(accountId, RequestType.PROGRESS_UPDATE_1_P3, RequestStatus.IN_PROGRESS))
-                .thenReturn(false);
-
-        when(requestCreateValidatorService
-                .validate(accountId, Set.of(OrganisationAccountStatus.LIVE), Set.of()))
-                .thenReturn(validationResult);
-
-        when(workFlowValidPeriodService.isValidStartDate(RequestType.ACTION_PLAN_P3))
-                .thenReturn(true);
-
+        when(workFlowValidPeriodService.isValidStartDate(RequestType.ACTION_PLAN_P3)).thenReturn(false);
 
         // Invoke
         RequestCreateValidationResult result = validator.validateAction(accountId);
 
-        Assertions.assertTrue(result.isValid());
+        // Verify
+        assertThat(result).isEqualTo(
+                RequestCreateValidationResult.builder()
+                        .valid(false)
+                        .build());
+
+        verify(workFlowValidPeriodService, times(1)).isValidStartDate(RequestType.ACTION_PLAN_P3);
+
+        verify(requestQueryService, never())
+                .existsRequestByAccountAndTypeAndStatus(
+                        anyLong(),
+                        any(RequestType.class),
+                        any(RequestStatus.class));
+        verify(requestQueryService, never())
+                .existsRequestByAccountAndTypeAndStatusIn(
+                        anyLong(),
+                        any(RequestType.class),
+                        anySet());
+
+        verify(requestCreateValidatorService, never())
+                .validate(
+                        any(OrganisationAccount.class),
+                        anySet(),
+                        anySet(),
+                        any(Phase.class));
+    }
+
+    @Test
+    void validateAction_not_valid_when_closed_request_exists() {
+        final long accountId = 1L;
+
+        when(workFlowValidPeriodService.isValidStartDate(RequestType.ACTION_PLAN_P3)).thenReturn(true);
+        when(requestQueryService
+                .existsRequestByAccountAndTypeAndStatus(
+                        accountId,
+                        RequestType.ACTION_PLAN_P3,
+                        RequestStatus.CLOSED))
+                .thenReturn(true);
+
+        // Invoke
+        RequestCreateValidationResult result = validator.validateAction(accountId);
+
+        // Verify
+        assertThat(result).isEqualTo(
+                RequestCreateValidationResult.builder()
+                        .valid(false)
+                        .build());
+        verify(requestQueryService, times(1))
+                .existsRequestByAccountAndTypeAndStatus(
+                        accountId,
+                        RequestType.ACTION_PLAN_P3,
+                        RequestStatus.CLOSED);
+        verify(requestQueryService, never())
+                .existsRequestByAccountAndTypeAndStatusIn(
+                        anyLong(),
+                        any(RequestType.class),
+                        anySet());
+        verify(requestCreateValidatorService, never())
+                .validate(
+                        any(OrganisationAccount.class),
+                        anySet(),
+                        anySet(),
+                        any(Phase.class));
+    }
+
+    @Test
+    void validateAction_not_valid_when_action_plan_has_blocking_status() {
+        final long accountId = 1L;
+
+        when(workFlowValidPeriodService.isValidStartDate(RequestType.ACTION_PLAN_P3)).thenReturn(true);
+        when(requestQueryService
+                .existsRequestByAccountAndTypeAndStatus(
+                        accountId,
+                        RequestType.ACTION_PLAN_P3,
+                        RequestStatus.CLOSED))
+                .thenReturn(false);
+        when(requestQueryService
+                .existsRequestByAccountAndTypeAndStatusIn(
+                        accountId,
+                        RequestType.ACTION_PLAN_P3,
+                        Set.of(
+                                RequestStatus.IN_PROGRESS,
+                                RequestStatus.COMPLETED)))
+                .thenReturn(true);
+
+        // Invoke
+        RequestCreateValidationResult result = validator.validateAction(accountId);
+
+        // Verify
+        assertThat(result).isEqualTo(
+                RequestCreateValidationResult.builder()
+                        .valid(false)
+                        .blockingRequestTypes(
+                                Set.of(RequestType.ACTION_PLAN_P3))
+                        .build());
+
+        verify(requestQueryService, times(1))
+                .existsRequestByAccountAndTypeAndStatusIn(
+                        accountId,
+                        RequestType.ACTION_PLAN_P3,
+                        Set.of(
+                                RequestStatus.IN_PROGRESS,
+                                RequestStatus.COMPLETED));
+
+        verify(requestCreateValidatorService, never())
+                .validate(
+                        any(OrganisationAccount.class),
+                        anySet(),
+                        anySet(),
+                        any(Phase.class));
+    }
+
+    @Test
+    void validateAction_not_valid_when_progress_update_1_is_in_progress_or_completed() {
+        final long accountId = 1L;
+
+        when(workFlowValidPeriodService.isValidStartDate(RequestType.ACTION_PLAN_P3)).thenReturn(true);
+        when(requestQueryService
+                .existsRequestByAccountAndTypeAndStatus(
+                        accountId,
+                        RequestType.ACTION_PLAN_P3,
+                        RequestStatus.CLOSED))
+                .thenReturn(false);
+        when(requestQueryService
+                .existsRequestByAccountAndTypeAndStatusIn(
+                        accountId,
+                        RequestType.ACTION_PLAN_P3,
+                        Set.of(
+                                RequestStatus.IN_PROGRESS,
+                                RequestStatus.COMPLETED)))
+                .thenReturn(false);
+        when(requestQueryService
+        		.existsRequestByAccountAndTypeAndStatusIn(
+                        accountId,
+                        RequestType.PROGRESS_UPDATE_1_P3,
+                        Set.of(
+                                RequestStatus.IN_PROGRESS,
+                                RequestStatus.COMPLETED)))
+                .thenReturn(true);
+
+        // Invoke
+        RequestCreateValidationResult result = validator.validateAction(accountId);
+
+        // Verify
+        assertThat(result).isEqualTo(
+                RequestCreateValidationResult.builder()
+                        .valid(false)
+                        .blockingRequestTypes(
+                                Set.of(RequestType.PROGRESS_UPDATE_1_P3))
+                        .build());
+        verify(requestCreateValidatorService, never())
+                .validate(
+                        any(OrganisationAccount.class),
+                        anySet(),
+                        anySet(),
+                        any(Phase.class));
+    }
+
+    @Test
+    void validateAction_not_valid_when_progress_update_2_is_in_progress_or_completed() {
+        final long accountId = 1L;
+
+        when(workFlowValidPeriodService.isValidStartDate(RequestType.ACTION_PLAN_P3)).thenReturn(true);
+        when(requestQueryService
+                .existsRequestByAccountAndTypeAndStatus(
+                        accountId,
+                        RequestType.ACTION_PLAN_P3,
+                        RequestStatus.CLOSED))
+                .thenReturn(false);
+        when(requestQueryService
+                .existsRequestByAccountAndTypeAndStatusIn(
+                        accountId,
+                        RequestType.ACTION_PLAN_P3,
+                        Set.of(
+                                RequestStatus.IN_PROGRESS,
+                                RequestStatus.COMPLETED)))
+                .thenReturn(false);
+        when(requestQueryService
+        		.existsRequestByAccountAndTypeAndStatusIn(
+                        accountId,
+                        RequestType.PROGRESS_UPDATE_1_P3,
+                        Set.of(
+                                RequestStatus.IN_PROGRESS,
+                                RequestStatus.COMPLETED)))
+                .thenReturn(false);
+        when(requestQueryService
+        		.existsRequestByAccountAndTypeAndStatusIn(
+                        accountId,
+                        RequestType.PROGRESS_UPDATE_2_P3,
+                        Set.of(
+                                RequestStatus.IN_PROGRESS,
+                                RequestStatus.COMPLETED)))
+                .thenReturn(true);
+
+        // Invoke
+        RequestCreateValidationResult result = validator.validateAction(accountId);
+
+        // Verify
+        assertThat(result).isEqualTo(
+                RequestCreateValidationResult.builder()
+                        .valid(false)
+                        .blockingRequestTypes(
+                                Set.of(RequestType.PROGRESS_UPDATE_2_P3))
+                        .build());
+        verify(requestCreateValidatorService, never())
+                .validate(
+                        any(OrganisationAccount.class),
+                        anySet(),
+                        anySet(),
+                        any(Phase.class));
+    }
+
+    @Test
+    void validateAction_not_valid_when_both_progress_updates_are_blocking() {
+        final long accountId = 1L;
+
+        when(workFlowValidPeriodService.isValidStartDate(RequestType.ACTION_PLAN_P3)).thenReturn(true);
+        when(requestQueryService
+                .existsRequestByAccountAndTypeAndStatus(
+                        accountId,
+                        RequestType.ACTION_PLAN_P3,
+                        RequestStatus.CLOSED))
+                .thenReturn(false);
+        when(requestQueryService
+                .existsRequestByAccountAndTypeAndStatusIn(
+                        accountId,
+                        RequestType.ACTION_PLAN_P3,
+                        Set.of(
+                                RequestStatus.IN_PROGRESS,
+                                RequestStatus.COMPLETED)))
+                .thenReturn(false);
+        when(requestQueryService
+        		.existsRequestByAccountAndTypeAndStatusIn(
+                        accountId,
+                        RequestType.PROGRESS_UPDATE_1_P3,
+                        Set.of(
+                                RequestStatus.IN_PROGRESS,
+                                RequestStatus.COMPLETED)))
+                .thenReturn(true);
+        when(requestQueryService
+        		.existsRequestByAccountAndTypeAndStatusIn(
+                        accountId,
+                        RequestType.PROGRESS_UPDATE_2_P3,
+                        Set.of(
+                                RequestStatus.IN_PROGRESS,
+                                RequestStatus.COMPLETED)))
+                .thenReturn(true);
+
+        // Invoke
+        RequestCreateValidationResult result = validator.validateAction(accountId);
+
+        // Verify
+        assertThat(result).isEqualTo(
+                RequestCreateValidationResult.builder()
+                        .valid(false)
+                        .blockingRequestTypes(
+                                Set.of(
+                                        RequestType.PROGRESS_UPDATE_1_P3,
+                                        RequestType.PROGRESS_UPDATE_2_P3))
+                        .build());
+        verify(requestCreateValidatorService, never())
+                .validate(
+                        any(OrganisationAccount.class),
+                        anySet(),
+                        anySet(),
+                        any(Phase.class));
     }
 
     @Test
@@ -110,4 +403,8 @@ class ActionPlanP3CreateValidatorTest {
         assertThat(validator.getType()).isEqualTo(RequestCreateActionType.ACTION_PLAN_P3);
     }
 
+    @Test
+    void getApplicablePhase() {
+        assertThat(validator.getApplicablePhase()).isEqualTo(Phase.PHASE_3);
+    }
 }

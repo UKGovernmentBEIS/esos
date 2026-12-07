@@ -1,114 +1,214 @@
-<h2 esos-summary-header class="govuk-heading-m">Organisation details</h2>
+<div class="summary-heading govuk-grid-row">
+  <h2 esos-summary-header class="govuk-heading-m govuk-grid-column-two-thirds">Organisation details</h2>
+  <div class="govuk-grid-column-one-third">
+    <ng-content select="[summary-actions]"></ng-content>
+  </div>
+</div>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <ng-content select="[update-warning]"></ng-content>
+  </div>
+</div>
+<ng-content select="[summary-notice]"></ng-content>
 
 <dl govuk-summary-list class="govuk-!-margin-bottom-9">
   <div govukSummaryListRow>
     <dt govukSummaryListRowKey>Is the UK organisation registered at Companies House?</dt>
     <dd govukSummaryListRowValue>{{ organisation?.registrationNumber ? 'Yes' : 'No' }}</dd>
-    <dd *ngIf="isEditable && canChangeRN" govukSummaryListRowActions>
-      <a
-        govukLink
-        [routerLink]="[linkPrefix]"
-        [relativeTo]="route"
-        aria-label="Change if the UK organization is registered with Companies House"
-      >
-        Change
-      </a>
-    </dd>
-  </div>
-
-  <ng-container *ngIf="organisation.registrationNumber as registrationNumber">
-    <div govukSummaryListRow>
-      <dt govukSummaryListRowKey>Company Registration Number</dt>
-      <dd govukSummaryListRowValue>{{ registrationNumber }}</dd>
-      <dd *ngIf="isEditable && canChangeRN" govukSummaryListRowActions>
-        <a govukLink [routerLink]="[linkPrefix]" [relativeTo]="route" aria-label="Change company registration number">
+    @if (isEditable && canChangeRN) {
+      <dd govukSummaryListRowActions>
+        <a
+          govukLink
+          [routerLink]="[linkPrefix]"
+          [relativeTo]="route"
+          aria-label="Change if the UK organization is registered with Companies House"
+        >
           Change
         </a>
       </dd>
-    </div>
-  </ng-container>
+    }
+  </div>
+
+  @if (organisation.registrationNumber; as registrationNumber) {
+    <ng-container>
+      <div govukSummaryListRow>
+        <dt govukSummaryListRowKey>Company Registration Number</dt>
+        <dd govukSummaryListRowValue>{{ registrationNumber }}</dd>
+        @if (isEditable && canChangeRN) {
+          <dd govukSummaryListRowActions>
+            <a
+              govukLink
+              [routerLink]="[linkPrefix]"
+              [relativeTo]="route"
+              aria-label="Change company registration number"
+            >
+              Change
+            </a>
+          </dd>
+        }
+      </div>
+    </ng-container>
+  }
 
   <div govukSummaryListRow>
     <dt govukSummaryListRowKey>Organisation name</dt>
     <dd govukSummaryListRowValue>{{ organisation.name }}</dd>
-    <dd *ngIf="isEditable" govukSummaryListRowActions>
-      <a govukLink [routerLink]="[linkPrefix] + '/details'" [relativeTo]="route" aria-label="Change organisation name">
-        Change
-      </a>
-    </dd>
+    @if (isEditable) {
+      <dd govukSummaryListRowActions>
+        <a
+          govukLink
+          [routerLink]="[linkPrefix] + '/details'"
+          [relativeTo]="route"
+          aria-label="Change organisation name"
+        >
+          Change
+        </a>
+      </dd>
+    }
   </div>
 
   <div govukSummaryListRow>
     <dt govukSummaryListRowKey>Activity codes</dt>
-    <dd govukSummaryListRowValue>
-      Classification type: {{ organisation.type | classificationType }}<br />
-      <ng-container *ngIf="organisation.type === 'OTHER'">
-        Classification name: {{ organisation.otherTypeName }} <br />
-      </ng-container>
-      Codes: {{ organisation.codes?.join(', ') }}
-    </dd>
+    @if (organisation.type === 'OTHER') {
+      <dd govukSummaryListRowValue>
+        Classification type: {{ organisation.type | classificationType }}<br />
+        <ng-container> Classification name: {{ organisation.otherTypeName }} <br /> </ng-container>
+        Codes: {{ organisation.codes?.join(', ') }}
+      </dd>
+    } @else {
+      <dd govukSummaryListRowValue>SIC codes: {{ organisation.codes?.join(', ') }}</dd>
+    }
 
-    <dd *ngIf="isEditable" govukSummaryListRowActions>
-      <a govukLink [routerLink]="[linkPrefix] + '/details'" [relativeTo]="route" aria-label="Change activity codes">
-        Change
-      </a>
-    </dd>
+    @if (isEditable) {
+      <dd govukSummaryListRowActions>
+        <a
+          govukLink
+          [routerLink]="[linkPrefix] + '/details'"
+          [relativeTo]="route"
+          [attr.aria-label]="organisation.type === 'OTHER' ? 'Change activity codes' : 'Change SIC codes'"
+        >
+          Change
+        </a>
+      </dd>
+    }
   </div>
 
   <div govukSummaryListRow>
     <dt govukSummaryListRowKey>Address</dt>
     <dd govukSummaryListRowValue>
       {{ organisation.line1 }} <br />
-      <span *ngIf="organisation?.line2 as line2">{{ line2 }}</span>
+      @if (organisation?.line2; as line2) {
+        <span>{{ line2 }}</span>
+      }
     </dd>
 
-    <dd *ngIf="isEditable" govukSummaryListRowActions>
-      <a govukLink [routerLink]="[linkPrefix] + '/details'" [relativeTo]="route" aria-label="Change address">
-        Change
-      </a>
-    </dd>
+    @if (isEditable) {
+      <dd govukSummaryListRowActions>
+        <a govukLink [routerLink]="[linkPrefix] + '/details'" [relativeTo]="route" aria-label="Change address">
+          Change
+        </a>
+      </dd>
+    }
   </div>
 
   <div govukSummaryListRow>
     <dt govukSummaryListRowKey>Town or city</dt>
     <dd govukSummaryListRowValue>{{ organisation.city }}</dd>
-    <dd *ngIf="isEditable" govukSummaryListRowActions>
-      <a govukLink [routerLink]="[linkPrefix] + '/details'" [relativeTo]="route" aria-label="Change town or city">
-        Change
-      </a>
-    </dd>
+    @if (isEditable) {
+      <dd govukSummaryListRowActions>
+        <a govukLink [routerLink]="[linkPrefix] + '/details'" [relativeTo]="route" aria-label="Change town or city">
+          Change
+        </a>
+      </dd>
+    }
   </div>
 
   <div govukSummaryListRow>
     <dt govukSummaryListRowKey>County</dt>
     <dd govukSummaryListRowValue>{{ organisation.county }}</dd>
-    <dd *ngIf="isEditable" govukSummaryListRowActions>
-      <a govukLink [routerLink]="[linkPrefix] + '/details'" [relativeTo]="route" aria-label="Change county"> Change </a>
-    </dd>
+    @if (isEditable) {
+      <dd govukSummaryListRowActions>
+        <a govukLink [routerLink]="[linkPrefix] + '/details'" [relativeTo]="route" aria-label="Change county">
+          Change
+        </a>
+      </dd>
+    }
   </div>
 
   <div govukSummaryListRow>
     <dt govukSummaryListRowKey>Postcode</dt>
     <dd govukSummaryListRowValue>{{ organisation.postcode }}</dd>
-    <dd *ngIf="isEditable" govukSummaryListRowActions>
-      <a govukLink [routerLink]="[linkPrefix] + '/details'" [relativeTo]="route" aria-label="Change postcode">
-        Change
-      </a>
-    </dd>
+    @if (isEditable) {
+      <dd govukSummaryListRowActions>
+        <a govukLink [routerLink]="[linkPrefix] + '/details'" [relativeTo]="route" aria-label="Change postcode">
+          Change
+        </a>
+      </dd>
+    }
   </div>
 
   <div govukSummaryListRow>
     <dt govukSummaryListRowKey>Location of registered office or principal place of activity</dt>
     <dd govukSummaryListRowValue>{{ organisation.competentAuthority | competentAuthorityLocation }}</dd>
-    <dd *ngIf="isEditable && canChangeCA" govukSummaryListRowActions>
-      <a
-        govukLink
-        [routerLink]="[linkPrefix] + '/location'"
-        [relativeTo]="route"
-        aria-label="Change location of registered office or principal place of activity"
-      >
-        Change
-      </a>
-    </dd>
+    @if (isEditable && canChangeCA) {
+      <dd govukSummaryListRowActions>
+        <a
+          govukLink
+          [routerLink]="[linkPrefix] + '/location'"
+          [relativeTo]="route"
+          aria-label="Change location of registered office or principal place of activity"
+        >
+          Change
+        </a>
+      </dd>
+    }
   </div>
+
+  @for (phase of qualificationPhases; track $index) {
+    <ng-container>
+      @if (qualificationStatusEntry(phase); as entry) {
+        <ng-container>
+          <div govukSummaryListRow>
+            <dt govukSummaryListRowKey>{{ qualificationStatusContent[phase].questionHeading }}</dt>
+            <dd govukSummaryListRowValue>
+              {{
+                entry.qualified ? qualificationStatusContent[phase].yesLabel : qualificationStatusContent[phase].noLabel
+              }}
+            </dd>
+            @if (isEditable && canChangeQualificationStatus) {
+              <dd govukSummaryListRowActions>
+                <a
+                  govukLink
+                  [routerLink]="[linkPrefix] + '/' + phaseRouteSlug(phase)"
+                  [relativeTo]="route"
+                  [attr.aria-label]="qualificationStatusContent[phase].changeAnswerAriaLabel"
+                >
+                  Change
+                </a>
+              </dd>
+            }
+          </div>
+
+          @if (entry.qualified === false) {
+            <div govukSummaryListRow>
+              <dt govukSummaryListRowKey>{{ qualificationStatusContent[phase].reasonHeading }}</dt>
+              <dd govukSummaryListRowValue>{{ entry.reason }}</dd>
+              @if (isEditable && canChangeQualificationStatus) {
+                <dd govukSummaryListRowActions>
+                  <a
+                    govukLink
+                    [routerLink]="[linkPrefix] + '/' + phaseRouteSlug(phase) + '-reason'"
+                    [relativeTo]="route"
+                    [attr.aria-label]="qualificationStatusContent[phase].changeReasonAriaLabel"
+                  >
+                    Change
+                  </a>
+                </dd>
+              }
+            </div>
+          }
+        </ng-container>
+      }
+    </ng-container>
+  }
 </dl>

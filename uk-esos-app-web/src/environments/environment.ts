@@ -2,7 +2,6 @@
 // `ng build --prod` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
-import { KeycloakOptions } from 'keycloak-angular';
 import { KeycloakConfig, KeycloakInitOptions } from 'keycloak-js';
 
 // Add here your keycloak setup infos
@@ -19,15 +18,6 @@ const keycloakInitOptions: KeycloakInitOptions = {
   responseMode: 'query',
 };
 
-const keycloakOptions: KeycloakOptions = {
-  config: keycloakConfig,
-  initOptions: keycloakInitOptions,
-  enableBearerInterceptor: true,
-  loadUserProfileAtStartUp: true,
-  bearerExcludedUrls: [],
-  shouldAddToken: ({ url }) => !url.includes('api.pwnedpasswords.com'),
-};
-
 const apiOptions = {
   baseUrl: '//localhost:8080/api',
 };
@@ -38,9 +28,10 @@ const timeoutBanner = {
 
 export const environment = {
   production: false,
-  keycloakOptions,
   apiOptions,
   timeoutBanner,
+  keycloakConfig,
+  keycloakInitOptions,
 };
 
 /*

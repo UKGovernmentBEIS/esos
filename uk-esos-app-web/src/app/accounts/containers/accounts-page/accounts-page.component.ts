@@ -40,6 +40,7 @@ interface ViewModel {
   templateUrl: './accounts-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DestroySubject],
+  standalone: false,
 })
 export class AccountsPageComponent implements OnInit {
   vm$: Observable<ViewModel> = combineLatest([

@@ -7,7 +7,6 @@ import { map } from 'rxjs';
 
 import { TaskServiceExtended } from '@common/forms/services/task.service';
 import { requestTaskQuery, RequestTaskStore } from '@common/request-task/+state';
-import { PageHeadingComponent } from '@shared/page-heading/page-heading.component';
 import { WizardStepComponent } from '@shared/wizard/wizard-step.component';
 import { NotificationTaskPayload } from '@tasks/notification/notification.types';
 import { TASK_FORM } from '@tasks/task-form.token';
@@ -20,8 +19,7 @@ import { sendNotificationFormProvider } from './send-to-restricted-form.provider
 
 @Component({
   selector: 'esos-send-to-restricted',
-  standalone: true,
-  imports: [PageHeadingComponent, WizardStepComponent, GovukComponentsModule, ReactiveFormsModule],
+  imports: [WizardStepComponent, GovukComponentsModule, ReactiveFormsModule],
   templateUrl: './send-to-restricted.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [sendNotificationFormProvider],

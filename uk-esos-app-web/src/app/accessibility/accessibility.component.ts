@@ -5,7 +5,6 @@ import { PageHeadingComponent } from '@shared/page-heading/page-heading.componen
 
 @Component({
   selector: 'esos-accessibility',
-  standalone: true,
   templateUrl: './accessibility.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [PageHeadingComponent, BackToTopComponent],

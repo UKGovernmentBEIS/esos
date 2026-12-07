@@ -16,7 +16,6 @@ import { energySavingsAchievedDetailsFormProvider } from './energy-savings-achie
 @Component({
   selector: 'esos-energy-savings-achieved-details',
   templateUrl: './energy-savings-achieved-details.component.html',
-  standalone: true,
   imports: [GovukComponentsModule, ReactiveFormsModule, WizardStepComponent],
   providers: [energySavingsAchievedDetailsFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -24,6 +24,7 @@ import { map } from 'rxjs';
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class InvitationComponent {
   operatorInvitedUserInfoDTO$ = this.activatedRoute.data.pipe(map((data) => data?.operatorInvitedUserInfoDTO));

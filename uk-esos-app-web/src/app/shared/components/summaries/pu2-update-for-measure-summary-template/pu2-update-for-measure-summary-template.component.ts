@@ -14,7 +14,6 @@ import { ProgressUpdate2P3EnergyEfficiencyMeasure } from 'esos-api';
 
 @Component({
   selector: 'esos-pu2-update-for-measure-summary-template',
-  standalone: true,
   imports: [BooleanToTextPipe, EstimationMethodTypePipe, GovukComponentsModule, NgTemplateOutlet, RouterLink],
   templateUrl: './pu2-update-for-measure-summary-template.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

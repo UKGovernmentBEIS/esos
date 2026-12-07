@@ -1,0 +1,7 @@
+import { OrganisationAccountPayload, OrganisationAccountUpdateApplicationRequestTaskPayload } from 'esos-api';
+
+export type UpdateOrganisationAccountTaskPayload = OrganisationAccountUpdateApplicationRequestTaskPayload;
+
+export type UpdateOrganisationAccountUpdatedDetails = OrganisationAccountPayload;
+
+export type UpdateOrganisationAccountSubtask = keyof UpdateOrganisationAccountTaskPayload;

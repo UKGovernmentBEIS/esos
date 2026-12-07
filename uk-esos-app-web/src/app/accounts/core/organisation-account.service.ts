@@ -9,6 +9,7 @@ import { PendingRequestService } from '@core/guards/pending-request.service';
 import { BusinessErrorService } from '@error/business-error/business-error.service';
 import { ErrorCode } from '@error/not-found-error';
 import { taskNotFoundError } from '@shared/errors/request-task-error';
+import { QualificationStatus } from '@shared/interfaces';
 import cleanDeep from 'clean-deep';
 
 import { OrganisationAccountPayload, RequestCreateActionProcessDTO, RequestsService } from 'esos-api';
@@ -59,7 +60,19 @@ export class OrganisationAccountService {
       type: state.type,
       otherTypeName: state.otherTypeName,
       codes: state.codes,
+      qualificationStatuses: this.mapQualificationStatuses(state.qualificationStatus),
     };
+  }
+
+  protected mapQualificationStatuses(
+    qualificationStatus: QualificationStatus,
+  ): OrganisationAccountPayload['qualificationStatuses'] {
+    return qualificationStatus.map(({ phase, qualified, reason }) => {
+      if (qualified === null) {
+        throw new Error(`Qualification status for ${phase} has not been answered`);
+      }
+      return { phase, qualified, reason: reason ?? undefined };
+    });
   }
 
   get payload(): OrganisationAccountPayload {
@@ -76,6 +89,7 @@ export class OrganisationAccountService {
       type: state.type,
       otherTypeName: state.otherTypeName,
       codes: state.codes,
+      qualificationStatuses: this.mapQualificationStatuses(state.qualificationStatus),
     };
   }
 }

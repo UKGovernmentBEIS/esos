@@ -14,6 +14,7 @@ import uk.gov.esos.api.reporting.actionplan.common.domain.QActionPlanEntity;
 import uk.gov.esos.api.reporting.progressupdate.progressupdate1.common.domain.QProgressUpdate1Entity;
 import uk.gov.esos.api.reporting.progressupdate.progressupdate2.common.domain.QProgressUpdate2Entity;
 import uk.gov.esos.api.workflow.request.core.domain.QRequest;
+import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestStatus;
 
 @Service
 public class ProgressUpdate2CustomRepositoryImpl implements ProgressUpdate2CustomRepository {
@@ -53,7 +54,8 @@ public class ProgressUpdate2CustomRepositoryImpl implements ProgressUpdate2Custo
                 .leftJoin(requestAliasForAP).on(requestAliasForAP.id.eq(actionPlanEntity.id))
                 .leftJoin(requestAliasForPU1).on(requestAliasForPU1.id.eq(progressUpdate1Entity.id))
                 .where(progressUpdate2Entity.phase.eq(searchCriteria.getPhase())
-                        .and(account.accountType.eq(searchCriteria.getAccountType())))
+                        .and(account.accountType.eq(searchCriteria.getAccountType()))
+                        .and(requestAliasForPU2.status.eq(RequestStatus.COMPLETED)))
                 .orderBy(progressUpdate2Entity.id.asc());
 
         return ProgressUpdate2SearchResults.builder()

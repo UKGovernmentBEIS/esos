@@ -112,4 +112,22 @@ describe('CancelComponent', () => {
     });
     expect(navigateSpy).toHaveBeenCalledTimes(1);
   });
+
+  it('should submit cancel organisation account update task action', () => {
+    createComponent({
+      requestTask: { id: 1, type: 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION' },
+      allowedRequestTaskActions: ['ORGANISATION_ACCOUNT_UPDATE_CANCEL_APPLICATION'],
+    } as Partial<RequestTaskItemDTO>);
+    const cancelServiceSpy = jest.spyOn(cancelTaskService, 'cancel');
+    cancelServiceSpy.mockClear();
+
+    page.submitButton.click();
+    fixture.detectChanges();
+
+    expect(cancelServiceSpy).toHaveBeenCalledTimes(1);
+    expect(cancelServiceSpy).toHaveBeenCalledWith({
+      requestTaskId: 1,
+      requestTaskActionType: 'ORGANISATION_ACCOUNT_UPDATE_CANCEL_APPLICATION',
+    });
+  });
 });

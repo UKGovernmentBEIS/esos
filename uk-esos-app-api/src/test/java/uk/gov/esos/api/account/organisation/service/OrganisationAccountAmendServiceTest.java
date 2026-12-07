@@ -10,6 +10,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import uk.gov.esos.api.account.organisation.domain.ClassificationCode;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccount;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccountStatus;
+import uk.gov.esos.api.common.domain.Phase;
+import uk.gov.esos.api.account.organisation.domain.QualificationStatus;
 import uk.gov.esos.api.account.organisation.domain.dto.OrganisationAccountDTO;
 import uk.gov.esos.api.account.organisation.repository.OrganisationAccountRepository;
 import uk.gov.esos.api.common.domain.ClassificationCodes;
@@ -69,6 +71,10 @@ class OrganisationAccountAmendServiceTest {
         		.code("sicCode")
         		.build())
         	      .collect(Collectors.toList());
+        List<QualificationStatus> existingQualificationStatuses = List.of(
+            QualificationStatus.builder().phase(Phase.PHASE_3).qualified(true).build(),
+            QualificationStatus.builder().phase(Phase.PHASE_4).qualified(false).reason("Not yet assessed").build()
+        );
         OrganisationAccount existingAccount = OrganisationAccount.builder()
             .id(accountId)
             .name("initialName")
@@ -84,6 +90,7 @@ class OrganisationAccountAmendServiceTest {
                 .postcode("089")
                 .build())
             .classificationCodes(sicCodes)
+            .qualificationStatuses(existingQualificationStatuses)
             .build();
 
         when(accountQueryService.getAccountById(accountId)).thenReturn(existingAccount);
@@ -114,5 +121,7 @@ class OrganisationAccountAmendServiceTest {
         assertEquals(updatedAddress.getCity(), updatedAccountAddress.getCity());
         assertEquals(updatedAddress.getCounty(), updatedAccountAddress.getCounty());
         assertEquals(updatedAddress.getPostcode(), updatedAccountAddress.getPostcode());
+
+        assertEquals(existingQualificationStatuses, updatedAccount.getQualificationStatuses());
     }
 }

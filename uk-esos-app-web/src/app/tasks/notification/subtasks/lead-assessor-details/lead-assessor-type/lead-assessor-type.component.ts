@@ -17,7 +17,6 @@ import { LeadAssessorTypeFormProvider } from './lead-assessor-type-form.provider
 @Component({
   selector: 'esos-lead-assessor-type',
   templateUrl: './lead-assessor-type.component.html',
-  standalone: true,
   imports: [InternalExternalPipe, SharedModule, WizardStepComponent],
   providers: [LeadAssessorTypeFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,

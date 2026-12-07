@@ -4,8 +4,8 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { MessageValidationErrors } from './message-validation-errors';
 
 @Component({
-  selector: 'govuk-error-message',
   standalone: true,
+  selector: 'govuk-error-message',
   imports: [KeyValuePipe, NgForOf],
   templateUrl: './error-message.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

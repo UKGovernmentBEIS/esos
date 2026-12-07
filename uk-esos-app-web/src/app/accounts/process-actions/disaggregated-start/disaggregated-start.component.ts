@@ -1,5 +1,4 @@
-import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { PageHeadingComponent } from '@shared/page-heading/page-heading.component';
@@ -14,12 +13,11 @@ import { processActionsDetailsTypesMap } from '../process-actions-map';
 
 @Component({
   selector: 'esos-disaggregated-start',
-  standalone: true,
-  imports: [PageHeadingComponent, PendingButtonDirective, ButtonDirective, AsyncPipe],
+  imports: [PageHeadingComponent, PendingButtonDirective, ButtonDirective],
   templateUrl: './disaggregated-start.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DisaggregatedStartComponent {
+export class DisaggregatedStartComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly activatedRoute = inject(ActivatedRoute);
   private readonly processActionsService = inject(ProcessActionsService);
@@ -28,7 +26,7 @@ export class DisaggregatedStartComponent {
   requestType: RequestCreateActionProcessDTO['requestCreateActionType'] =
     this.router.getCurrentNavigation()?.extras?.state?.requestType;
 
-  constructor() {
+  ngOnInit(): void {
     if (this.accountId === undefined || !this.requestType) {
       this.router.navigate(['../'], { relativeTo: this.activatedRoute });
     }

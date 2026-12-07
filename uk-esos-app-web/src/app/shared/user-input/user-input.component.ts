@@ -7,6 +7,7 @@ import { existingControlContainer } from '../providers/control-container.factory
   selector: 'esos-user-input',
   templateUrl: './user-input.component.html',
   viewProviders: [existingControlContainer],
+  standalone: false,
 })
 export class UserInputComponent {
   @Input() phoneType: 'full' | 'national';

@@ -1434,4 +1434,70 @@ This is an automatic email - please do not reply to this address.'
     </rollback>
     </changeSet>
 
+    <changeSet id="0_1_0_add_notification_template_ORGANISATION_ACCOUNT_UPDATE_APPROVED" author="stylianos.ntouvos@keyes.eu">
+        <comment>
+            Email to the operator who submitted the organisation account update, sent when the regulator
+            approves the essential changes.
+            Params: esosHelpdesk.
+        </comment>
+        <sql>
+            <![CDATA[
+            INSERT INTO notification_template (
+                id,
+                name,
+                subject,
+                text)
+            VALUES (
+            nextval('notification_template_seq'),
+           'OrganisationAccountUpdateApproved',
+           'Update account details request approved - Manage your ESOS reporting',
+           'Your request to update the organisation account details has been approved.
+
+You can now view the updated data at the ‘Organisation details’ tab of the account.
+
+If you think you should not have received this email, you must [contact the UK ESOS Helpdesk](mailto:${esosHelpdesk}).
+
+This is an automatic email - please do not reply to this address.'
+       )]]>
+        </sql>
+        <rollback>
+            <sql>
+                DELETE FROM notification_template WHERE name = 'OrganisationAccountUpdateApproved';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_add_notification_template_ORGANISATION_ACCOUNT_UPDATE_REJECTED" author="stylianos.ntouvos@keyes.eu">
+        <comment>
+            Email to the operator who submitted the organisation account update, sent when the regulator
+            rejects the essential changes.
+            Params: reason, esosHelpdesk.
+        </comment>
+        <sql>
+            <![CDATA[
+            INSERT INTO notification_template (
+                id,
+                name,
+                subject,
+                text)
+            VALUES (
+            nextval('notification_template_seq'),
+           'OrganisationAccountUpdateRejected',
+           'Update account details request rejected - Manage your ESOS reporting',
+           'Your request to update the organisation account details has been rejected.
+
+This is because ${reason}.
+
+If you think you should not have received this email, you must [contact the UK ESOS Helpdesk](mailto:${esosHelpdesk}).
+
+This is an automatic email - please do not reply to this address.'
+       )]]>
+        </sql>
+        <rollback>
+            <sql>
+                DELETE FROM notification_template WHERE name = 'OrganisationAccountUpdateRejected';
+            </sql>
+        </rollback>
+    </changeSet>
+
 </databaseChangeLog>

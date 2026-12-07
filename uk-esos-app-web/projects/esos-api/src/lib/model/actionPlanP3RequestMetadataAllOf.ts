@@ -11,5 +11,5 @@
  */
 
 export interface ActionPlanP3RequestMetadataAllOf {
-  phase?: 'PHASE_3';
+  phase?: 'PHASE_3' | 'PHASE_4';
 }

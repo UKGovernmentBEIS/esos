@@ -3,7 +3,7 @@ package uk.gov.esos.api.workflow.request.flow.esos.progressupdate1.phase3.submit
 import lombok.RequiredArgsConstructor;
 import org.mapstruct.factory.Mappers;
 import org.springframework.stereotype.Service;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.reporting.progressupdate.progressupdate1.common.domain.ProgressUpdate1SubmitParams;
 import uk.gov.esos.api.reporting.progressupdate.progressupdate1.common.service.ProgressUpdate1Service;
 import uk.gov.esos.api.workflow.request.core.domain.Request;

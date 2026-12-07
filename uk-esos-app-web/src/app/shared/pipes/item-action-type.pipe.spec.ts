@@ -69,6 +69,10 @@ describe('ItemActionTypePipe', () => {
     );
     expect(pipe.transform('PROGRESS_UPDATE_2_APPLICATION_CANCELLED')).toEqual('Progress Update 2 cancelled');
 
+    expect(pipe.transform('PHASE_3_WORKFLOWS_CLOSURE')).toEqual('Closure of Phase 3 open workflows is completed');
+
+    expect(pipe.transform('REQUEST_CLOSED')).toEqual('Workflow was closed');
+
     expect(pipe.transform(undefined)).toEqual('Approved Application');
   });
 });

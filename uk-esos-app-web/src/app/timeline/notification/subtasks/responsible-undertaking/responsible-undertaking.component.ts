@@ -17,7 +17,6 @@ interface ViewModel {
 
 @Component({
   selector: 'esos-timeline-responsible-undertaking',
-  standalone: true,
   imports: [PageHeadingComponent, NgIf, ResponsibleUndertakingSummaryPageComponent],
   templateUrl: './responsible-undertaking.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

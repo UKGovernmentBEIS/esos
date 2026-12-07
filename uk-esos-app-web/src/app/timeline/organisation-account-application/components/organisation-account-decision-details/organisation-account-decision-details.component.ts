@@ -1,12 +1,10 @@
-import { LowerCasePipe, NgIf } from '@angular/common';
+import { LowerCasePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
 import { SummaryHeaderComponent } from '@shared/summary-header/summary-header.component';
 
 import {
-  LinkDirective,
   SummaryListComponent,
-  SummaryListRowActionsDirective,
   SummaryListRowDirective,
   SummaryListRowKeyDirective,
   SummaryListRowValueDirective,
@@ -16,13 +14,9 @@ import { AccountOpeningDecisionPayload } from 'esos-api';
 
 @Component({
   selector: 'esos-organisation-account-decision-details',
-  standalone: true,
   imports: [
     SummaryHeaderComponent,
-    LinkDirective,
-    NgIf,
     SummaryListComponent,
-    SummaryListRowActionsDirective,
     SummaryListRowDirective,
     SummaryListRowKeyDirective,
     SummaryListRowValueDirective,

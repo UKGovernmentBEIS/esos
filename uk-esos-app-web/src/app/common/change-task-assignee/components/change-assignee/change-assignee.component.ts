@@ -12,7 +12,6 @@ import { BusinessErrorService } from '@error/business-error/business-error.servi
 import { catchNotFoundRequest, ErrorCode } from '@error/not-found-error';
 import { taskNotFoundError } from '@shared/errors/request-task-error';
 import { PageHeadingComponent } from '@shared/page-heading/page-heading.component';
-import { PendingButtonDirective } from '@shared/pending-button.directive';
 import { UserFullNamePipe } from '@shared/pipes/user-full-name.pipe';
 
 import { GovukComponentsModule, GovukSelectOption, GovukValidators } from 'govuk-components';
@@ -28,11 +27,10 @@ interface ViewModel {
 
 @Component({
   selector: 'esos-change-assignee',
-  standalone: true,
   templateUrl: './change-assignee.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [UserFullNamePipe],
-  imports: [NgIf, AsyncPipe, ReactiveFormsModule, GovukComponentsModule, PageHeadingComponent, PendingButtonDirective],
+  imports: [NgIf, AsyncPipe, ReactiveFormsModule, GovukComponentsModule, PageHeadingComponent],
 })
 export class ChangeAssigneeComponent {
   private readonly UNASSIGNED_VALUE = 'unassigned_dummy_value'; // shouldn't be a uuid (uuid represent user ids)
@@ -106,7 +104,7 @@ export class ChangeAssigneeComponent {
         )
         .subscribe(() => {
           this.store.setTaskReassignedTo(
-            userId === this.UNASSIGNED_VALUE ? null : this.options.find((o) => o.value === userId)?.text ?? null,
+            userId === this.UNASSIGNED_VALUE ? null : (this.options.find((o) => o.value === userId)?.text ?? null),
           );
           this.router.navigate(['success'], { relativeTo: this.route });
         });

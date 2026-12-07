@@ -16,7 +16,6 @@ import produce from 'immer';
 
 @Component({
   selector: 'esos-use-significant-energy',
-  standalone: true,
   imports: [WizardStepComponent, SharedModule],
   templateUrl: './use-significant-energy.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

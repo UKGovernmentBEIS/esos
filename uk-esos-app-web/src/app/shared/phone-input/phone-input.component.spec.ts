@@ -17,6 +17,7 @@ describe('PhoneInputComponent', () => {
   let page: Page;
 
   @Component({
+    standalone: false,
     template: `
       <form [formGroup]="form">
         <div esos-phone-input formControlName="firstPhone"></div>

@@ -18,7 +18,6 @@ import { energyAuditsFormProvider } from './energy-audits-form.provider';
 
 @Component({
   selector: 'esos-energy-audits',
-  standalone: true,
   templateUrl: './energy-audits.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SharedModule, WizardStepComponent, EnergyAuditListComponent],

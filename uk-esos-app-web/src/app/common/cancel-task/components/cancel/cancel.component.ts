@@ -13,7 +13,6 @@ import { cancelActionMap } from '../../cancel-action.map';
 
 @Component({
   selector: 'esos-cancel-task',
-  standalone: true,
   template: `
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
@@ -67,8 +66,10 @@ export class CancelComponent implements OnInit {
 
     if (/\d+$/.test(lastBreadcrumb.link.join('/')) && !parentRouteEndsWithTaskId) {
       const parentRoutePath = parentRoute.routeConfig.path;
-      lastBreadcrumb.link = [...lastBreadcrumb.link, parentRoutePath];
-      this.breadcrumbService.show([...breadcrumbs.slice(0, breadcrumbs.length - 1), lastBreadcrumb]);
+      if (parentRoutePath) {
+        lastBreadcrumb.link = [...lastBreadcrumb.link, parentRoutePath];
+        this.breadcrumbService.show([...breadcrumbs.slice(0, breadcrumbs.length - 1), lastBreadcrumb]);
+      }
     }
   }
 }

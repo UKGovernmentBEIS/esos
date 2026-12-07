@@ -1,10 +1,9 @@
-// Flags for support of IE8
-$govuk-suppressed-warnings: ie8;
-
-@import 'all';
-@import 'theming/tables';
-@import 'theming/shared';
-@import 'theming/task-list';
-@import 'theming/lists';
-@import 'theming/helpers';
-@import 'theming/panels';
+@use 'govuk-frontend/dist/govuk/base' as govuk with (
+  $govuk-suppressed-warnings: ie8
+);
+@use 'theming/tables';
+@use 'theming/shared';
+@use 'theming/task-list';
+@use 'theming/lists';
+@use 'theming/helpers';
+@use 'theming/panels';

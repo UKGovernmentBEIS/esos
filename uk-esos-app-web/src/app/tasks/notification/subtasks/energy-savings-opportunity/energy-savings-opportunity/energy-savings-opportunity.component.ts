@@ -19,8 +19,6 @@ import { NotificationTaskPayload } from '@tasks/notification/notification.types'
 import { TASK_FORM } from '@tasks/task-form.token';
 import produce from 'immer';
 
-import { DetailsComponent } from 'govuk-components';
-
 import { EnergyConsumptionPotentialReduction } from 'esos-api';
 
 import {
@@ -31,10 +29,8 @@ import { energySavingsOpportunityFormProvider } from './energy-savings-opportuni
 
 @Component({
   selector: 'esos-energy-savings-opportunity',
-  standalone: true,
   imports: [
     WizardStepComponent,
-    DetailsComponent,
     EnergyConsumptionInputWithCostComponent,
     ReactiveFormsModule,
     CurrencyPipe,

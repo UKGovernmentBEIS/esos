@@ -7,7 +7,7 @@ export const isWizardCompleted = (
   reportingObligationCategory?: ReportingObligationCategory,
 ): boolean => {
   if (reportingObligationCategory === 'ISO_50001_COVERING_ENERGY_USAGE') {
-    const totalEstimation = energySavingsAchieved?.totalEnergySavingsEstimation >= 0 ?? false;
+    const totalEstimation = energySavingsAchieved?.totalEnergySavingsEstimation >= 0;
 
     const recommendationsExist = energySavingsAchieved?.energySavingsRecommendationsExist;
     const recommendations = !!energySavingsAchieved?.energySavingsRecommendations;

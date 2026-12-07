@@ -15,5 +15,6 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     </p>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class InternalServerErrorComponent {}

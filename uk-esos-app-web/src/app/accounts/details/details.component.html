@@ -1,9 +1,40 @@
-<ng-container *ngIf="account$ | async as account">
-  <esos-organisation-account-summary
-    [organisation]="account"
-    [isEditable]="account.editable"
-    linkPrefix="update"
-    [canChangeRN]="false"
-    [canChangeCA]="false"
-  ></esos-organisation-account-summary>
-</ng-container>
+@let canStartUpdate = canStartUpdate$ | async;
+@let account = account$ | async;
+@if (account) {
+  <ng-container>
+    <esos-organisation-account-summary
+      [organisation]="account"
+      [isEditable]="false"
+      [canChangeRN]="false"
+      [canChangeCA]="false"
+      [canChangeQualificationStatus]="false"
+    >
+      @if (canStartUpdate) {
+        <button
+          ngProjectAs="[summary-actions]"
+          class="float-right"
+          govukButton
+          esosPendingButton
+          type="button"
+          (click)="startUpdate(account.id)"
+        >
+          Update organisation details
+        </button>
+      }
+      @if (account.type !== 'SIC') {
+        <govuk-warning-text
+          ngProjectAs="[update-warning]"
+          assistiveText="You need to update your organisation’s activity codes. All activity codes must be UK Standard Industrial Classification (UK SIC) codes. "
+        ></govuk-warning-text>
+      }
+
+      @if (canStartUpdate) {
+        <div ngProjectAs="[summary-notice]" govukInsetText class="govuk-!-margin-1">
+          Select 'Update organisation details' to make any changes. Regulator approval is required for changes to the
+          organisation’s: Companies House registration, company registration number (CRN), qualification status for the
+          third or fourth compliance period.
+        </div>
+      }
+    </esos-organisation-account-summary>
+  </ng-container>
+}

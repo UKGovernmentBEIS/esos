@@ -8,7 +8,6 @@ import { SharedModule } from '@shared/shared.module';
 @Component({
   selector: 'esos-organisation-account-application-reviewed',
   templateUrl: './organisation-account-application-review-submitted.component.html',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SharedModule, NgIf],
 })

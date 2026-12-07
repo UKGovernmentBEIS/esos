@@ -16,12 +16,14 @@ import { ASSESSMENT_PERSONNEL_SUB_TASK, AssessmentPersonnelCurrentStep } from '.
 @Component({
   selector: 'esos-personnel-remove',
   templateUrl: './personnel-remove.component.html',
-  standalone: true,
   imports: [GovukComponentsModule, PageHeadingComponent, RouterLink, PendingButtonDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class PersonnelRemoveComponent {
-  constructor(private readonly service: TaskService<NotificationTaskPayload>, private readonly route: ActivatedRoute) {}
+  constructor(
+    private readonly service: TaskService<NotificationTaskPayload>,
+    private readonly route: ActivatedRoute,
+  ) {}
 
   onDelete() {
     const personIndex = +this.route.snapshot.paramMap.get('personIndex');

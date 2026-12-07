@@ -8,7 +8,6 @@ import { notificationApplicationTimelineQuery } from '@timeline/notification/+st
 
 @Component({
   selector: 'esos-timeline-compliance-route',
-  standalone: true,
   imports: [PageHeadingComponent, NgIf, ComplianceRouteSummaryPageComponent],
   templateUrl: './compliance-route.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

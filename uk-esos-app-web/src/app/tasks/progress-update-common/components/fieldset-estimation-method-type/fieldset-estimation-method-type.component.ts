@@ -11,7 +11,6 @@ import { GovukComponentsModule } from 'govuk-components';
 /* eslint-disable @angular-eslint/prefer-on-push-component-change-detection */
 @Component({
   selector: 'esos-fieldset-estimation-method-type',
-  standalone: true,
   imports: [EstimationMethodTypePipe, GovukComponentsModule, ReactiveFormsModule, OtherEstimationMethodHelpComponent],
   templateUrl: './fieldset-estimation-method-type.component.html',
   viewProviders: [existingControlContainer],

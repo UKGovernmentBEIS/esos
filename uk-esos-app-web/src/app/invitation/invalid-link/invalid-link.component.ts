@@ -7,6 +7,7 @@ import { map } from 'rxjs';
   selector: 'esos-invalid-link',
   templateUrl: './invalid-link.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class InvalidLinkComponent {
   errorCode$ = this.route.queryParamMap.pipe(map((queryParamMap) => queryParamMap.get('code')));

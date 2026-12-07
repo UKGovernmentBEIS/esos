@@ -53,10 +53,13 @@ public enum RequestTaskActionType {
     // progress update 2 p3
     PROGRESS_UPDATE_2_P3_SUBMIT_APPLICATION,
     PROGRESS_UPDATE_2_P3_SAVE_APPLICATION_SUBMIT,
-    PROGRESS_UPDATE_2_CANCEL_APPLICATION
+    PROGRESS_UPDATE_2_CANCEL_APPLICATION,
 
-    ;
-
+    //Organisation account update related request task actions
+    ORGANISATION_ACCOUNT_UPDATE_SAVE_APPLICATION,
+    ORGANISATION_ACCOUNT_UPDATE_SUBMIT_APPLICATION,
+    ORGANISATION_ACCOUNT_UPDATE_CANCEL_APPLICATION,
+    ORGANISATION_ACCOUNT_UPDATE_REVIEW_SUBMIT_DECISION;
 
     public static Set<RequestTaskActionType> getRequestPeerReviewTypesBlockedByPayment() {
         return Set.of();

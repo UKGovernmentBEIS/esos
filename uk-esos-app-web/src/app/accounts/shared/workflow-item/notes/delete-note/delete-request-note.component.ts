@@ -17,7 +17,6 @@ import { WorkflowItemAbstractComponent } from '../../workflow-item-abstract.comp
 @Component({
   selector: 'esos-delete-request-note',
   templateUrl: './delete-request-note.component.html',
-  standalone: true,
   imports: [GovukComponentsModule, PageHeadingComponent, RouterLink, PendingButtonDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DestroySubject],

@@ -28,7 +28,6 @@ import { reviewFormProvider } from './review-form.provider';
 
 @Component({
   selector: 'esos-review',
-  standalone: true,
   imports: [ReactiveFormsModule, WizardStepComponent, SharedModule, ProgressUpdateReviewPipe],
   templateUrl: './review.component.html',
   providers: [reviewFormProvider],

@@ -20,6 +20,7 @@ import { AccountNotesService, FileUuidDTO, NotePayload } from 'esos-api';
   selector: 'esos-account-note',
   templateUrl: './account-note.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class AccountNoteComponent implements OnInit {
   isErrorSummaryDisplayed$ = new BehaviorSubject<boolean>(false);

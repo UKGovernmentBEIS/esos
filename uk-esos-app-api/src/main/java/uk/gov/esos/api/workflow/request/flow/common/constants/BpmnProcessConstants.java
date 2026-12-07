@@ -76,4 +76,12 @@ public class BpmnProcessConstants {
     // PROGRESS UPDATE 2
     public static final String PROGRESS_UPDATE_2_OUTCOME= "pu2Outcome";
 
+    // ORGANISATION ACCOUNT UPDATE
+    public static final String ORGANISATION_ACCOUNT_UPDATE_OUTCOME = "organisationAccountUpdateOutcome";
+    
+    // PHASE WORKFLOWS CLOSURE
+    public static final String PHASE_WORKFLOWS_CLOSURE_INITIATE_FLAG = "phaseWorkflowsClosureInitiateFlag";
+    public static final String PHASE_WORKFLOWS_CLOSURE_ACCOUNT_STATE = "phaseWorkflowsClosureAccountState";
+    public static final String PHASE_WORKFLOWS_CLOSURE_REQUEST_BUSINESS_KEY = "phaseWorkflowsClosureRequestBusinessKey";
+
 }

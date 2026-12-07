@@ -39,7 +39,8 @@ public class StartProcessRequestService {
         processVars.put(BpmnProcessConstants.REQUEST_TYPE, request.getType().name());
         processVars.putAll(params.getProcessVars());
 
-        String processInstanceId = startProcessDefinition(request, processVars);
+        String processInstanceId = workflowService.startProcessDefinition(request, processVars);
+        log.info("Triggered {} process flow with id: {}", () -> request.getType().name(), () -> processInstanceId);
 
         setProcessToRequest(processInstanceId, request);
 
@@ -52,20 +53,14 @@ public class StartProcessRequestService {
         processVars.put(BpmnProcessConstants.REQUEST_TYPE, request.getType().name());
 
         request.setStatus(IN_PROGRESS);
-        String processInstanceId = startProcessDefinition(request, processVars);
+        String processInstanceId = workflowService.startProcessDefinition(request, processVars);
+        log.info("Triggered {} process flow with id: {}", () -> request.getType().name(), () -> processInstanceId);
 
         setProcessToRequest(processInstanceId, request);
     }
 
     private Request createRequest(RequestParams params) {
         return requestCreateService.createRequest(params, IN_PROGRESS);
-    }
-
-    private String startProcessDefinition(Request request, Map<String, Object> vars) {
-        String processDefinitionId = request.getType().getProcessDefinitionId();
-        String processInstanceId = workflowService.startProcessDefinition(processDefinitionId, vars);
-        log.info("Triggered {} process flow with id: {}", request.getType()::name, () -> processInstanceId);
-        return processInstanceId;
     }
 
     private void setProcessToRequest(String processInstanceId, Request request) {

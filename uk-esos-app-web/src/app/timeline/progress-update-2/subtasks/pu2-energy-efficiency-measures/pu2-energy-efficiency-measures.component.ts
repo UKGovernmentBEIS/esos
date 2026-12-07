@@ -8,7 +8,6 @@ import { progressUpdate2ApplicationTimelineQuery } from '@timeline/progress-upda
 
 @Component({
   selector: 'esos-pu2-energy-efficiency-measures',
-  standalone: true,
   imports: [PageHeadingComponent, ProgressUpdate2EnergyEfficiencyMeasuresSummaryPageComponent],
   templateUrl: './pu2-energy-efficiency-measures.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -13,8 +13,8 @@ import { ControlValueAccessor } from '@angular/forms';
 import { ConditionalContentDirective } from '../../directives';
 
 @Component({
-  selector: 'govuk-checkbox',
   standalone: true,
+  selector: 'govuk-checkbox',
   templateUrl: './checkbox.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgIf],

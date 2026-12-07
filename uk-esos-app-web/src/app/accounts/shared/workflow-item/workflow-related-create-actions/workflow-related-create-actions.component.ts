@@ -34,7 +34,6 @@ import { createRequestCreateActionProcessDTO, reinitiateTaskMap } from './workfl
       </ul>
     </esos-related-content>
   `,
-  standalone: true,
   imports: [RouterLink, RelatedContentComponent, I18nSelectPipe, LinkDirective, AsyncPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DestroySubject],

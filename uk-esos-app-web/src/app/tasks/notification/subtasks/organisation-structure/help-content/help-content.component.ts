@@ -7,7 +7,6 @@ import { OrganisationAssociatedWithRU } from 'esos-api';
 
 @Component({
   selector: 'esos-organisation-structure-help-content',
-  standalone: true,
   imports: [DetailsComponent, NgSwitch, NgSwitchCase],
   templateUrl: './help-content.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

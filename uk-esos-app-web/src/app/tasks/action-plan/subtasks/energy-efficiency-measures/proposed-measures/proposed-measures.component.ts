@@ -19,7 +19,6 @@ import { proposedMeasuresFormProvider } from './proposed-measures-form.provider'
 
 @Component({
   selector: 'esos-proposed-measures',
-  standalone: true,
   imports: [ReactiveFormsModule, WizardStepComponent, SharedModule],
   templateUrl: './proposed-measures.component.html',
   providers: [proposedMeasuresFormProvider],

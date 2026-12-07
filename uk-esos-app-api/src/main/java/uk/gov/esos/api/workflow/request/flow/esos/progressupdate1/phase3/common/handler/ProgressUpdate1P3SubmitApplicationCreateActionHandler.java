@@ -3,22 +3,22 @@ package uk.gov.esos.api.workflow.request.flow.esos.progressupdate1.phase3.common
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import uk.gov.esos.api.authorization.core.domain.AppUser;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.workflow.request.StartProcessRequestService;
 import uk.gov.esos.api.workflow.request.core.domain.Request;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestCreateActionType;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestMetadataType;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestPayloadType;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestType;
-import uk.gov.esos.api.workflow.request.flow.common.actionhandler.RequestCreateActionHandler;
-import uk.gov.esos.api.workflow.request.flow.esos.progressupdate1.phase3.common.domain.ProgressUpdate1RequestCreateActionPayload;
+import uk.gov.esos.api.workflow.request.flow.common.actionhandler.RequestAccountCreateActionHandler;
 import uk.gov.esos.api.workflow.request.flow.common.domain.dto.RequestParams;
+import uk.gov.esos.api.workflow.request.flow.esos.progressupdate1.common.domain.ProgressUpdate1RequestCreateActionPayload;
 import uk.gov.esos.api.workflow.request.flow.esos.progressupdate1.phase3.common.domain.ProgressUpdate1P3RequestMetadata;
 import uk.gov.esos.api.workflow.request.flow.esos.progressupdate1.phase3.common.domain.ProgressUpdate1P3RequestPayload;
 
 @Component
 @RequiredArgsConstructor
-public class ProgressUpdate1P3SubmitApplicationCreateActionHandler implements RequestCreateActionHandler<ProgressUpdate1RequestCreateActionPayload> {
+public class ProgressUpdate1P3SubmitApplicationCreateActionHandler implements RequestAccountCreateActionHandler<ProgressUpdate1RequestCreateActionPayload> {
 
     private final StartProcessRequestService startProcessRequestService;
 

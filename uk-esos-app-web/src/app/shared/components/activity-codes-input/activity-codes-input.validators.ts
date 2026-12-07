@@ -1,4 +1,4 @@
-import { UntypedFormGroup, ValidationErrors, ValidatorFn } from '@angular/forms';
+import { AbstractControl, FormArray, UntypedFormGroup, ValidationErrors, ValidatorFn } from '@angular/forms';
 
 import { GovukValidators } from 'govuk-components';
 
@@ -15,6 +15,27 @@ export const otherTypeNameRequiredConditionallyValidator = (): ValidatorFn => {
     typeIsOther && otherTypeNameInvalid
       ? otherTypeNameCtrl.setErrors({ otherTypeNameInvalid: 'Enter a classification name' })
       : otherTypeNameCtrl.setErrors(null);
+
+    return null;
+  };
+};
+
+export const uniqueCodesValidator = (): ValidatorFn => {
+  return (array: AbstractControl): ValidationErrors | null => {
+    const seen = new Set<string>();
+
+    (array as FormArray).controls.forEach((control) => {
+      const code = (control.value ?? '').toString().trim();
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { duplicateCode, ...rest } = control.errors ?? {};
+      const isDuplicate = !!code && seen.has(code);
+      seen.add(code);
+
+      const errors = isDuplicate
+        ? { ...rest, duplicateCode: `You’ve already entered SIC code ${code} – enter a different code or remove it.` }
+        : rest;
+      control.setErrors(Object.keys(errors).length ? errors : null);
+    });
 
     return null;
   };

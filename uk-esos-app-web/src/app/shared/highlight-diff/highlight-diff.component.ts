@@ -19,6 +19,7 @@ import htmldiff from 'html-diff';
   // eslint-disable-next-line @angular-eslint/use-component-view-encapsulation
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class HighlightDiffComponent implements AfterViewInit {
   @ViewChild('previous') previous: ElementRef<HTMLDivElement>;
@@ -26,7 +27,11 @@ export class HighlightDiffComponent implements AfterViewInit {
 
   diff: SafeHtml;
 
-  constructor(private sanitizer: DomSanitizer, private cdr: ChangeDetectorRef, private router: Router) {}
+  constructor(
+    private sanitizer: DomSanitizer,
+    private cdr: ChangeDetectorRef,
+    private router: Router,
+  ) {}
 
   ngAfterViewInit(): void {
     const previous = this.stripHtmlComments(this.previous.nativeElement.innerHTML);

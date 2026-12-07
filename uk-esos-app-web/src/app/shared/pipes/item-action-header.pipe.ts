@@ -61,6 +61,19 @@ export class ItemActionHeaderPipe implements PipeTransform {
       case 'PROGRESS_UPDATE_2_P3_APPLICATION_RE_INITIATED':
       case 'PROGRESS_UPDATE_2_APPLICATION_CANCELLED':
         return `${itemActionTypePipe.transform(item.type)} by ${item.submitter}`;
+      case 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_CANCELLED':
+        return `${itemActionTypePipe.transform(item.type)} by ${item.submitter}`;
+      case 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_SUBMITTED':
+        return `${itemActionTypePipe.transform(item.type)} by ${item.submitter}`;
+      case 'ORGANISATION_ACCOUNT_UPDATE_APPROVED':
+        return `${itemActionTypePipe.transform(item.type)} by ${item.submitter}`;
+      case 'ORGANISATION_ACCOUNT_UPDATE_REJECTED':
+        return `${itemActionTypePipe.transform(item.type)} by ${item.submitter}`;
+      case 'REQUEST_DISCONTINUED':
+      case 'REQUEST_WITHDRAWN':
+      case 'REQUEST_WITHDRAWN_REVERTED':
+      case 'REQUEST_CLOSED':
+        return `${itemActionTypePipe.transform(item.type)} by the system`;
 
       default:
         return itemActionTypePipe.transform(item.type);

@@ -8,7 +8,6 @@ import { SharedModule } from '@shared/shared.module';
 @Component({
   selector: 'esos-organisation-companies-house-form',
   templateUrl: './organisation-companies-house-form.component.html',
-  standalone: true,
   imports: [ReactiveFormsModule, SharedModule],
   viewProviders: [existingControlContainer],
 })

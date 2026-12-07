@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import {
@@ -14,7 +14,8 @@ import {
 
 import { workflowDetailsTypesMap } from '@accounts/shared/workflowDetailsTypesMap';
 import { StatusTagColorPipe } from '@common/request-task/pipes/status-tag-color';
-import { AccountType } from '@core/store/auth';
+import { AccountType, AuthStore } from '@core/store/auth';
+import { selectRegulatorPermissions, selectUserRoleType } from '@core/store/auth/auth.selectors';
 import { PhasesPipe } from '@shared/pipes/phases.pipe';
 import { SharedModule } from '@shared/shared.module';
 
@@ -31,11 +32,14 @@ interface Report {
 @Component({
   selector: 'esos-phases',
   templateUrl: './phases.component.html',
-  standalone: true,
   imports: [PhasesPipe, RouterLink, SharedModule, StatusTagColorPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PhasesComponent implements OnInit {
+  private readonly accountsStore = inject(AccountsStore);
+  private readonly requestsService = inject(RequestsService);
+  readonly authStore = inject(AuthStore);
+
   reportsTypesTagsMap = workflowDetailsTypesMap;
   reportsStatusesTagMap = phasesStatusesTagMap;
 
@@ -50,11 +54,23 @@ export class PhasesComponent implements OnInit {
   accountId$: Observable<number>;
   report$: Observable<Report[]>;
   allReports$: Observable<Report[]>;
+  noAvailableProcesses$: Observable<boolean>;
 
   private searchTypes$ = new BehaviorSubject<RequestDetailsDTO['requestType'][]>([]);
   private searchStatuses$ = new BehaviorSubject<RequestSearchByAccountCriteria['requestStatuses'][]>([]);
 
-  constructor(private readonly accountsStore: AccountsStore, private readonly requestsService: RequestsService) {}
+  userRoleType$ = this.authStore.pipe(selectUserRoleType);
+
+  private regulatorPermissions$ = this.authStore.pipe(selectRegulatorPermissions);
+
+  accountDetails$ = this.accountsStore.pipe(
+    first(),
+    map((accounts) => accounts.selectedAccount),
+  );
+
+  showStartTask$ = combineLatest([this.userRoleType$, this.accountDetails$, this.regulatorPermissions$]).pipe(
+    map(([role, accountDetails]) => accountDetails.status !== 'CLOSED' && role === 'OPERATOR'),
+  );
 
   ngOnInit(): void {
     this.accountId$ = this.accountsStore.pipe(
@@ -91,6 +107,8 @@ export class PhasesComponent implements OnInit {
     this.report$ = combineLatest([this.allReports$, this.page$.pipe(distinctUntilChanged())]).pipe(
       map(([totalReports, page]) => this.getCurrentPageReports(totalReports, page - 1, this.pageSize)),
     );
+
+    this.noAvailableProcesses$ = this.report$.pipe(map((reports) => !reports?.length));
   }
 
   private getCurrentPageReports(reports: Report[], page: number, pageSize: number): Report[] {
@@ -113,9 +131,7 @@ export class PhasesComponent implements OnInit {
         Object.keys(reportsDetailsByCategory)
           .map((phase) => ({
             phase,
-            reportsDetails: reportsDetailsByCategory[phase].sort(
-              (a, b) => new Date(b.creationDate).getTime() - new Date(a.creationDate).getTime(),
-            ),
+            reportsDetails: reportsDetailsByCategory[phase],
           }))
           .sort((a, b) => Number(b.phase) - Number(a.phase))) ??
       []

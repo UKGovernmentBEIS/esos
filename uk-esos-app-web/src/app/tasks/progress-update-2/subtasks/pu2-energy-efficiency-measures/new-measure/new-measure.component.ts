@@ -26,7 +26,6 @@ import { newMeasureFormProvider } from './new-measure-form.provider';
 
 @Component({
   selector: 'esos-new-measure',
-  standalone: true,
   imports: [
     FieldsetEstimationMethodTypeComponent,
     FieldsetReductionEnergyConsumptionComponent,

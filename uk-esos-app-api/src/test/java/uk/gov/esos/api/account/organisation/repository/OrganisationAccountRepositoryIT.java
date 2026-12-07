@@ -11,10 +11,13 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import uk.gov.esos.api.AbstractContainerBaseTest;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccount;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccountStatus;
+import uk.gov.esos.api.common.domain.Phase;
+import uk.gov.esos.api.account.organisation.domain.QualificationStatus;
 import uk.gov.esos.api.common.domain.CountyAddress;
 import uk.gov.esos.api.common.domain.enumeration.AccountType;
 import uk.gov.esos.api.competentauthority.CompetentAuthorityEnum;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -77,6 +80,10 @@ class OrganisationAccountRepositoryIT extends AbstractContainerBaseTest {
                 .build())
             .location(location)
             .build();
+
+        account.setQualificationStatuses(new ArrayList<>(List.of(
+                QualificationStatus.builder().account(account).phase(Phase.PHASE_3).qualified(true).build(),
+                QualificationStatus.builder().account(account).phase(Phase.PHASE_4).qualified(true).build())));
 
         entityManager.persist(account);
         return account;

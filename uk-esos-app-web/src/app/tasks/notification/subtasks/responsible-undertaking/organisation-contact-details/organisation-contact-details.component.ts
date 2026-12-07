@@ -18,7 +18,6 @@ import { organisationContactDetailsFormProvider } from './organisation-contact-d
 
 @Component({
   selector: 'esos-organisation-contact-details',
-  standalone: true,
   imports: [WizardStepComponent, SharedModule],
   templateUrl: './organisation-contact-details.component.html',
   providers: [organisationContactDetailsFormProvider],

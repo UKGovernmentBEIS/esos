@@ -5,7 +5,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestMetadataType;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestType;
 import uk.gov.esos.api.workflow.request.flow.common.domain.dto.RequestParams;
@@ -37,7 +37,8 @@ class NotificationOfComplianceSubmitRequestIdGeneratorTest {
 
     @Test
     void getTypes() {
-        assertThat(generator.getTypes()).containsExactly(RequestType.NOTIFICATION_OF_COMPLIANCE_P3);
+        assertThat(generator.getTypes()).containsExactlyInAnyOrder
+        (RequestType.NOTIFICATION_OF_COMPLIANCE_P3, RequestType.NOTIFICATION_OF_COMPLIANCE_P4);
     }
 
     @Test

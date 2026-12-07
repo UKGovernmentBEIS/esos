@@ -50,23 +50,21 @@ export const reductionPairValidator = (): ValidatorFn => {
     const energyCost: PotentialReductionPair['energyCost'] = group.controls.energyCost?.value;
     const consumptionErrors = group.controls.energyConsumption.errors;
 
-    if (energyConsumption === null || new BigNumber(+energyCost).isLessThan(0)) {
-      return null;
-    }
+    if (energyConsumption !== null && !new BigNumber(+energyCost).isLessThan(0)) {
+      const isValid =
+        new BigNumber(+energyCost).isEqualTo(0) ||
+        (new BigNumber(+energyCost).isGreaterThan(0) && new BigNumber(+energyConsumption).isGreaterThan(0));
 
-    const isValid =
-      new BigNumber(+energyCost).isEqualTo(0) ||
-      (new BigNumber(+energyCost).isGreaterThan(0) && new BigNumber(+energyConsumption).isGreaterThan(0));
+      if (isValid) {
+        const { reductionPairIsNotValid, ...errors } = consumptionErrors || {};
 
-    if (!isValid) {
-      group.controls.energyConsumption.setErrors({
-        ...consumptionErrors,
-        reductionPairIsNotValid: 'Potential reduction in kWh must have a positive value',
-      });
-    } else {
-      const { reductionPairIsNotValid, ...errors } = consumptionErrors || {};
-
-      group.controls.energyConsumption.setErrors(Object.keys(errors).length > 0 ? errors : null);
+        group.controls.energyConsumption.setErrors(Object.keys(errors).length > 0 ? errors : null);
+      } else {
+        group.controls.energyConsumption.setErrors({
+          ...consumptionErrors,
+          reductionPairIsNotValid: 'Potential reduction in kWh must have a positive value',
+        });
+      }
     }
 
     return null;

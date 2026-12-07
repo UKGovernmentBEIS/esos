@@ -11,7 +11,7 @@ import { CountyService } from '@core/services/county.service';
 import { ORGANISATION_ACCOUNT_STATE_PROVIDER } from '@shared/providers/organisation-account.state.provider';
 import { BasePage, MockType } from '@testing';
 
-import { CountyAddressDTO } from 'esos-api';
+import { CountyAddressDTO, ReferenceDataService } from 'esos-api';
 
 import { OrganisationDetailsContainerComponent } from './organisation-details-container.component';
 
@@ -83,9 +83,14 @@ describe('OrganisationDetailsContainerComponent', () => {
     }
   }
 
+  const referenceDataService: Partial<jest.Mocked<ReferenceDataService>> = {
+    getInvalidSicCodes: jest.fn(),
+  };
+
   beforeEach(async () => {
     mockCreateOrganisationAccountStore.setAddress.mockClear();
     mockCreateOrganisationAccountStore._state.next(initialState);
+    referenceDataService.getInvalidSicCodes.mockReset();
 
     await TestBed.configureTestingModule({
       imports: [RouterTestingModule, OrganisationDetailsContainerComponent],
@@ -94,6 +99,7 @@ describe('OrganisationDetailsContainerComponent', () => {
         { provide: ActivatedRoute, useValue: { snapshot: {} } },
         { provide: ORGANISATION_ACCOUNT_STATE_PROVIDER, useValue: mockCreateOrganisationAccountStateProvider },
         { provide: CountyService, useValue: mockCountyService },
+        { provide: ReferenceDataService, useValue: referenceDataService },
       ],
     }).compileComponents();
 
@@ -110,15 +116,13 @@ describe('OrganisationDetailsContainerComponent', () => {
   });
 
   describe('on submit', () => {
-    it('should navigate to location and update store', () => {
+    const fillInForm = () => {
       page.registeredName = 'New name';
-      page.type = 'OTHER';
 
       page.addButton.click();
       page.addButton.click();
       fixture.detectChanges();
 
-      page.otherTypeName = 'some classification name';
       page.codes = ['CodeA', 'CodeB', 'CodeC'];
       page.address = {
         line1: '123 Main St',
@@ -127,15 +131,20 @@ describe('OrganisationDetailsContainerComponent', () => {
         county: 'West Sussex',
         postcode: '12345',
       };
+    };
+
+    it('should navigate to location and update store when all SIC codes are valid', () => {
+      referenceDataService.getInvalidSicCodes.mockReturnValue(of([]));
+      fillInForm();
 
       page.submitButton.click();
       fixture.detectChanges();
 
+      expect(referenceDataService.getInvalidSicCodes).toHaveBeenCalledWith(['CodeA', 'CodeB', 'CodeC']);
       expect(page.errorSummary).toBeFalsy();
 
       expect(mockCreateOrganisationAccountStore.setRegisteredName).toHaveBeenCalledWith('New name');
-      expect(mockCreateOrganisationAccountStore.setType).toHaveBeenCalledWith('OTHER');
-      expect(mockCreateOrganisationAccountStore.setOtherTypeName).toHaveBeenCalledWith('some classification name');
+      expect(mockCreateOrganisationAccountStore.setType).toHaveBeenCalledWith('SIC');
       expect(mockCreateOrganisationAccountStore.setCodes).toHaveBeenCalledWith(['CodeA', 'CodeB', 'CodeC']);
       expect(mockCreateOrganisationAccountStore.setAddress).toHaveBeenCalledWith({
         line1: '123 Main St',
@@ -145,6 +154,21 @@ describe('OrganisationDetailsContainerComponent', () => {
         postcode: '12345',
       });
       expect(navigateSpy).toHaveBeenCalledWith(['../location'], expect.anything());
+    });
+
+    it('should show errors on invalid SIC codes and not navigate', () => {
+      referenceDataService.getInvalidSicCodes.mockReturnValue(of(['CodeA', 'CodeC']));
+      fillInForm();
+
+      page.submitButton.click();
+      fixture.detectChanges();
+
+      expect(page.errorSummary).toBeTruthy();
+      expect(page.errorSummaryListContents).toEqual(['Enter a valid SIC code', 'Enter a valid SIC code']);
+      expect(component.codeFormArray.at(0).hasError('invalidSicCode')).toBe(true);
+      expect(component.codeFormArray.at(1).valid).toBe(true);
+      expect(component.codeFormArray.at(2).hasError('invalidSicCode')).toBe(true);
+      expect(navigateSpy).not.toHaveBeenCalled();
     });
   });
 });

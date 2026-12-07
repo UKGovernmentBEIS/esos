@@ -11,6 +11,7 @@ describe('ErrorPageComponent', () => {
   let element: HTMLElement;
 
   @Component({
+    standalone: false,
     template: `
       <esos-error-page heading="Test heading">
         <p class="govuk-body">Some text</p>

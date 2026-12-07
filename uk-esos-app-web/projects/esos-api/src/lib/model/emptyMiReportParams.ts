@@ -11,4 +11,4 @@
  */
 import { MiReportParams } from './miReportParams';
 
-export type EmptyMiReportParams = MiReportParams;
+export interface EmptyMiReportParams extends MiReportParams {}

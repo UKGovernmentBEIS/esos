@@ -14,7 +14,6 @@ import { prohibitedDisclosingReasonFormProvider } from './prohibited-disclosing-
 
 @Component({
   selector: 'esos-prohibited-disclosing-reason',
-  standalone: true,
   imports: [SharedModule, WizardStepComponent],
   templateUrl: './prohibited-disclosing-reason.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

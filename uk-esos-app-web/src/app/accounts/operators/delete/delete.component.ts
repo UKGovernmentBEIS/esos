@@ -16,6 +16,7 @@ import { activeOperatorAdminError, primaryContactError, saveNotFoundOperatorErro
   selector: 'esos-delete',
   templateUrl: './delete.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class DeleteComponent {
   user$ = (this.route.data as Observable<{ user: OperatorUserDTO | ApplicationUserDTO }>).pipe(

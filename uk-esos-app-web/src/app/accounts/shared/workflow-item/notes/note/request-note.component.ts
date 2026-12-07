@@ -35,7 +35,6 @@ import { WorkflowItemAbstractComponent } from '../../workflow-item-abstract.comp
 @Component({
   selector: 'esos-request-note',
   templateUrl: './request-note.component.html',
-  standalone: true,
   imports: [PageHeadingComponent, SharedModule, PendingButtonDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DestroySubject],

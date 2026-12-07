@@ -20,7 +20,6 @@ import { EnergyEfficiencyMeasureSummaryListTemplateComponent } from '../energy-e
 
 @Component({
   selector: 'esos-energy-efficiency-measures-summary-page',
-  standalone: true,
   imports: [
     SummaryListComponent,
     SummaryListRowActionsDirective,

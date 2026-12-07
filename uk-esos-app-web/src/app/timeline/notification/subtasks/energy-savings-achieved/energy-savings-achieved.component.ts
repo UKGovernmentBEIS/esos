@@ -14,7 +14,6 @@ interface ViewModel {
 
 @Component({
   selector: 'esos-timeline-energy-savings-achieved',
-  standalone: true,
   imports: [PageHeadingComponent, NgIf, EnergySavingsAchievedSummaryPageComponent],
   templateUrl: './energy-savings-achieved.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

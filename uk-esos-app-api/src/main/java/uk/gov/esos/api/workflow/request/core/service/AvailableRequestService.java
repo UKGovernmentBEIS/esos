@@ -3,10 +3,11 @@ package uk.gov.esos.api.workflow.request.core.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import uk.gov.esos.api.account.service.AccountQueryService;
+
+import uk.gov.esos.api.account.organisation.domain.OrganisationAccount;
+import uk.gov.esos.api.account.organisation.service.OrganisationAccountQueryService;
 import uk.gov.esos.api.authorization.core.domain.AppUser;
 import uk.gov.esos.api.authorization.rules.services.resource.AccountRequestAuthorizationResourceService;
-import uk.gov.esos.api.common.domain.enumeration.AccountType;
 import uk.gov.esos.api.common.exception.BusinessException;
 import uk.gov.esos.api.common.exception.ErrorCode;
 import uk.gov.esos.api.workflow.request.core.domain.Request;
@@ -35,14 +36,17 @@ public class AvailableRequestService {
     private final List<RequestCreateByAccountValidator> requestCreateByAccountValidators;
     private final EnabledWorkflowValidator enabledWorkflowValidator;
     private final List<RequestCreateByRequestValidator> requestCreateByRequestValidators;
-    private final AccountQueryService accountQueryService;
+    private final OrganisationAccountQueryService organisationAccountQueryService;
 
     @Transactional
     public Map<RequestCreateActionType, RequestCreateValidationResult> getAvailableAccountWorkflows(final Long accountId,
                                                                                                     final AppUser appUser) {
 
-        AccountType accountType = accountQueryService.getAccountType(accountId);
-        Set<RequestType> availableCreateRequestTypes = RequestType.getAvailableForAccountCreateRequestTypes(accountType);
+        OrganisationAccount account = organisationAccountQueryService.getAccountById(accountId);
+        Set<RequestType> availableCreateRequestTypes = RequestType.getAvailableForStartNewTaskRequestTypes(account.getAccountType())
+        		.stream()
+                .filter(requestType -> requestType.getPhase() == null || account.isQualifiedForPhase(requestType.getPhase()))
+                .collect(Collectors.toSet());
         Set<RequestCreateActionType> actions = getAvailableCreateActions(accountId, appUser, availableCreateRequestTypes);
 
         return actions.stream()
@@ -60,8 +64,11 @@ public class AvailableRequestService {
         Request request = requestRepository.findById(requestId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND));
 
-        AccountType accountType = accountQueryService.getAccountType(request.getAccountId());
-        Set<RequestType> availableCreateRequestTypes = RequestType.getAvailableForReportingCreateRequestTypes(accountType);
+        OrganisationAccount account = organisationAccountQueryService.getAccountById(request.getAccountId());
+        Set<RequestType> availableCreateRequestTypes = RequestType.getAvailableForReportingCreateRequestTypes(account.getAccountType())
+        		.stream()
+                .filter(requestType -> account.isQualifiedForPhase(requestType.getPhase()))
+                .collect(Collectors.toSet());
         Set<RequestCreateActionType> actions = getAvailableCreateActions(request.getAccountId(), appUser, availableCreateRequestTypes);
 
         ReportRelatedRequestCreateActionPayload payload = ReportRelatedRequestCreateActionPayload.builder()

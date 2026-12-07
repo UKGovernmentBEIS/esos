@@ -12,6 +12,7 @@ describe('ResponsibilityTypesComponent', () => {
   let fixture: ComponentFixture<TestComponent>;
 
   @Component({
+    standalone: false,
     template: `
       <form id="responsibilityAssessmentTypes-group" [formGroup]="form">
         <esos-responsibility-types controlName="responsibilityAssessmentTypes"></esos-responsibility-types>

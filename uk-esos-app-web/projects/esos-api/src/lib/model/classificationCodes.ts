@@ -11,7 +11,7 @@
  */
 
 export interface ClassificationCodes {
-  type: 'SIC' | 'OTHER';
+  type: 'SIC' | 'OTHER' | 'INV_SIC';
   otherTypeName?: string;
   codes: Array<string>;
 }

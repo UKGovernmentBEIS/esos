@@ -24,7 +24,6 @@ import { ReviewOrganisationDetails } from 'esos-api';
 
 @Component({
   selector: 'esos-organisation-details',
-  standalone: true,
   imports: [ReactiveFormsModule, WizardStepComponent, OrganisationCompaniesHouseFormComponent],
   templateUrl: './organisation-registration-number.component.html',
   providers: [organisationRegistrationNumberFormProvider],
@@ -56,17 +55,17 @@ export class OrganisationRegistrationNumberComponent {
             ? of({})
             : of({ ...accountOrganisationDetails })
           : formRegistrationNumber === savedRegistrationNumber
-          ? of({})
-          : this.houseCompanyDetailsService.getCompanyProfile(formRegistrationNumber).pipe(
-              map(
-                (details) =>
-                  ({
-                    name: details?.name,
-                    registrationNumber: details?.registrationNumber,
-                    ...details?.address,
-                  } as ReviewOrganisationDetails),
-              ),
-            )
+            ? of({})
+            : this.houseCompanyDetailsService.getCompanyProfile(formRegistrationNumber).pipe(
+                map(
+                  (details) =>
+                    ({
+                      name: details?.name,
+                      registrationNumber: details?.registrationNumber,
+                      ...details?.address,
+                    }) as ReviewOrganisationDetails,
+                ),
+              )
         : of({});
 
       organisationDetails

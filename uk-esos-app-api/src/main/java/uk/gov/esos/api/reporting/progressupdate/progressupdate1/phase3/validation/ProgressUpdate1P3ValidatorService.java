@@ -10,7 +10,7 @@ import uk.gov.esos.api.account.organisation.domain.dto.OrganisationAccountDTO;
 import uk.gov.esos.api.account.organisation.service.OrganisationAccountQueryService;
 import uk.gov.esos.api.common.exception.BusinessException;
 import uk.gov.esos.api.common.exception.ErrorCode;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.reporting.progressupdate.progressupdate1.common.validation.ProgressUpdate1PhaseValidatorService;
 import uk.gov.esos.api.reporting.progressupdate.progressupdate1.phase3.domain.ProgressUpdate1P3;
 import uk.gov.esos.api.reporting.progressupdate.progressupdate1.phase3.domain.ProgressUpdate1P3Container;

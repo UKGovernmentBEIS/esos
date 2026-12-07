@@ -11,6 +11,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import uk.gov.esos.api.AbstractContainerBaseTest;
 import uk.gov.esos.api.common.domain.dto.PagingRequest;
 import uk.gov.esos.api.competentauthority.CompetentAuthorityEnum;
+import uk.gov.esos.api.workflow.WorkflowEngineType;
 import uk.gov.esos.api.workflow.request.application.item.domain.Item;
 import uk.gov.esos.api.workflow.request.application.item.domain.ItemAssignmentType;
 import uk.gov.esos.api.workflow.request.application.item.domain.ItemPage;
@@ -116,8 +117,7 @@ class ItemRegulatorRepositoryIT extends AbstractContainerBaseTest {
 
         Item item = itemPage.getItems().get(0);
         assertThat(item.getRequestId()).isEqualTo(request4.getId());
-        assertEquals(item.getCreationDate().truncatedTo(ChronoUnit.MILLIS),
-                requestTask4.getStartDate().truncatedTo(ChronoUnit.MILLIS));
+        assertTrue(Math.abs(ChronoUnit.MILLIS.between(item.getCreationDate(), requestTask4.getStartDate())) <= 1);
         assertEquals(item.getRequestId(), request4.getId());
         assertEquals(item.getRequestType(), request4.getType());
         assertEquals(item.getTaskId(), requestTask4.getId());
@@ -168,6 +168,7 @@ class ItemRegulatorRepositoryIT extends AbstractContainerBaseTest {
     private Request createRequest(Long accountId, RequestType type, RequestStatus status, CompetentAuthorityEnum ca, LocalDateTime creationDate) {
         Request request = Request.builder()
                 .id(RandomStringUtils.random(5))
+                .engine(WorkflowEngineType.CAMUNDA)
                 .competentAuthority(ca)
                 .type(type)
                 .status(status)

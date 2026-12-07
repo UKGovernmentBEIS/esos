@@ -108,9 +108,12 @@ export const mockedOrganisationAccount: OrganisationAccountDTO = {
   competentAuthority: 'ENGLAND',
   organisationId: 'ORG000001',
   status: 'LIVE',
-  type: 'OTHER',
-  otherTypeName: 'some classification name',
+  type: 'SIC',
   codes: ['CodeA', 'CodeB', 'CodeC'],
+  qualificationStatuses: [
+    { phase: 'PHASE_3', qualified: true, reason: undefined },
+    { phase: 'PHASE_4', qualified: false, reason: 'Did not meet the requirement' },
+  ],
 };
 
 export const mockedOrganisationAccountPayload: OrganisationAccountPayload = {
@@ -124,6 +127,10 @@ export const mockedOrganisationAccountPayload: OrganisationAccountPayload = {
   type: 'OTHER',
   otherTypeName: 'some classification name',
   codes: ['CodeA', 'CodeB', 'CodeC'],
+  qualificationStatuses: [
+    { phase: 'PHASE_3', qualified: true, reason: undefined },
+    { phase: 'PHASE_4', qualified: false, reason: 'Did not meet the requirement' },
+  ],
 };
 
 export const mockWorkflowResults: RequestDetailsSearchResults = {

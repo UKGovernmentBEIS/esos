@@ -1,8 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 
+import { mockKeycloak } from '@core/guards/mocks';
 import { ActivatedRouteStub } from '@testing';
-import { KeycloakService } from 'keycloak-angular';
+import Keycloak from 'keycloak-js';
 
 import { OrganisationAccountApplicationReceivedComponent } from './organisation-account-application-received.component';
 
@@ -16,7 +17,10 @@ describe('OrganisationAccountApplicationReceivedComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [OrganisationAccountApplicationReceivedComponent],
-      providers: [KeycloakService, { provide: ActivatedRoute, useValue: route }],
+      providers: [
+        { provide: Keycloak, useValue: mockKeycloak },
+        { provide: ActivatedRoute, useValue: route },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(OrganisationAccountApplicationReceivedComponent);

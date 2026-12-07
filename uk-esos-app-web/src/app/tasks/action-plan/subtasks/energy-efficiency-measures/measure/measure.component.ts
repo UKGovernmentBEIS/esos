@@ -28,7 +28,6 @@ import { MAX_DATE, measureFormProvider, MIN_DATE } from './measure-form.provider
 
 @Component({
   selector: 'esos-measure',
-  standalone: true,
   imports: [
     ReactiveFormsModule,
     WizardStepComponent,

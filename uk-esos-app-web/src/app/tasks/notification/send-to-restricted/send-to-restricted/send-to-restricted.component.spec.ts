@@ -81,4 +81,17 @@ describe('SendToRestrictedComponent', () => {
       route: activatedRoute,
     });
   });
+
+  it('should show a single error when no user is selected', () => {
+    const taskServiceSpy = jest.spyOn(taskService, 'sendToRestricted');
+    taskServiceSpy.mockClear();
+
+    page.submitButton.click();
+    fixture.detectChanges();
+
+    const fieldErrors = fixture.nativeElement.querySelectorAll('div[govuk-select] .govuk-error-message');
+    expect(fieldErrors).toHaveLength(1);
+    expect(fieldErrors[0].textContent).toContain('Select a user');
+    expect(taskServiceSpy).not.toHaveBeenCalled();
+  });
 });

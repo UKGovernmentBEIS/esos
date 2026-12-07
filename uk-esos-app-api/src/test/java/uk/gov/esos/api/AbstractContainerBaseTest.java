@@ -5,7 +5,6 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 
-import java.time.Duration;
 
 public abstract class AbstractContainerBaseTest {
     @Container
@@ -51,6 +50,10 @@ public abstract class AbstractContainerBaseTest {
         registry.add("spring.datasource.url", POSTGRESQL_CONTAINER::getJdbcUrl);
         registry.add("spring.datasource.password", POSTGRESQL_CONTAINER::getPassword);
         registry.add("spring.datasource.username", POSTGRESQL_CONTAINER::getUsername);
+
+        registry.add("flowable-datasource.url", POSTGRESQL_CONTAINER::getJdbcUrl);
+        registry.add("flowable-datasource.username", POSTGRESQL_CONTAINER::getUsername);
+        registry.add("flowable-datasource.password", POSTGRESQL_CONTAINER::getPassword);
 
         registry.add("migration-datasource.url", POSTGRESQL_MIGRATION_CONTAINER::getJdbcUrl);
         registry.add("migration-datasource.password", POSTGRESQL_MIGRATION_CONTAINER::getPassword);

@@ -26,15 +26,7 @@ type ViewModel = {
 
 @Component({
   selector: 'esos-request-action-page',
-  standalone: true,
-  imports: [
-    NgIf,
-    NgComponentOutlet,
-    PageHeadingComponent,
-    TaskListComponent,
-    GovukDatePipe,
-    RelatedReportsComponent,
-  ],
+  imports: [NgIf, NgComponentOutlet, PageHeadingComponent, TaskListComponent, GovukDatePipe, RelatedReportsComponent],
   templateUrl: './request-action-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

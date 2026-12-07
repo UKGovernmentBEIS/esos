@@ -23,7 +23,6 @@ import { LinkDirective, PanelComponent } from 'govuk-components';
       </div>
     </div>
   `,
-  standalone: true,
   imports: [LinkDirective, PanelComponent, RouterLink, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

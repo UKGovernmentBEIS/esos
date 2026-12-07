@@ -14,7 +14,6 @@ interface ViewModel {
 
 @Component({
   selector: 'esos-timeline-lead-assessor-details',
-  standalone: true,
   imports: [PageHeadingComponent, NgIf, LeadAssessorDetailsSummaryPageComponent],
   templateUrl: './lead-assessor-details.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

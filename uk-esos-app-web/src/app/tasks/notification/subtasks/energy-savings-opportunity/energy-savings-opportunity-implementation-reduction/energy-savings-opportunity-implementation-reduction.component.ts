@@ -20,7 +20,6 @@ import { energySavingsOpportunityImplementationReductionFormProvider } from './e
 
 @Component({
   selector: 'esos-energy-savings-opportunity-implementation-reduction',
-  standalone: true,
   imports: [TextInputComponent, WizardStepComponent, ReactiveFormsModule],
   templateUrl: './energy-savings-opportunity-implementation-reduction.component.html',
   providers: [energySavingsOpportunityImplementationReductionFormProvider],

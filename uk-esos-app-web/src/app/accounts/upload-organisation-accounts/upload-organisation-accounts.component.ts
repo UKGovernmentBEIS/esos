@@ -19,21 +19,13 @@ import { CsvWizardStepComponent } from '@shared/csv-wizard-step/csv-wizard-step.
 import { TASK_FORM } from '@tasks/task-form.token';
 import Papa from 'papaparse';
 
-import { ButtonDirective, DetailsComponent, LinkDirective, NotificationBannerComponent } from 'govuk-components';
+import { ButtonDirective, LinkDirective, NotificationBannerComponent } from 'govuk-components';
 
 import { OrganisationAccountOnboardingRegistriesService, OrganisationAccountOnboardingRegistryDTO } from 'esos-api';
 
 @Component({
   selector: 'esos-upload-organisation-accounts',
-  standalone: true,
-  imports: [
-    CsvWizardStepComponent,
-    LinkDirective,
-    ButtonDirective,
-    DetailsComponent,
-    NgIf,
-    NotificationBannerComponent,
-  ],
+  imports: [CsvWizardStepComponent, LinkDirective, ButtonDirective, NgIf, NotificationBannerComponent],
   templateUrl: './upload-organisation-accounts.component.html',
   providers: [uploadOrganisationAccountsFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -27,11 +27,15 @@ import { AuthService } from '@core/services/auth.service';
     </p>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class TimedOutComponent {
   idle$ = this.activatedRoute.queryParamMap.pipe(map((queryParamMap) => Number(queryParamMap.get('idle'))));
 
-  constructor(private readonly activatedRoute: ActivatedRoute, private readonly authService: AuthService) {}
+  constructor(
+    private readonly activatedRoute: ActivatedRoute,
+    private readonly authService: AuthService,
+  ) {}
 
   onSignInAgain(): void {
     this.authService.login({ redirectUri: location.origin });

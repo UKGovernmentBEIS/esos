@@ -9,6 +9,74 @@ import {
 } from './compliance-route.helper';
 import { isWizardCompleted } from './compliance-route-wizard-steps';
 
+const getDataEstimatedNextStep = (complianceRoute: any, category: any, energyAudits: any): string => {
+  if (isWizardCompleted(complianceRoute, category, energyAudits)) {
+    return WizardStep.SUMMARY;
+  }
+  return showComplianceRouteQuestions(category, energyAudits)
+    ? `../${WizardStep.TWELVE_MONTHS_VERIFIABLE_DATA}`
+    : `../${WizardStep.ESTIMATION_METHODS_RECORDED}`;
+};
+
+const getTwelveMonthsVerifiableDataNextStep = (complianceRoute: any, category: any, energyAudits: any): string => {
+  return !isWizardCompleted(complianceRoute, category, energyAudits)
+    ? `../${WizardStep.ESTIMATION_METHODS_RECORDED}`
+    : WizardStep.SUMMARY;
+};
+
+const getEstimationMethodsNextStep = (complianceRoute: any, category: any, energyAudits: any): string => {
+  if (isWizardCompleted(complianceRoute, category, energyAudits)) {
+    return WizardStep.SUMMARY;
+  }
+  return showComplianceRouteQuestions(category, energyAudits)
+    ? `../${WizardStep.ENERGY_CONSUMPTION_PROFILING}`
+    : `../${WizardStep.PROHIBITED_DISCLOSING}`;
+};
+
+const getEnergyConsumptionProfilingNextStep = (
+  complianceRoute: any,
+  category: any,
+  energyAudits: any,
+  energyConsumptionProfilingUsed: string,
+): string => {
+  if (isWizardCompleted(complianceRoute, category, energyAudits)) {
+    return WizardStep.SUMMARY;
+  }
+  return energyConsumptionProfilingUsed === 'YES'
+    ? `../${WizardStep.ENERGY_CONSUMPTION_PROFILING_METHODS_RECORDED}`
+    : `../${WizardStep.ENERGY_CONSUMPTION_PROFILING_NOT_USED_RECORDED}`;
+};
+
+const getProfilingRecordedNextStep = (complianceRoute: any, category: any, energyAudits: any): string => {
+  return !isWizardCompleted(complianceRoute, category, energyAudits)
+    ? `../${WizardStep.ENERGY_AUDITS}`
+    : WizardStep.SUMMARY;
+};
+
+const getEnergyAuditsNextStep = (complianceRoute: any, category: any, energyAudits: any): string => {
+  return !isWizardCompleted(complianceRoute, category, energyAudits)
+    ? `../${WizardStep.PROHIBITED_DISCLOSING}`
+    : WizardStep.SUMMARY;
+};
+
+const getProhibitedDisclosingNextStep = (
+  complianceRoute: any,
+  category: any,
+  energyAudits: any,
+  partsProhibitedFromDisclosingExist: boolean,
+): string => {
+  if (!isWizardCompleted(complianceRoute, category, energyAudits) && partsProhibitedFromDisclosingExist) {
+    return `../${WizardStep.PROHIBITED_DISCLOSING_PARTS}`;
+  }
+  return WizardStep.SUMMARY;
+};
+
+const getProhibitedDisclosingPartsNextStep = (complianceRoute: any, category: any, energyAudits: any): string => {
+  return !isWizardCompleted(complianceRoute, category, energyAudits)
+    ? `../${WizardStep.PROHIBITED_DISCLOSING_REASON}`
+    : WizardStep.SUMMARY;
+};
+
 export class ComplianceRouteStepFlowManager extends StepFlowManager {
   override subtask = COMPLIANCE_ROUTE_SUB_TASK;
 
@@ -22,41 +90,28 @@ export class ComplianceRouteStepFlowManager extends StepFlowManager {
 
     switch (currentStep) {
       case CurrentStep.DATA_ESTIMATED:
-        return !isWizardCompleted(complianceRoute, category, energyAudits)
-          ? showComplianceRouteQuestions(category, energyAudits)
-            ? `../${WizardStep.TWELVE_MONTHS_VERIFIABLE_DATA}`
-            : `../${WizardStep.ESTIMATION_METHODS_RECORDED}`
-          : WizardStep.SUMMARY;
+        return getDataEstimatedNextStep(complianceRoute, category, energyAudits);
 
       case CurrentStep.TWELVE_MONTHS_VERIFIABLE_DATA:
-        return !isWizardCompleted(complianceRoute, category, energyAudits)
-          ? `../${WizardStep.ESTIMATION_METHODS_RECORDED}`
-          : WizardStep.SUMMARY;
+        return getTwelveMonthsVerifiableDataNextStep(complianceRoute, category, energyAudits);
 
       case CurrentStep.ESTIMATION_METHODS_RECORDED:
-        return !isWizardCompleted(complianceRoute, category, energyAudits)
-          ? showComplianceRouteQuestions(category, energyAudits)
-            ? `../${WizardStep.ENERGY_CONSUMPTION_PROFILING}`
-            : `../${WizardStep.PROHIBITED_DISCLOSING}`
-          : WizardStep.SUMMARY;
+        return getEstimationMethodsNextStep(complianceRoute, category, energyAudits);
 
       case CurrentStep.ENERGY_CONSUMPTION_PROFILING:
-        return !isWizardCompleted(complianceRoute, category, energyAudits)
-          ? energyConsumptionProfilingUsed === 'YES'
-            ? `../${WizardStep.ENERGY_CONSUMPTION_PROFILING_METHODS_RECORDED}`
-            : `../${WizardStep.ENERGY_CONSUMPTION_PROFILING_NOT_USED_RECORDED}`
-          : WizardStep.SUMMARY;
+        return getEnergyConsumptionProfilingNextStep(
+          complianceRoute,
+          category,
+          energyAudits,
+          energyConsumptionProfilingUsed,
+        );
 
       case CurrentStep.ENERGY_CONSUMPTION_PROFILING_METHODS_RECORDED:
       case CurrentStep.ENERGY_CONSUMPTION_PROFILING_NOT_USED_RECORDED:
-        return !isWizardCompleted(complianceRoute, category, energyAudits)
-          ? `../${WizardStep.ENERGY_AUDITS}`
-          : WizardStep.SUMMARY;
+        return getProfilingRecordedNextStep(complianceRoute, category, energyAudits);
 
       case CurrentStep.ENERGY_AUDITS:
-        return !isWizardCompleted(complianceRoute, category, energyAudits)
-          ? `../${WizardStep.PROHIBITED_DISCLOSING}`
-          : WizardStep.SUMMARY;
+        return getEnergyAuditsNextStep(complianceRoute, category, energyAudits);
 
       case CurrentStep.ADD_ENERGY_AUDIT:
       case CurrentStep.REMOVE_ENERGY_AUDIT:
@@ -69,14 +124,15 @@ export class ComplianceRouteStepFlowManager extends StepFlowManager {
         return './';
 
       case CurrentStep.PROHIBITED_DISCLOSING:
-        return !isWizardCompleted(complianceRoute, category, energyAudits) && partsProhibitedFromDisclosingExist
-          ? `../${WizardStep.PROHIBITED_DISCLOSING_PARTS}`
-          : WizardStep.SUMMARY;
+        return getProhibitedDisclosingNextStep(
+          complianceRoute,
+          category,
+          energyAudits,
+          partsProhibitedFromDisclosingExist,
+        );
 
       case CurrentStep.PROHIBITED_DISCLOSING_PARTS:
-        return !isWizardCompleted(complianceRoute, category, energyAudits)
-          ? `../${WizardStep.PROHIBITED_DISCLOSING_REASON}`
-          : WizardStep.SUMMARY;
+        return getProhibitedDisclosingPartsNextStep(complianceRoute, category, energyAudits);
 
       case CurrentStep.PROHIBITED_DISCLOSING_REASON:
         return WizardStep.SUMMARY;

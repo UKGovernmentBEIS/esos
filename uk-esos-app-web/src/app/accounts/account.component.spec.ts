@@ -40,6 +40,10 @@ describe('AccountComponent', () => {
     get tabs() {
       return Array.from(this.queryAll<HTMLLIElement>('ul.govuk-tabs__list > li'));
     }
+
+    get startUpdateError() {
+      return this.query<HTMLElement>('.govuk-error-summary');
+    }
   }
 
   beforeEach(async () => {
@@ -90,8 +94,34 @@ describe('AccountComponent', () => {
     expect(page.heading.textContent.trim()).toContain(mockedOrganisationAccount.name);
   });
 
+  it('should render the details tab content by default', () => {
+    expect(page.query('esos-account-details')).toBeTruthy();
+    expect(page.query('esos-phases')).toBeFalsy();
+  });
+
   it('should render the status', () => {
     expect(page.status.textContent.trim()).toEqual('LIVE');
+  });
+
+  it('should show and clear the start update error', () => {
+    component.onStartUpdateError('There is already an account details update in progress');
+    fixture.detectChanges();
+
+    expect(page.startUpdateError.textContent).toContain('There is a problem');
+    expect(page.startUpdateError.textContent).toContain('There is already an account details update in progress');
+
+    component.onStartUpdateError('You have reached the maximum number of updates allowed per day. Try again tomorrow');
+    fixture.detectChanges();
+
+    expect(page.startUpdateError.textContent).toContain(
+      'You have reached the maximum number of updates allowed per day. Try again tomorrow',
+    );
+    expect(page.startUpdateError.textContent).not.toContain('There is already an account details update in progress');
+
+    component.onStartUpdateError(null);
+    fixture.detectChanges();
+
+    expect(page.startUpdateError).toBeFalsy();
   });
 
   describe('for operators', () => {
@@ -104,10 +134,6 @@ describe('AccountComponent', () => {
       fixture.detectChanges();
     });
 
-    it('should render a button to start a new task', () => {
-      expect(page.newTaskButton).toBeTruthy();
-    });
-
     it('should render all tabs', () => {
       expect(page.tabs.map((tab) => tab.textContent.trim())).toEqual([
         'Details',
@@ -116,6 +142,30 @@ describe('AccountComponent', () => {
         'Workflow history',
         'Notes',
       ]);
+    });
+  });
+
+  describe('for verifiers', () => {
+    beforeEach(() => {
+      authStore.setUserState({
+        ...authStore.getState().userState,
+        roleType: 'VERIFIER',
+        userId: 'verTestId',
+      });
+      fixture.detectChanges();
+    });
+
+    it('should not render the users and contacts tab', () => {
+      expect(page.tabs.map((tab) => tab.textContent.trim())).toEqual([
+        'Details',
+        'Phases',
+        'Workflow history',
+        'Notes',
+      ]);
+    });
+
+    it('should not render a button to start a new task', () => {
+      expect(page.newTaskButton).toBeFalsy();
     });
   });
 

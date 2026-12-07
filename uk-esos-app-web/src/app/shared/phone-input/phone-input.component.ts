@@ -25,6 +25,7 @@ import { PhoneNumberDTO } from 'esos-api';
   selector: 'div[esos-phone-input]',
   templateUrl: './phone-input.component.html',
   providers: [DestroySubject],
+  standalone: false,
 })
 export class PhoneInputComponent implements OnInit, DoCheck, ControlValueAccessor {
   @Input() label: string;

@@ -1,0 +1,43 @@
+<h2 class="govuk-heading-m">{{ heading() }}</h2>
+
+<table class="govuk-table esos-changes-table">
+  <caption class="govuk-visually-hidden govuk-table__caption">
+    {{
+      heading()
+    }}: current and changed values
+  </caption>
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th class="govuk-table__header govuk-!-width-one-third" scope="col">Field</th>
+      <th class="govuk-table__header govuk-!-width-one-third" scope="col">Current value</th>
+      <th class="govuk-table__header govuk-!-width-one-third" scope="col">Changed value</th>
+    </tr>
+  </thead>
+
+  <tbody class="govuk-table__body">
+    @for (row of rows(); track row.field) {
+      <tr class="govuk-table__row">
+        <th class="govuk-table__header" scope="row">{{ row.field }}</th>
+        <td class="govuk-table__cell">
+          @for (line of row.currentValue; track $index; let last = $last) {
+            {{ line }}
+            @if (!last) {
+              <br />
+            }
+          }
+        </td>
+        <td class="govuk-table__cell" [class.esos-changes-table__cell--changed]="row.changedValue !== null">
+          @if (row.changedValue !== null) {
+            <span class="govuk-visually-hidden">{{ row.changedValue.length ? 'Changed to' : 'Removed' }}</span>
+          }
+          @for (line of row.changedValue; track $index; let last = $last) {
+            {{ line }}
+            @if (!last) {
+              <br />
+            }
+          }
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

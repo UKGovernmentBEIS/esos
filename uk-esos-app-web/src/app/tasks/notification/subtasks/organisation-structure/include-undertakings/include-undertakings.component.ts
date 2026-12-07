@@ -16,7 +16,6 @@ import produce from 'immer';
 
 @Component({
   selector: 'esos-include-undertakings',
-  standalone: true,
   imports: [SharedModule, WizardStepComponent],
   templateUrl: './include-undertakings.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

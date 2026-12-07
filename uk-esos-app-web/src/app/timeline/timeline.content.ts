@@ -6,6 +6,10 @@ import {
   organisationAccountApplicationSubmittedContent,
   organisationAccountDecisionContent,
 } from '@timeline/organisation-account-application/organisation-account-application-content';
+import {
+  organisationAccountUpdateCompletedContent,
+  organisationAccountUpdateDecisionContent,
+} from '@timeline/organisation-account-update/organisation-account-update-content';
 import { progressUpdate1ApplicationSubmitted } from '@timeline/progress-update-1/pu1-application-content';
 import { progressUpdate2ApplicationSubmitted } from '@timeline/progress-update-2/pu2-application-content';
 
@@ -25,4 +29,8 @@ export const timelineContent: RequestActionPageContentFactoryMap = {
 
   PROGRESS_UPDATE_1_P3_APPLICATION_SUBMITTED: progressUpdate1ApplicationSubmitted,
   PROGRESS_UPDATE_2_P3_APPLICATION_SUBMITTED: progressUpdate2ApplicationSubmitted,
+
+  ORGANISATION_ACCOUNT_UPDATE_APPLICATION_SUBMITTED: organisationAccountUpdateCompletedContent,
+  ORGANISATION_ACCOUNT_UPDATE_APPROVED: organisationAccountUpdateDecisionContent,
+  ORGANISATION_ACCOUNT_UPDATE_REJECTED: organisationAccountUpdateDecisionContent,
 };

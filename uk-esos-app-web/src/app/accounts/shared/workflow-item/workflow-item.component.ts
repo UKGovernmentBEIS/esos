@@ -30,7 +30,6 @@ import { WorkflowRelatedCreateActionsComponent } from './workflow-related-create
 @Component({
   selector: 'esos-workflow-item',
   templateUrl: './workflow-item.component.html',
-  standalone: true,
   imports: [
     PageHeadingComponent,
     RelatedTasksComponent,

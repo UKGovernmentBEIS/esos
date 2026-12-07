@@ -29,6 +29,7 @@ import { BreadcrumbItem } from './breadcrumbs.interface';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DestroySubject],
+  standalone: false,
 })
 export class BreadcrumbsComponent {
   constructor(
@@ -81,10 +82,10 @@ export class BreadcrumbsComponent {
     return this.hasTextResolutionFunction(breadcrumb)
       ? breadcrumb.resolveText(data)
       : typeof breadcrumb === 'function'
-      ? breadcrumb(data)
-      : typeof breadcrumb === 'boolean'
-      ? title
-      : breadcrumb;
+        ? breadcrumb(data)
+        : typeof breadcrumb === 'boolean'
+          ? title
+          : breadcrumb;
   }
 
   private getBreadcrumbLink(route: ActivatedRouteSnapshot, routeUrl: string[]): string[] {

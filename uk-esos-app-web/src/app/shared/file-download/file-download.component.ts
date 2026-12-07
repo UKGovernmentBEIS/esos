@@ -25,6 +25,7 @@ export interface FileDownloadInfo {
     <a govukLink [href]="url$ | async" download #anchor>Click to restart download if it fails</a>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class FileDownloadComponent implements AfterViewChecked {
   @ViewChild('anchor') readonly anchor: ElementRef<HTMLAnchorElement>;

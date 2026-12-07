@@ -15,7 +15,6 @@ import { estimationMethodsRecordedFormProvider } from './estimation-methods-reco
 
 @Component({
   selector: 'esos-estimation-methods-recorded',
-  standalone: true,
   imports: [SharedModule, WizardStepComponent, SkipQuestionPipe],
   templateUrl: './estimation-methods-recorded.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

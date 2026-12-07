@@ -11,6 +11,7 @@ import uk.gov.esos.api.account.organisation.domain.OrganisationAccount;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccountStatus;
 import uk.gov.esos.api.account.organisation.domain.dto.AccountSearchResults;
 import uk.gov.esos.api.account.organisation.domain.dto.OrganisationAccountDTO;
+import uk.gov.esos.api.account.organisation.domain.transform.QualificationStatusesMapper;
 import uk.gov.esos.api.account.organisation.repository.OrganisationAccountRepository;
 import uk.gov.esos.api.account.organisation.transform.OrganisationAccountMapper;
 import uk.gov.esos.api.account.service.VerifierAccountAccessByAccountTypeService;
@@ -37,6 +38,7 @@ public class OrganisationAccountQueryService {
     private final AccountAuthorizationResourceService accountAuthorizationResourceService;
 
     private static final OrganisationAccountMapper organisationAccountMapper = Mappers.getMapper(OrganisationAccountMapper.class);
+    private static final QualificationStatusesMapper qualificationStatusesMapper = Mappers.getMapper(QualificationStatusesMapper.class);
 
     public AccountSearchResults getAccountsByUserAndSearchCriteria(AppUser user, AccountSearchCriteria searchCriteria) {
         return switch (user.getRoleType()) {
@@ -71,9 +73,11 @@ public class OrganisationAccountQueryService {
     			.otherTypeName(account.getClassificationCodes().get(0).getName())
     			.codes(account.getClassificationCodes().stream().map(ClassificationCode::getCode).toList())
     			.build());
+        accountDTO.setQualificationStatuses(qualificationStatusesMapper.toQualificationStatusDTOList(account.getQualificationStatuses()));
         return accountDTO;
     }
 
+    // bulk/list lookups (e.g. item pages) don't need qualification status - toOrganisationAccountDTO leaves it null
     public List<OrganisationAccountDTO> getAccountsByIds(List<Long> accountIds) {
         return repository.findAllByIdIn(accountIds)
             .stream()
@@ -81,11 +85,12 @@ public class OrganisationAccountQueryService {
             .collect(Collectors.toList());
     }
 
-    OrganisationAccount getAccountById(Long accountId) {
+    public OrganisationAccount getAccountById(Long accountId) {
         return repository.findById(accountId)
             .orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND));
     }
 
+    @Transactional
     public OrganisationAccountDTO getOrganisationAccountDTOById(Long accountId) {
         return  organisationAccountMapper.toOrganisationAccountDTO(getAccountById(accountId));
     }

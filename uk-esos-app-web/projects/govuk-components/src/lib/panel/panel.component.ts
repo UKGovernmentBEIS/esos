@@ -2,8 +2,8 @@ import { NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
 @Component({
-  selector: 'govuk-panel',
   standalone: true,
+  selector: 'govuk-panel',
   imports: [NgIf],
   templateUrl: './panel.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

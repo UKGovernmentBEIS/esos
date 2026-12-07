@@ -13,6 +13,9 @@ import {
 import { OrganisationCompaniesHouseContainerComponent } from './components/organisation-companies-house-container/organisation-companies-house-container.component';
 import { OrganisationDetailsContainerComponent } from './components/organisation-details-container/organisation-details-container.component';
 import { OrganisationLocationContainerComponent } from './components/organisation-location-container/organisation-location-container.component';
+import { OrganisationQualificationQuestionContainerComponent } from './components/organisation-qualification-question-container/organisation-qualification-question-container.component';
+import { OrganisationQualificationReasonContainerComponent } from './components/organisation-qualification-reason-container/organisation-qualification-reason-container.component';
+import { canActivateQualificationReasonStep } from './organisation-account-application.guards';
 
 export const ROUTES: Routes = [
   {
@@ -48,6 +51,32 @@ export const ROUTES: Routes = [
         data: {
           backlink: '../details',
         },
+      },
+      {
+        path: 'phase-3',
+        title: 'Did your organisation qualify for the third compliance period of ESOS?',
+        component: OrganisationQualificationQuestionContainerComponent,
+        data: { backlink: '../location', phase: 3 },
+      },
+      {
+        path: 'phase-3-reason',
+        title: 'Explain why your organisation did not qualify for the third compliance period',
+        component: OrganisationQualificationReasonContainerComponent,
+        data: { backlink: '../phase-3', phase: 3 },
+        canActivate: [canActivateQualificationReasonStep],
+      },
+      {
+        path: 'phase-4',
+        title: 'Did your organisation qualify for the fourth compliance period of ESOS?',
+        component: OrganisationQualificationQuestionContainerComponent,
+        data: { backlink: '../phase-3', phase: 4 },
+      },
+      {
+        path: 'phase-4-reason',
+        title: 'Explain why your organisation did not qualify for the fourth compliance period',
+        component: OrganisationQualificationReasonContainerComponent,
+        data: { backlink: '../phase-4', phase: 4 },
+        canActivate: [canActivateQualificationReasonStep],
       },
     ],
   },

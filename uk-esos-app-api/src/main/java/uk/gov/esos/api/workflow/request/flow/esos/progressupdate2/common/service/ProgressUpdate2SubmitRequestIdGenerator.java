@@ -1,12 +1,11 @@
 package uk.gov.esos.api.workflow.request.flow.esos.progressupdate2.common.service;
 
 import org.springframework.stereotype.Service;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestType;
+import uk.gov.esos.api.workflow.request.flow.common.domain.ReportingRequestMetadata;
 import uk.gov.esos.api.workflow.request.flow.common.domain.dto.RequestParams;
 import uk.gov.esos.api.workflow.request.flow.common.service.RequestIdGenerator;
-import uk.gov.esos.api.workflow.request.flow.esos.progressupdate1.phase3.common.domain.ProgressUpdate1P3RequestMetadata;
-import uk.gov.esos.api.workflow.request.flow.esos.progressupdate2.phase3.common.domain.ProgressUpdate2P3RequestMetadata;
 
 import java.util.List;
 
@@ -16,7 +15,7 @@ public class ProgressUpdate2SubmitRequestIdGenerator implements RequestIdGenerat
     @Override
     public String generate(RequestParams params) {
         Long accountId = params.getAccountId();
-        ProgressUpdate2P3RequestMetadata metaData = (ProgressUpdate2P3RequestMetadata) params.getRequestMetadata();
+        ReportingRequestMetadata metaData = (ReportingRequestMetadata) params.getRequestMetadata();
         Phase phase = metaData.getPhase();
 
         return String.format("%s%06d-%s", getPrefix(), accountId, phase.getCode());
@@ -24,7 +23,7 @@ public class ProgressUpdate2SubmitRequestIdGenerator implements RequestIdGenerat
 
     @Override
     public List<RequestType> getTypes() {
-        return List.of(RequestType.PROGRESS_UPDATE_2_P3);
+        return List.of(RequestType.PROGRESS_UPDATE_2_P3, RequestType.PROGRESS_UPDATE_2_P4);
     }
 
     @Override

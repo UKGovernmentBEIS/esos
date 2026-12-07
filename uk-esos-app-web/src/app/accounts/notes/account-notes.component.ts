@@ -21,7 +21,6 @@ import { AccountNoteDto, AccountNotesService } from 'esos-api';
       }
     `,
   ],
-  standalone: true,
   imports: [GovukDatePipe, MoreLessComponent, PaginationComponent, RouterLink, SharedModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -35,7 +34,10 @@ export class AccountNotesComponent {
     switchMap(([accountId, page]) => this.accountNotesService.getNotesByAccountId(accountId, page - 1, this.pageSize)),
   );
 
-  constructor(private readonly accountNotesService: AccountNotesService, private readonly route: ActivatedRoute) {}
+  constructor(
+    private readonly accountNotesService: AccountNotesService,
+    private readonly route: ActivatedRoute,
+  ) {}
 
   getDownloadUrlFiles(note: AccountNoteDto): { downloadUrl: string; fileName: string }[] {
     const files = note.payload.files || {};

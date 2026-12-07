@@ -16,6 +16,7 @@ import { saveNotFoundRegulatorError } from '../errors/business-error';
   selector: 'esos-delete',
   templateUrl: './delete.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class DeleteComponent {
   regulator$: Observable<any> = (this.route.data as Observable<{ user: ApplicationUserDTO | RegulatorUserDTO }>).pipe(

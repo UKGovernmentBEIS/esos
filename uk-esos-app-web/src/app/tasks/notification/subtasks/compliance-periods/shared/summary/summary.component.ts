@@ -1,6 +1,6 @@
 import { NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, Inject, Signal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 
 import { TaskService } from '@common/forms/services/task.service';
 import { requestTaskQuery, RequestTaskStore } from '@common/request-task/+state';
@@ -34,8 +34,7 @@ interface ViewModel {
 
 @Component({
   selector: 'esos-compliance-period-summary',
-  standalone: true,
-  imports: [GovukComponentsModule, NgIf, PageHeadingComponent, RouterLink, CompliancePeriodsSummaryPageComponent],
+  imports: [GovukComponentsModule, NgIf, PageHeadingComponent, CompliancePeriodsSummaryPageComponent],
   templateUrl: './summary.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

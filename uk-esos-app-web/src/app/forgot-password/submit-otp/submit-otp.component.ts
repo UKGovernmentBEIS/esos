@@ -18,6 +18,7 @@ import { ResetPasswordStore } from '../store/reset-password.store';
   selector: 'esos-submit-otp',
   templateUrl: './submit-otp.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class SubmitOtpComponent {
   isSummaryDisplayed$ = new BehaviorSubject<boolean>(false);
@@ -44,8 +45,7 @@ export class SubmitOtpComponent {
     private readonly fb: UntypedFormBuilder,
     private readonly store: ResetPasswordStore,
     private readonly featureStore: FeatureStore,
-  ) {
-  }
+  ) {}
 
   onSubmit(): void {
     combineLatest([this.store.select('token'), this.store.select('password')])
@@ -62,7 +62,7 @@ export class SubmitOtpComponent {
           switch (res.error.code) {
             case ErrorCodes.OTP1001:
               this.form.get('otp').setErrors({
-                otpInvalid: 'The code you entered is not correct, check your authenticator app and try again.'
+                otpInvalid: 'The code you entered is not correct, check your authenticator app and try again.',
               });
               break;
             case ErrorCodes.USER1004:

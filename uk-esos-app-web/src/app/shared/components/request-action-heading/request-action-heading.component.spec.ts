@@ -13,6 +13,7 @@ describe('RequestActionHeadingComponent', () => {
   let page: Page;
 
   @Component({
+    standalone: false,
     template: `
       <esos-request-action-heading [headerText]="headerText" [timelineCreationDate]="timelineCreationDate">
         <div>New content</div>

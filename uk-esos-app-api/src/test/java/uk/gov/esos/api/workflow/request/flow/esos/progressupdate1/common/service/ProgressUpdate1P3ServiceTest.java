@@ -40,7 +40,7 @@ class ProgressUpdate1P3ServiceTest {
     void testCalculateMeasureImplType_after_Submit_within_same_month() {
         Request actionPlanRequest = Request.builder()
                 .accountId(1L)
-                .submissionDate(LocalDateTime.now().minusDays(1))  // Before implementation date
+                .submissionDate(LocalDateTime.of(2024, 6, 15, 10, 0))  // mid-month, same month as implementation date
                 .build();
 
         Request request = Request.builder().accountId(1L).build();
@@ -50,7 +50,7 @@ class ProgressUpdate1P3ServiceTest {
 
         EnergyEfficiencyMeasure energyEfficiencyMeasure = EnergyEfficiencyMeasure.builder()
                 .measureName("Test Measure")
-                .implementationDateForMeasure(LocalDate.now().minusDays(2)) // Before submission date
+                .implementationDateForMeasure(LocalDate.of(2024, 6, 5)) // earlier in same month - after lastDayOfMonth() adjustment, counts as "after submit"
                 .build();
 
         ActionPlanP3 actionPlanP3 = ActionPlanP3.builder()

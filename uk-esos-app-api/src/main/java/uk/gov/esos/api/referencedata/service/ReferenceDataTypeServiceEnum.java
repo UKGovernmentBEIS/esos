@@ -9,6 +9,7 @@ import uk.gov.esos.api.referencedata.domain.enumeration.ReferenceDataType;
 import uk.gov.esos.api.referencedata.transform.CountryMapper;
 import uk.gov.esos.api.referencedata.transform.CountyMapper;
 import uk.gov.esos.api.referencedata.transform.ReferenceDataMapper;
+import uk.gov.esos.api.referencedata.transform.SicCodeMapper;
 
 import java.util.Arrays;
 
@@ -21,7 +22,8 @@ import java.util.Arrays;
 public enum ReferenceDataTypeServiceEnum {
 
 	COUNTRY(ReferenceDataType.COUNTRIES, CountryService.class, Mappers.getMapper(CountryMapper.class)),
-	COUNTY(ReferenceDataType.COUNTIES, CountyService.class, Mappers.getMapper(CountyMapper.class))
+	COUNTY(ReferenceDataType.COUNTIES, CountyService.class, Mappers.getMapper(CountyMapper.class)),
+	SIC_CODE(ReferenceDataType.SIC_CODES, SicCodeService.class, Mappers.getMapper(SicCodeMapper.class))
 	//add more reference data types
 	;
 	

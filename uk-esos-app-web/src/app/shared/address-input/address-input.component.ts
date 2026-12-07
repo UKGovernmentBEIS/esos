@@ -12,6 +12,7 @@ import { existingControlContainer } from '../providers/control-container.factory
   selector: 'esos-address-input',
   templateUrl: './address-input.component.html',
   viewProviders: [existingControlContainer],
+  standalone: false,
 })
 export class AddressInputComponent implements OnInit {
   form: UntypedFormGroup;

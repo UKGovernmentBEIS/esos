@@ -1,4 +1,4 @@
-@import '../../styles/base';
+@use 'govuk-frontend/dist/govuk/base' as govuk;
 
 [aria-sort] button,
 [aria-sort] button:hover {
@@ -19,7 +19,7 @@
 }
 
 [aria-sort] button:focus {
-  @include govuk-focused-text;
+  @include govuk.govuk-focused-text;
   position: relative;
   z-index: 1;
 }

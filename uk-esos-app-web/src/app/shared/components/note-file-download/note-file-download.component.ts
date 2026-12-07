@@ -13,6 +13,7 @@ import { AccountNotesService, FileNotesService, FileToken, RequestNotesService }
     <a govukLink [href]="url$ | async" download #anchor>Click to restart download if it fails</a>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class NoteFileDownloadComponent implements AfterViewChecked {
   @ViewChild('anchor') readonly anchor: ElementRef<HTMLAnchorElement>;

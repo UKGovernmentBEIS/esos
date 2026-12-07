@@ -5,7 +5,6 @@ import { ConfirmationSharedComponent } from '@shared/components/confirmation/con
 
 @Component({
   selector: 'esos-return-to-submit-confirmation',
-  standalone: true,
   imports: [ConfirmationSharedComponent],
   template: `
     <esos-confirmation-shared

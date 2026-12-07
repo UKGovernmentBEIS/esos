@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.mapstruct.factory.Mappers;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.reporting.progressupdate.progressupdate2.common.domain.ProgressUpdate2SubmitParams;
 import uk.gov.esos.api.reporting.progressupdate.progressupdate2.common.service.ProgressUpdate2Service;
 import uk.gov.esos.api.workflow.request.core.domain.Request;

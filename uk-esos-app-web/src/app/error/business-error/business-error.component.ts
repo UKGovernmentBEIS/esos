@@ -12,6 +12,7 @@ import { BusinessErrorService } from './business-error.service';
     </esos-error-page>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class BusinessErrorComponent implements OnDestroy {
   constructor(readonly businessErrorService: BusinessErrorService) {}

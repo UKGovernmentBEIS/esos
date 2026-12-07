@@ -14,7 +14,6 @@ import { ButtonDirective, LinkDirective } from 'govuk-components';
 
 @Component({
   selector: 'esos-csv-wizard-step',
-  standalone: true,
   imports: [
     NgIf,
     RouterLink,

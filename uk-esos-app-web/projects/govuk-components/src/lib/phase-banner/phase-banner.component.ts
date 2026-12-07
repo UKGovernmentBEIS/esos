@@ -1,19 +1,18 @@
-import { NgClass, NgIf } from '@angular/common';
+import { NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
 import { TagColor } from '../tag';
 
 @Component({
-  selector: 'govuk-phase-banner',
   standalone: true,
-  imports: [NgIf, NgClass],
+  selector: 'govuk-phase-banner',
+  imports: [NgIf],
   template: `
     <div class="govuk-phase-banner">
       <div class="govuk-phase-banner__content">
         <strong
           *ngIf="phase"
-          class="govuk-tag govuk-phase-banner__content__tag"
-          [ngClass]="tagColor ? 'govuk-tag--' + tagColor : null"
+          class="govuk-tag govuk-phase-banner__content__tag {{ tagColor ? 'govuk-tag--' + tagColor : '' }}"
         >
           {{ phase }}
         </strong>

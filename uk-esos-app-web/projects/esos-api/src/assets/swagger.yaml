@@ -1903,47 +1903,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-  /v1.0/organisation/accounts/{id}:
-    post:
-      tags:
-        - Organisation account update
-      summary: Update the organisation account
-      operationId: updateOrganisationAccount
-      parameters:
-        - name: id
-          in: path
-          description: The account id
-          required: true
-          schema:
-            type: integer
-            format: int64
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/OrganisationAccountUpdateDTO'
-        required: true
-      responses:
-        '204':
-          description: No Content
-        '403':
-          description: Forbidden
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '404':
-          description: Not Found
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: Internal Server Error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
   /v1.0/organisation/account-onboarding:
     post:
       tags:
@@ -2419,6 +2378,43 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+  /v1.0/data/sic-codes:
+    post:
+      tags:
+        - Reference Data
+      summary: Returns the provided SIC codes that are not valid. An empty list means that all codes are valid
+      operationId: getInvalidSicCodes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              description: The SIC codes to be validated
+              items:
+                type: string
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+        '400':
+          description: "Bad Request\t\n Error Code | Description \t\nFORM1002 | Parameters validation failed"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security: []
   /v1.0/ca-external-contacts:
     get:
       tags:
@@ -3340,6 +3336,12 @@ paths:
                     - ACCOUNT_CLOSURE_SUBMIT
                     - PROGRESS_UPDATE_1_P3_APPLICATION_SUBMIT
                     - PROGRESS_UPDATE_2_P3_APPLICATION_SUBMIT
+                    - ORGANISATION_ACCOUNT_UPDATE_APPLICATION
+                    - ORGANISATION_ACCOUNT_UPDATE_REVIEW
+                    - NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT
+                    - ACTION_PLAN_P4_APPLICATION_SUBMIT
+                    - PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT
+                    - PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT
         '403':
           description: Forbidden
           content:
@@ -3900,6 +3902,12 @@ paths:
               - ACCOUNT_CLOSURE_SUBMIT
               - PROGRESS_UPDATE_1_P3_APPLICATION_SUBMIT
               - PROGRESS_UPDATE_2_P3_APPLICATION_SUBMIT
+              - ORGANISATION_ACCOUNT_UPDATE_APPLICATION
+              - ORGANISATION_ACCOUNT_UPDATE_REVIEW
+              - NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT
+              - ACTION_PLAN_P4_APPLICATION_SUBMIT
+              - PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT
+              - PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT
       responses:
         '200':
           description: OK
@@ -4033,12 +4041,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  $ref: '#/components/schemas/RequestCreateValidationResult'
         '404':
           description: Not Found
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  $ref: '#/components/schemas/RequestCreateValidationResult'
         '500':
           description: Internal Server Error
           content:
@@ -4074,18 +4092,33 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  $ref: '#/components/schemas/RequestCreateValidationResult'
         '404':
           description: Not Found
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  $ref: '#/components/schemas/RequestCreateValidationResult'
         '500':
           description: Internal Server Error
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  $ref: '#/components/schemas/RequestCreateValidationResult'
   /v1.0/request-notes/{requestId}/files:
     get:
       tags:
@@ -4812,6 +4845,7 @@ paths:
               enum:
                 - COUNTRIES
                 - COUNTIES
+                - SIC_CODES
       responses:
         '200':
           description: OK
@@ -4829,6 +4863,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+            '*/*':
+              schema:
+                type: object
+                additionalProperties:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/ReferenceDataDTO'
       security: []
   /v1.0/company-information/{registrationNumber}:
     get:
@@ -5466,6 +5507,12 @@ components:
                   - ACCOUNT_CLOSURE_SUBMIT
                   - PROGRESS_UPDATE_1_P3_APPLICATION_SUBMIT
                   - PROGRESS_UPDATE_2_P3_APPLICATION_SUBMIT
+                  - ORGANISATION_ACCOUNT_UPDATE_APPLICATION
+                  - ORGANISATION_ACCOUNT_UPDATE_REVIEW
+                  - NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT
+                  - ACTION_PLAN_P4_APPLICATION_SUBMIT
+                  - PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT
+                  - PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT
             userIds:
               uniqueItems: true
               type: array
@@ -5584,9 +5631,17 @@ components:
             - ACCOUNT_CLOSURE
             - PROGRESS_UPDATE_1_P3
             - PROGRESS_UPDATE_2_P3
+            - NOTIFICATION_OF_COMPLIANCE_P4
+            - ACTION_PLAN_P4
+            - PROGRESS_UPDATE_1_P4
+            - PROGRESS_UPDATE_2_P4
+            - ORGANISATION_ACCOUNT_UPDATE
+            - PHASE_WORKFLOWS_CLOSURE
+            - PHASE_WORKFLOWS_CLOSURE_ACCOUNT_PROCESSING
         Workflow status:
           type: string
           enum:
+            - NOT_STARTED
             - IN_PROGRESS
             - COMPLETED
             - CANCELLED
@@ -5596,6 +5651,8 @@ components:
             - CLOSED
             - EXEMPT
             - TERMINATED
+            - DISCONTINUED
+            - COMPLETED_WITH_FAILURES
         Timeline event type:
           type: string
           enum:
@@ -5624,6 +5681,10 @@ components:
             - PAYMENT_CANCELLED
             - REQUEST_TERMINATED
             - VERIFICATION_STATEMENT_CANCELLED
+            - REQUEST_DISCONTINUED
+            - REQUEST_WITHDRAWN
+            - REQUEST_WITHDRAWN_REVERTED
+            - REQUEST_CLOSED
             - ACTION_PLAN_P3_APPLICATION_SUBMITTED
             - ACTION_PLAN_P3_APPLICATION_RE_INITIATED
             - ACTION_PLAN_APPLICATION_CANCELLED
@@ -5635,6 +5696,11 @@ components:
             - PROGRESS_UPDATE_2_P3_APPLICATION_SUBMITTED
             - PROGRESS_UPDATE_2_APPLICATION_CANCELLED
             - PROGRESS_UPDATE_2_P3_APPLICATION_RE_INITIATED
+            - ORGANISATION_ACCOUNT_UPDATE_APPLICATION_CANCELLED
+            - ORGANISATION_ACCOUNT_UPDATE_APPLICATION_SUBMITTED
+            - ORGANISATION_ACCOUNT_UPDATE_APPROVED
+            - ORGANISATION_ACCOUNT_UPDATE_REJECTED
+            - PHASE_3_WORKFLOWS_CLOSURE
         Timeline event Completed by:
           type: string
         Timeline event Date Completed:
@@ -5710,6 +5776,13 @@ components:
             - ACCOUNT_CLOSURE
             - PROGRESS_UPDATE_1_P3
             - PROGRESS_UPDATE_2_P3
+            - NOTIFICATION_OF_COMPLIANCE_P4
+            - ACTION_PLAN_P4
+            - PROGRESS_UPDATE_1_P4
+            - PROGRESS_UPDATE_2_P4
+            - ORGANISATION_ACCOUNT_UPDATE
+            - PHASE_WORKFLOWS_CLOSURE
+            - PHASE_WORKFLOWS_CLOSURE_ACCOUNT_PROCESSING
         Workflow task name:
           type: string
           enum:
@@ -5721,6 +5794,12 @@ components:
             - ACCOUNT_CLOSURE_SUBMIT
             - PROGRESS_UPDATE_1_P3_APPLICATION_SUBMIT
             - PROGRESS_UPDATE_2_P3_APPLICATION_SUBMIT
+            - ORGANISATION_ACCOUNT_UPDATE_APPLICATION
+            - ORGANISATION_ACCOUNT_UPDATE_REVIEW
+            - NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT
+            - ACTION_PLAN_P4_APPLICATION_SUBMIT
+            - PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT
+            - PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT
         Workflow task assignee:
           type: string
         Workflow task due date:
@@ -6171,6 +6250,7 @@ components:
           enum:
             - SIC
             - OTHER
+            - INV_SIC
         otherTypeName:
           maxLength: 255
           minLength: 0
@@ -6877,6 +6957,7 @@ components:
               enum:
                 - SIC
                 - OTHER
+                - INV_SIC
             otherTypeName:
               maxLength: 255
               minLength: 0
@@ -6907,6 +6988,45 @@ components:
               maxLength: 255
               minLength: 0
               type: string
+    OrganisationAccountUpdateDecisionPayload:
+      type: object
+      properties:
+        decision:
+          type: string
+          enum:
+            - APPROVED
+            - REJECTED
+        reason:
+          type: string
+          maxLength: 10000
+          minLength: 0
+      required:
+        - decision
+        - reason
+    OrganisationAccountUpdateSaveApplicationRequestTaskActionPayload:
+      allOf:
+        - $ref: '#/components/schemas/RequestTaskActionPayload'
+        - type: object
+          properties:
+            updatedDetails:
+              $ref: '#/components/schemas/OrganisationAccountPayload'
+    OrganisationAccountUpdateSubmitDecisionRequestTaskActionPayload:
+      allOf:
+        - $ref: '#/components/schemas/RequestTaskActionPayload'
+        - type: object
+          properties:
+            decision:
+              type: string
+              enum:
+                - APPROVED
+                - REJECTED
+            reason:
+              type: string
+              maxLength: 10000
+              minLength: 0
+      required:
+        - decision
+        - reason
     OrganisationAssociatedWithRU:
       required:
         - classificationCodesDetails
@@ -7476,6 +7596,8 @@ components:
             - ACCOUNT_CLOSURE_SAVE_APPLICATION_SUBMIT_PAYLOAD
             - PROGRESS_UPDATE_1_P3_SAVE_APPLICATION_SUBMIT_PAYLOAD
             - PROGRESS_UPDATE_2_P3_SAVE_APPLICATION_SUBMIT_PAYLOAD
+            - ORGANISATION_ACCOUNT_UPDATE_SAVE_APPLICATION_PAYLOAD
+            - ORGANISATION_ACCOUNT_UPDATE_SUBMIT_DECISION_PAYLOAD
             - EMPTY_PAYLOAD
       discriminator:
         propertyName: payloadType
@@ -7521,6 +7643,10 @@ components:
             - PROGRESS_UPDATE_2_P3_SUBMIT_APPLICATION
             - PROGRESS_UPDATE_2_P3_SAVE_APPLICATION_SUBMIT
             - PROGRESS_UPDATE_2_CANCEL_APPLICATION
+            - ORGANISATION_ACCOUNT_UPDATE_SAVE_APPLICATION
+            - ORGANISATION_ACCOUNT_UPDATE_SUBMIT_APPLICATION
+            - ORGANISATION_ACCOUNT_UPDATE_CANCEL_APPLICATION
+            - ORGANISATION_ACCOUNT_UPDATE_REVIEW_SUBMIT_DECISION
         requestTaskActionPayload:
           oneOf:
             - $ref: '#/components/schemas/AccountClosureSaveApplicationRequestTaskActionPayload'
@@ -7528,6 +7654,8 @@ components:
             - $ref: '#/components/schemas/NotificationOfComplianceP3SaveApplicationRequestTaskActionPayload'
             - $ref: '#/components/schemas/OrganisationAccountOpeningAmendApplicationRequestTaskActionPayload'
             - $ref: '#/components/schemas/OrganisationAccountOpeningSubmitDecisionRequestTaskActionPayload'
+            - $ref: '#/components/schemas/OrganisationAccountUpdateSaveApplicationRequestTaskActionPayload'
+            - $ref: '#/components/schemas/OrganisationAccountUpdateSubmitDecisionRequestTaskActionPayload'
             - $ref: '#/components/schemas/PaymentCancelRequestTaskActionPayload'
             - $ref: '#/components/schemas/PaymentMarkAsReceivedRequestTaskActionPayload'
             - $ref: '#/components/schemas/ProgressUpdate1P3SaveApplicationRequestTaskActionPayload'
@@ -7614,6 +7742,7 @@ components:
           enum:
             - SIC
             - OTHER
+            - INV_SIC
         otherTypeName:
           maxLength: 255
           minLength: 0
@@ -7858,6 +7987,10 @@ components:
             - PROGRESS_UPDATE_2_P3_SUBMIT_APPLICATION
             - PROGRESS_UPDATE_2_P3_SAVE_APPLICATION_SUBMIT
             - PROGRESS_UPDATE_2_CANCEL_APPLICATION
+            - ORGANISATION_ACCOUNT_UPDATE_SAVE_APPLICATION
+            - ORGANISATION_ACCOUNT_UPDATE_SUBMIT_APPLICATION
+            - ORGANISATION_ACCOUNT_UPDATE_CANCEL_APPLICATION
+            - ORGANISATION_ACCOUNT_UPDATE_REVIEW_SUBMIT_DECISION
       description: The request task attachment properties
     FileUuidDTO:
       type: object
@@ -7872,6 +8005,7 @@ components:
         - line1
         - name
         - postcode
+        - qualificationStatuses
         - type
       type: object
       allOf:
@@ -7919,6 +8053,7 @@ components:
               enum:
                 - SIC
                 - OTHER
+                - INV_SIC
             otherTypeName:
               maxLength: 255
               minLength: 0
@@ -7931,6 +8066,10 @@ components:
                 maxLength: 255
                 minLength: 0
                 type: string
+            qualificationStatuses:
+              type: array
+              items:
+                $ref: '#/components/schemas/QualificationStatusDTO'
     OrganisationAccountPayload:
       required:
         - city
@@ -7939,6 +8078,7 @@ components:
         - line1
         - name
         - postcode
+        - qualificationStatuses
         - type
       type: object
       properties:
@@ -7983,6 +8123,7 @@ components:
           enum:
             - SIC
             - OTHER
+            - INV_SIC
         otherTypeName:
           maxLength: 255
           minLength: 0
@@ -7995,6 +8136,10 @@ components:
             maxLength: 255
             minLength: 0
             type: string
+        qualificationStatuses:
+          type: array
+          items:
+            $ref: '#/components/schemas/QualificationStatusDTO'
     ProgressUpdate1RequestCreateActionPayload:
       required:
         - isDisaggregateUndertaking
@@ -8054,13 +8199,19 @@ components:
             - ORGANISATION_ACCOUNT_OPENING_SUBMIT_APPLICATION
             - NOTIFICATION_OF_COMPLIANCE_P3
             - RE_INITIATE_NOTIFICATION_OF_COMPLIANCE_P3
+            - NOTIFICATION_OF_COMPLIANCE_P4
             - ACTION_PLAN_P3
+            - ACTION_PLAN_P4
             - RE_INITIATE_ACTION_PLAN_P3
             - ACCOUNT_CLOSURE
+            - ORGANISATION_ACCOUNT_UPDATE
             - PROGRESS_UPDATE_1_P3
             - RE_INITIATE_PROGRESS_UPDATE_1_P3
+            - PROGRESS_UPDATE_1_P4
             - PROGRESS_UPDATE_2_P3
             - RE_INITIATE_PROGRESS_UPDATE_2_P3
+            - PROGRESS_UPDATE_2_P4
+            - PHASE_WORKFLOWS_CLOSURE
         requestCreateActionPayload:
           oneOf:
             - $ref: '#/components/schemas/OrganisationAccountOpeningSubmitApplicationCreateActionPayload'
@@ -8097,12 +8248,20 @@ components:
               - ACCOUNT_CLOSURE
               - PROGRESS_UPDATE_1_P3
               - PROGRESS_UPDATE_2_P3
+              - NOTIFICATION_OF_COMPLIANCE_P4
+              - ACTION_PLAN_P4
+              - PROGRESS_UPDATE_1_P4
+              - PROGRESS_UPDATE_2_P4
+              - ORGANISATION_ACCOUNT_UPDATE
+              - PHASE_WORKFLOWS_CLOSURE
+              - PHASE_WORKFLOWS_CLOSURE_ACCOUNT_PROCESSING
         requestStatuses:
           uniqueItems: true
           type: array
           items:
             type: string
             enum:
+              - NOT_STARTED
               - IN_PROGRESS
               - COMPLETED
               - CANCELLED
@@ -8112,6 +8271,8 @@ components:
               - CLOSED
               - EXEMPT
               - TERMINATED
+              - DISCONTINUED
+              - COMPLETED_WITH_FAILURES
         category:
           type: string
           enum:
@@ -8137,6 +8298,17 @@ components:
               type: string
               enum:
                 - PHASE_3
+                - PHASE_4
+    ActionPlanP4RequestMetadata:
+      allOf:
+        - $ref: '#/components/schemas/RequestMetadata'
+        - type: object
+          properties:
+            phase:
+              type: string
+              enum:
+                - PHASE_3
+                - PHASE_4
     NotificationOfComplianceP3RequestMetadata:
       type: object
       allOf:
@@ -8147,8 +8319,51 @@ components:
               type: string
               enum:
                 - PHASE_3
+                - PHASE_4
+    NotificationOfComplianceP4RequestMetadata:
+      allOf:
+        - $ref: '#/components/schemas/RequestMetadata'
+        - type: object
+          properties:
+            phase:
+              type: string
+              enum:
+                - PHASE_3
+                - PHASE_4
+    PhaseWorkflowsClosureAccountProcessingRequestMetadata:
+      allOf:
+        - $ref: '#/components/schemas/RequestMetadata'
+        - type: object
+          properties:
+            parentRequestId:
+              type: string
+    PhaseWorkflowsClosureAccountState:
+      type: object
+      properties:
+        succeeded:
+          type: boolean
+        errors:
+          type: array
+          items:
+            type: string
+    PhaseWorkflowsClosureRequestMetadata:
+      allOf:
+        - $ref: '#/components/schemas/RequestMetadata'
+        - type: object
+          properties:
+            accountStates:
+              type: object
+              additionalProperties:
+                $ref: '#/components/schemas/PhaseWorkflowsClosureAccountState'
+            failedAccounts:
+              type: integer
+              format: int64
+              readOnly: true
+            totalAccounts:
+              type: integer
+              format: int32
+              readOnly: true
     ProgressUpdate1P3RequestMetadata:
-      type: object
       allOf:
         - $ref: '#/components/schemas/RequestMetadata'
         - type: object
@@ -8157,8 +8372,18 @@ components:
               type: string
               enum:
                 - PHASE_3
+                - PHASE_4
+    ProgressUpdate1P4RequestMetadata:
+      allOf:
+        - $ref: '#/components/schemas/RequestMetadata'
+        - type: object
+          properties:
+            phase:
+              type: string
+              enum:
+                - PHASE_3
+                - PHASE_4
     ProgressUpdate2P3RequestMetadata:
-      type: object
       allOf:
         - $ref: '#/components/schemas/RequestMetadata'
         - type: object
@@ -8167,6 +8392,17 @@ components:
               type: string
               enum:
                 - PHASE_3
+                - PHASE_4
+    ProgressUpdate2P4RequestMetadata:
+      allOf:
+        - $ref: '#/components/schemas/RequestMetadata'
+        - type: object
+          properties:
+            phase:
+              type: string
+              enum:
+                - PHASE_3
+                - PHASE_4
     RequestDetailsDTO:
       type: object
       properties:
@@ -8181,9 +8417,17 @@ components:
             - ACCOUNT_CLOSURE
             - PROGRESS_UPDATE_1_P3
             - PROGRESS_UPDATE_2_P3
+            - NOTIFICATION_OF_COMPLIANCE_P4
+            - ACTION_PLAN_P4
+            - PROGRESS_UPDATE_1_P4
+            - PROGRESS_UPDATE_2_P4
+            - ORGANISATION_ACCOUNT_UPDATE
+            - PHASE_WORKFLOWS_CLOSURE
+            - PHASE_WORKFLOWS_CLOSURE_ACCOUNT_PROCESSING
         requestStatus:
           type: string
           enum:
+            - NOT_STARTED
             - IN_PROGRESS
             - COMPLETED
             - CANCELLED
@@ -8193,11 +8437,23 @@ components:
             - CLOSED
             - EXEMPT
             - TERMINATED
+            - DISCONTINUED
+            - COMPLETED_WITH_FAILURES
         creationDate:
           type: string
           format: date
         requestMetadata:
-          $ref: '#/components/schemas/RequestMetadata'
+          oneOf:
+            - $ref: '#/components/schemas/ActionPlanP3RequestMetadata'
+            - $ref: '#/components/schemas/ActionPlanP4RequestMetadata'
+            - $ref: '#/components/schemas/NotificationOfComplianceP3RequestMetadata'
+            - $ref: '#/components/schemas/NotificationOfComplianceP4RequestMetadata'
+            - $ref: '#/components/schemas/PhaseWorkflowsClosureAccountProcessingRequestMetadata'
+            - $ref: '#/components/schemas/PhaseWorkflowsClosureRequestMetadata'
+            - $ref: '#/components/schemas/ProgressUpdate1P3RequestMetadata'
+            - $ref: '#/components/schemas/ProgressUpdate1P4RequestMetadata'
+            - $ref: '#/components/schemas/ProgressUpdate2P3RequestMetadata'
+            - $ref: '#/components/schemas/ProgressUpdate2P4RequestMetadata'
     RequestDetailsSearchResults:
       type: object
       properties:
@@ -8218,13 +8474,25 @@ components:
             - ACTION_PLAN_P3
             - PROGRESS_UPDATE_1_P3
             - PROGRESS_UPDATE_2_P3
+            - NOTIFICATION_OF_COMPLIANCE_P4
+            - ACTION_PLAN_P4
+            - PROGRESS_UPDATE_1_P4
+            - PROGRESS_UPDATE_2_P4
+            - PHASE_WORKFLOWS_CLOSURE
+            - PHASE_WORKFLOWS_CLOSURE_ACCOUNT_PROCESSING
       discriminator:
         propertyName: type
         mapping:
           NOTIFICATION_OF_COMPLIANCE_P3: '#/components/schemas/NotificationOfComplianceP3RequestMetadata'
+          NOTIFICATION_OF_COMPLIANCE_P4: '#/components/schemas/NotificationOfComplianceP4RequestMetadata'
           ACTION_PLAN_P3: '#/components/schemas/ActionPlanP3RequestMetadata'
+          ACTION_PLAN_P4: '#/components/schemas/ActionPlanP4RequestMetadata'
           PROGRESS_UPDATE_1_P3: '#/components/schemas/ProgressUpdate1P3RequestMetadata'
           PROGRESS_UPDATE_2_P3: '#/components/schemas/ProgressUpdate2P3RequestMetadata'
+          PROGRESS_UPDATE_1_P4: '#/components/schemas/ProgressUpdate1P4RequestMetadata'
+          PROGRESS_UPDATE_2_P4: '#/components/schemas/ProgressUpdate2P4RequestMetadata'
+          PHASE_WORKFLOWS_CLOSURE: '#/components/schemas/PhaseWorkflowsClosureRequestMetadata'
+          PHASE_WORKFLOWS_CLOSURE_ACCOUNT_PROCESSING: '#/components/schemas/PhaseWorkflowsClosureAccountProcessingRequestMetadata'
     RequestNoteRequest:
       required:
         - note
@@ -8371,58 +8639,6 @@ components:
             - DISABLED
             - ACCEPTED
             - TEMP_DISABLED
-    OrganisationAccountUpdateDTO:
-      required:
-        - city
-        - codes
-        - line1
-        - name
-        - postcode
-        - type
-      type: object
-      properties:
-        name:
-          maxLength: 255
-          minLength: 0
-          type: string
-        type:
-          type: string
-          enum:
-            - SIC
-            - OTHER
-        otherTypeName:
-          maxLength: 255
-          minLength: 0
-          type: string
-        codes:
-          maxItems: 4
-          minItems: 1
-          type: array
-          items:
-            maxLength: 255
-            minLength: 0
-            type: string
-        line1:
-          maxLength: 255
-          minLength: 0
-          type: string
-        line2:
-          maxLength: 255
-          minLength: 0
-          type: string
-        city:
-          maxLength: 255
-          minLength: 0
-          type: string
-        county:
-          maxLength: 255
-          minLength: 0
-          type: string
-        postcode:
-          maxLength: 64
-          minLength: 0
-          type: string
-      description: The organisation account fields
     OrganisationAccountOnboardingRegistryDTO:
       required:
         - email
@@ -8836,6 +9052,13 @@ components:
             - ACCOUNT_CLOSURE
             - PROGRESS_UPDATE_1_P3
             - PROGRESS_UPDATE_2_P3
+            - NOTIFICATION_OF_COMPLIANCE_P4
+            - ACTION_PLAN_P4
+            - PROGRESS_UPDATE_1_P4
+            - PROGRESS_UPDATE_2_P4
+            - ORGANISATION_ACCOUNT_UPDATE
+            - PHASE_WORKFLOWS_CLOSURE
+            - PHASE_WORKFLOWS_CLOSURE_ACCOUNT_PROCESSING
         taskId:
           type: integer
           format: int64
@@ -8858,6 +9081,12 @@ components:
             - ACCOUNT_CLOSURE_SUBMIT
             - PROGRESS_UPDATE_1_P3_APPLICATION_SUBMIT
             - PROGRESS_UPDATE_2_P3_APPLICATION_SUBMIT
+            - ORGANISATION_ACCOUNT_UPDATE_APPLICATION
+            - ORGANISATION_ACCOUNT_UPDATE_REVIEW
+            - NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT
+            - ACTION_PLAN_P4_APPLICATION_SUBMIT
+            - PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT
+            - PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT
         daysRemaining:
           type: integer
           format: int64
@@ -8892,6 +9121,10 @@ components:
             - ACCOUNT_CLOSURE
             - PROGRESS_UPDATE_1_P3
             - PROGRESS_UPDATE_2_P3
+            - NOTIFICATION_OF_COMPLIANCE_P4
+            - ACTION_PLAN_P4
+            - PROGRESS_UPDATE_1_P4
+            - PROGRESS_UPDATE_2_P4
         taskId:
           type: integer
           format: int64
@@ -8914,6 +9147,10 @@ components:
             - ACCOUNT_CLOSURE_SUBMIT
             - PROGRESS_UPDATE_1_P3_APPLICATION_SUBMIT
             - PROGRESS_UPDATE_2_P3_APPLICATION_SUBMIT
+            - NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT
+            - ACTION_PLAN_P4_APPLICATION_SUBMIT
+            - PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT
+            - PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT
         daysRemaining:
           type: integer
           format: int64
@@ -9113,6 +9350,19 @@ components:
               type: object
               additionalProperties:
                 type: string
+    ActionPlanP4ApplicationSubmitRequestTaskPayload:
+      allOf:
+        - $ref: '#/components/schemas/RequestTaskPayload'
+        - type: object
+          properties:
+            actionPlanSectionsCompleted:
+              type: object
+              additionalProperties:
+                type: string
+            actionPlanAttachments:
+              type: object
+              additionalProperties:
+                type: string
     BankAccountDetailsDTO:
       type: object
       properties:
@@ -9172,6 +9422,24 @@ components:
               $ref: '#/components/schemas/OrganisationAccountPayload'
             participantDetails:
               $ref: '#/components/schemas/OrganisationParticipantDetails'
+    OrganisationAccountUpdateApplicationRequestTaskPayload:
+      allOf:
+        - $ref: '#/components/schemas/RequestTaskPayload'
+        - type: object
+          properties:
+            originalDetails:
+              $ref: '#/components/schemas/OrganisationAccountPayload'
+            updatedDetails:
+              $ref: '#/components/schemas/OrganisationAccountPayload'
+    OrganisationAccountUpdateReviewRequestTaskPayload:
+      allOf:
+        - $ref: '#/components/schemas/RequestTaskPayload'
+        - type: object
+          properties:
+            originalDetails:
+              $ref: '#/components/schemas/OrganisationAccountPayload'
+            updatedDetails:
+              $ref: '#/components/schemas/OrganisationAccountPayload'
     OrganisationDetails:
       required:
         - city
@@ -9190,6 +9458,7 @@ components:
           enum:
             - SIC
             - OTHER
+            - INV_SIC
         otherTypeName:
           maxLength: 255
           minLength: 0
@@ -9396,6 +9665,21 @@ components:
           $ref: '#/components/schemas/EnergyEfficiencyMeasure'
         progressUpdate1P3EnergyEfficiencyMeasure:
           $ref: '#/components/schemas/ProgressUpdate1P3EnergyEfficiencyMeasure'
+    ProgressUpdate1P4ApplicationSubmitRequestTaskPayload:
+      allOf:
+        - $ref: '#/components/schemas/RequestTaskPayload'
+        - type: object
+          properties:
+            isDisaggregateUndertaking:
+              type: boolean
+            progressUpdate1SectionsCompleted:
+              type: object
+              additionalProperties:
+                type: string
+            progressUpdate1Attachments:
+              type: object
+              additionalProperties:
+                type: string
     ProgressUpdate2P3:
       required:
         - progressUpdate2P3MeasuresUpdate
@@ -9480,6 +9764,21 @@ components:
           $ref: '#/components/schemas/ProgressUpdate1P3EnergyEfficiencyMeasure'
         progressUpdate2P3EnergyEfficiencyMeasure:
           $ref: '#/components/schemas/ProgressUpdate2P3EnergyEfficiencyMeasure'
+    ProgressUpdate2P4ApplicationSubmitRequestTaskPayload:
+      allOf:
+        - $ref: '#/components/schemas/RequestTaskPayload'
+        - type: object
+          properties:
+            isDisaggregateUndertaking:
+              type: boolean
+            progressUpdate2SectionsCompleted:
+              type: object
+              additionalProperties:
+                type: string
+            progressUpdate2Attachments:
+              type: object
+              additionalProperties:
+                type: string
     RdeForceDecisionRequestTaskPayload:
       required:
         - rdeForceDecisionPayload
@@ -9533,6 +9832,13 @@ components:
             - ACCOUNT_CLOSURE
             - PROGRESS_UPDATE_1_P3
             - PROGRESS_UPDATE_2_P3
+            - NOTIFICATION_OF_COMPLIANCE_P4
+            - ACTION_PLAN_P4
+            - PROGRESS_UPDATE_1_P4
+            - PROGRESS_UPDATE_2_P4
+            - ORGANISATION_ACCOUNT_UPDATE
+            - PHASE_WORKFLOWS_CLOSURE
+            - PHASE_WORKFLOWS_CLOSURE_ACCOUNT_PROCESSING
         competentAuthority:
           type: string
           enum:
@@ -9545,7 +9851,17 @@ components:
           type: integer
           format: int64
         requestMetadata:
-          $ref: '#/components/schemas/RequestMetadata'
+          oneOf:
+            - $ref: '#/components/schemas/ActionPlanP3RequestMetadata'
+            - $ref: '#/components/schemas/ActionPlanP4RequestMetadata'
+            - $ref: '#/components/schemas/NotificationOfComplianceP3RequestMetadata'
+            - $ref: '#/components/schemas/NotificationOfComplianceP4RequestMetadata'
+            - $ref: '#/components/schemas/PhaseWorkflowsClosureAccountProcessingRequestMetadata'
+            - $ref: '#/components/schemas/PhaseWorkflowsClosureRequestMetadata'
+            - $ref: '#/components/schemas/ProgressUpdate1P3RequestMetadata'
+            - $ref: '#/components/schemas/ProgressUpdate1P4RequestMetadata'
+            - $ref: '#/components/schemas/ProgressUpdate2P3RequestMetadata'
+            - $ref: '#/components/schemas/ProgressUpdate2P4RequestMetadata'
         paymentCompleted:
           type: boolean
         paymentAmount:
@@ -9568,8 +9884,33 @@ components:
             - ACCOUNT_CLOSURE_SUBMIT
             - PROGRESS_UPDATE_1_P3_APPLICATION_SUBMIT
             - PROGRESS_UPDATE_2_P3_APPLICATION_SUBMIT
+            - ORGANISATION_ACCOUNT_UPDATE_APPLICATION
+            - ORGANISATION_ACCOUNT_UPDATE_REVIEW
+            - NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT
+            - ACTION_PLAN_P4_APPLICATION_SUBMIT
+            - PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT
+            - PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT
         payload:
-          $ref: '#/components/schemas/RequestTaskPayload'
+          oneOf:
+            - $ref: '#/components/schemas/AccountClosureApplicationRequestTaskPayload'
+            - $ref: '#/components/schemas/ActionPlanP3ApplicationSubmitRequestTaskPayload'
+            - $ref: '#/components/schemas/ActionPlanP4ApplicationSubmitRequestTaskPayload'
+            - $ref: '#/components/schemas/NotificationOfComplianceP3ApplicationEditRequestTaskPayload'
+            - $ref: '#/components/schemas/NotificationOfComplianceP3ApplicationSubmitRequestTaskPayload'
+            - $ref: '#/components/schemas/NotificationOfComplianceP4ApplicationSubmitRequestTaskPayload'
+            - $ref: '#/components/schemas/OrganisationAccountOpeningApplicationRequestTaskPayload'
+            - $ref: '#/components/schemas/OrganisationAccountUpdateApplicationRequestTaskPayload'
+            - $ref: '#/components/schemas/OrganisationAccountUpdateReviewRequestTaskPayload'
+            - $ref: '#/components/schemas/PaymentConfirmRequestTaskPayload'
+            - $ref: '#/components/schemas/PaymentMakeRequestTaskPayload'
+            - $ref: '#/components/schemas/PaymentTrackRequestTaskPayload'
+            - $ref: '#/components/schemas/ProgressUpdate1P3ApplicationSubmitRequestTaskPayload'
+            - $ref: '#/components/schemas/ProgressUpdate1P4ApplicationSubmitRequestTaskPayload'
+            - $ref: '#/components/schemas/ProgressUpdate2P3ApplicationSubmitRequestTaskPayload'
+            - $ref: '#/components/schemas/ProgressUpdate2P4ApplicationSubmitRequestTaskPayload'
+            - $ref: '#/components/schemas/RdeForceDecisionRequestTaskPayload'
+            - $ref: '#/components/schemas/RdeResponseRequestTaskPayload'
+            - $ref: '#/components/schemas/RfiResponseSubmitRequestTaskPayload'
         assignable:
           type: boolean
         assigneeUserId:
@@ -9624,6 +9965,10 @@ components:
               - PROGRESS_UPDATE_2_P3_SUBMIT_APPLICATION
               - PROGRESS_UPDATE_2_P3_SAVE_APPLICATION_SUBMIT
               - PROGRESS_UPDATE_2_CANCEL_APPLICATION
+              - ORGANISATION_ACCOUNT_UPDATE_SAVE_APPLICATION
+              - ORGANISATION_ACCOUNT_UPDATE_SUBMIT_APPLICATION
+              - ORGANISATION_ACCOUNT_UPDATE_CANCEL_APPLICATION
+              - ORGANISATION_ACCOUNT_UPDATE_REVIEW_SUBMIT_DECISION
         userAssignCapable:
           type: boolean
         requestInfo:
@@ -9637,6 +9982,7 @@ components:
             - ORGANISATION_ACCOUNT_OPENING_APPLICATION_PAYLOAD
             - NOTIFICATION_OF_COMPLIANCE_P3_APPLICATION_SUBMIT_PAYLOAD
             - NOTIFICATION_OF_COMPLIANCE_P3_APPLICATION_EDIT_PAYLOAD
+            - NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT_PAYLOAD
             - RFI_RESPONSE_SUBMIT_PAYLOAD
             - RDE_RESPONSE_SUBMIT_PAYLOAD
             - RDE_WAIT_FOR_RESPONSE_PAYLOAD
@@ -9644,15 +9990,21 @@ components:
             - PAYMENT_TRACK_PAYLOAD
             - PAYMENT_CONFIRM_PAYLOAD
             - ACTION_PLAN_P3_APPLICATION_SUBMIT_PAYLOAD
+            - ACTION_PLAN_P4_APPLICATION_SUBMIT_PAYLOAD
             - ACCOUNT_CLOSURE_APPLICATION_SUBMIT_PAYLOAD
             - PROGRESS_UPDATE_1_P3_APPLICATION_SUBMIT_PAYLOAD
             - PROGRESS_UPDATE_2_P3_APPLICATION_SUBMIT_PAYLOAD
+            - PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT_PAYLOAD
+            - PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT_PAYLOAD
+            - ORGANISATION_ACCOUNT_UPDATE_APPLICATION_PAYLOAD
+            - ORGANISATION_ACCOUNT_UPDATE_REVIEW_PAYLOAD
       discriminator:
         propertyName: payloadType
         mapping:
           ORGANISATION_ACCOUNT_OPENING_APPLICATION_PAYLOAD: '#/components/schemas/OrganisationAccountOpeningApplicationRequestTaskPayload'
           NOTIFICATION_OF_COMPLIANCE_P3_APPLICATION_SUBMIT_PAYLOAD: '#/components/schemas/NotificationOfComplianceP3ApplicationSubmitRequestTaskPayload'
           NOTIFICATION_OF_COMPLIANCE_P3_APPLICATION_EDIT_PAYLOAD: '#/components/schemas/NotificationOfComplianceP3ApplicationEditRequestTaskPayload'
+          NOTIFICATION_OF_COMPLIANCE_P4_APPLICATION_SUBMIT_PAYLOAD: '#/components/schemas/NotificationOfComplianceP4ApplicationSubmitRequestTaskPayload'
           RFI_RESPONSE_SUBMIT_PAYLOAD: '#/components/schemas/RfiResponseSubmitRequestTaskPayload'
           RDE_WAIT_FOR_RESPONSE_PAYLOAD: '#/components/schemas/RdeForceDecisionRequestTaskPayload'
           RDE_RESPONSE_SUBMIT_PAYLOAD: '#/components/schemas/RdeResponseRequestTaskPayload'
@@ -9660,9 +10012,14 @@ components:
           PAYMENT_TRACK_PAYLOAD: '#/components/schemas/PaymentTrackRequestTaskPayload'
           PAYMENT_CONFIRM_PAYLOAD: '#/components/schemas/PaymentConfirmRequestTaskPayload'
           ACTION_PLAN_P3_APPLICATION_SUBMIT_PAYLOAD: '#/components/schemas/ActionPlanP3ApplicationSubmitRequestTaskPayload'
+          ACTION_PLAN_P4_APPLICATION_SUBMIT_PAYLOAD: '#/components/schemas/ActionPlanP4ApplicationSubmitRequestTaskPayload'
           ACCOUNT_CLOSURE_APPLICATION_SUBMIT_PAYLOAD: '#/components/schemas/AccountClosureApplicationRequestTaskPayload'
           PROGRESS_UPDATE_1_P3_APPLICATION_SUBMIT_PAYLOAD: '#/components/schemas/ProgressUpdate1P3ApplicationSubmitRequestTaskPayload'
           PROGRESS_UPDATE_2_P3_APPLICATION_SUBMIT_PAYLOAD: '#/components/schemas/ProgressUpdate2P3ApplicationSubmitRequestTaskPayload'
+          PROGRESS_UPDATE_1_P4_APPLICATION_SUBMIT_PAYLOAD: '#/components/schemas/ProgressUpdate1P4ApplicationSubmitRequestTaskPayload'
+          PROGRESS_UPDATE_2_P4_APPLICATION_SUBMIT_PAYLOAD: '#/components/schemas/ProgressUpdate2P4ApplicationSubmitRequestTaskPayload'
+          ORGANISATION_ACCOUNT_UPDATE_APPLICATION_PAYLOAD: '#/components/schemas/OrganisationAccountUpdateApplicationRequestTaskPayload'
+          ORGANISATION_ACCOUNT_UPDATE_REVIEW_PAYLOAD: '#/components/schemas/OrganisationAccountUpdateReviewRequestTaskPayload'
     RfiResponseSubmitRequestTaskPayload:
       required:
         - rfiQuestionPayload
@@ -9706,7 +10063,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/AccountStatus'
-        requests:
+        blockingRequests:
           uniqueItems: true
           type: array
           items:
@@ -9718,6 +10075,32 @@ components:
               - ACCOUNT_CLOSURE
               - PROGRESS_UPDATE_1_P3
               - PROGRESS_UPDATE_2_P3
+              - NOTIFICATION_OF_COMPLIANCE_P4
+              - ACTION_PLAN_P4
+              - PROGRESS_UPDATE_1_P4
+              - PROGRESS_UPDATE_2_P4
+              - ORGANISATION_ACCOUNT_UPDATE
+              - PHASE_WORKFLOWS_CLOSURE
+              - PHASE_WORKFLOWS_CLOSURE_ACCOUNT_PROCESSING
+        prerequisiteRequests:
+          uniqueItems: true
+          type: array
+          items:
+            type: string
+            enum:
+              - ORGANISATION_ACCOUNT_OPENING
+              - NOTIFICATION_OF_COMPLIANCE_P3
+              - ACTION_PLAN_P3
+              - ACCOUNT_CLOSURE
+              - PROGRESS_UPDATE_1_P3
+              - PROGRESS_UPDATE_2_P3
+              - NOTIFICATION_OF_COMPLIANCE_P4
+              - ACTION_PLAN_P4
+              - PROGRESS_UPDATE_1_P4
+              - PROGRESS_UPDATE_2_P4
+              - ORGANISATION_ACCOUNT_UPDATE
+              - PHASE_WORKFLOWS_CLOSURE
+              - PHASE_WORKFLOWS_CLOSURE_ACCOUNT_PROCESSING
     NotePayload:
       required:
         - note
@@ -9792,6 +10175,10 @@ components:
             - PAYMENT_CANCELLED
             - REQUEST_TERMINATED
             - VERIFICATION_STATEMENT_CANCELLED
+            - REQUEST_DISCONTINUED
+            - REQUEST_WITHDRAWN
+            - REQUEST_WITHDRAWN_REVERTED
+            - REQUEST_CLOSED
             - ACTION_PLAN_P3_APPLICATION_SUBMITTED
             - ACTION_PLAN_P3_APPLICATION_RE_INITIATED
             - ACTION_PLAN_APPLICATION_CANCELLED
@@ -9803,6 +10190,11 @@ components:
             - PROGRESS_UPDATE_2_P3_APPLICATION_SUBMITTED
             - PROGRESS_UPDATE_2_APPLICATION_CANCELLED
             - PROGRESS_UPDATE_2_P3_APPLICATION_RE_INITIATED
+            - ORGANISATION_ACCOUNT_UPDATE_APPLICATION_CANCELLED
+            - ORGANISATION_ACCOUNT_UPDATE_APPLICATION_SUBMITTED
+            - ORGANISATION_ACCOUNT_UPDATE_APPROVED
+            - ORGANISATION_ACCOUNT_UPDATE_REJECTED
+            - PHASE_3_WORKFLOWS_CLOSURE
         submitter:
           type: string
         creationDate:
@@ -9845,6 +10237,21 @@ components:
               type: object
               additionalProperties:
                 type: string
+    NotificationOfComplianceP4ApplicationSubmitRequestTaskPayload:
+      allOf:
+        - $ref: '#/components/schemas/RequestTaskPayload'
+        - type: object
+          properties:
+            accountOriginatedData:
+              $ref: '#/components/schemas/AccountOriginatedData'
+            nocSectionsCompleted:
+              type: object
+              additionalProperties:
+                type: string
+            nocAttachments:
+              type: object
+              additionalProperties:
+                type: string
     OrganisationAccountOpeningApplicationSubmittedRequestActionPayload:
       required:
         - account
@@ -9874,6 +10281,27 @@ components:
               $ref: '#/components/schemas/OrganisationAccountPayload'
             participantDetails:
               $ref: '#/components/schemas/OrganisationParticipantDetails'
+    OrganisationAccountUpdateApplicationSubmittedRequestActionPayload:
+      allOf:
+        - $ref: '#/components/schemas/RequestActionPayload'
+        - type: object
+          properties:
+            updatedDetails:
+              $ref: '#/components/schemas/OrganisationAccountPayload'
+      required:
+        - updatedDetails
+    OrganisationAccountUpdateDecisionSubmittedRequestActionPayload:
+      allOf:
+        - $ref: '#/components/schemas/RequestActionPayload'
+        - type: object
+          properties:
+            decision:
+              $ref: '#/components/schemas/OrganisationAccountUpdateDecisionPayload'
+            updatedDetails:
+              $ref: '#/components/schemas/OrganisationAccountPayload'
+      required:
+        - decision
+        - updatedDetails
     PaymentCancelledRequestActionPayload:
       type: object
       allOf:
@@ -10028,6 +10456,10 @@ components:
             - PAYMENT_CANCELLED
             - REQUEST_TERMINATED
             - VERIFICATION_STATEMENT_CANCELLED
+            - REQUEST_DISCONTINUED
+            - REQUEST_WITHDRAWN
+            - REQUEST_WITHDRAWN_REVERTED
+            - REQUEST_CLOSED
             - ACTION_PLAN_P3_APPLICATION_SUBMITTED
             - ACTION_PLAN_P3_APPLICATION_RE_INITIATED
             - ACTION_PLAN_APPLICATION_CANCELLED
@@ -10039,8 +10471,29 @@ components:
             - PROGRESS_UPDATE_2_P3_APPLICATION_SUBMITTED
             - PROGRESS_UPDATE_2_APPLICATION_CANCELLED
             - PROGRESS_UPDATE_2_P3_APPLICATION_RE_INITIATED
+            - ORGANISATION_ACCOUNT_UPDATE_APPLICATION_CANCELLED
+            - ORGANISATION_ACCOUNT_UPDATE_APPLICATION_SUBMITTED
+            - ORGANISATION_ACCOUNT_UPDATE_APPROVED
+            - ORGANISATION_ACCOUNT_UPDATE_REJECTED
+            - PHASE_3_WORKFLOWS_CLOSURE
         payload:
-          $ref: '#/components/schemas/RequestActionPayload'
+          oneOf:
+            - $ref: '#/components/schemas/AccountClosureApplicationRequestActionPayload'
+            - $ref: '#/components/schemas/ActionPlanP3ApplicationRequestActionPayload'
+            - $ref: '#/components/schemas/NotificationOfComplianceP3ApplicationRequestActionPayload'
+            - $ref: '#/components/schemas/OrganisationAccountOpeningApplicationSubmittedRequestActionPayload'
+            - $ref: '#/components/schemas/OrganisationAccountOpeningDecisionSubmittedRequestActionPayload'
+            - $ref: '#/components/schemas/OrganisationAccountUpdateApplicationSubmittedRequestActionPayload'
+            - $ref: '#/components/schemas/OrganisationAccountUpdateDecisionSubmittedRequestActionPayload'
+            - $ref: '#/components/schemas/PaymentCancelledRequestActionPayload'
+            - $ref: '#/components/schemas/PaymentProcessedRequestActionPayload'
+            - $ref: '#/components/schemas/ProgressUpdate1P3ApplicationRequestActionPayload'
+            - $ref: '#/components/schemas/ProgressUpdate2P3ApplicationRequestActionPayload'
+            - $ref: '#/components/schemas/RdeDecisionForcedRequestActionPayload'
+            - $ref: '#/components/schemas/RdeRejectedRequestActionPayload'
+            - $ref: '#/components/schemas/RdeSubmittedRequestActionPayload'
+            - $ref: '#/components/schemas/RfiResponseSubmittedRequestActionPayload'
+            - $ref: '#/components/schemas/RfiSubmittedRequestActionPayload'
         requestId:
           type: string
         requestType:
@@ -10052,6 +10505,13 @@ components:
             - ACCOUNT_CLOSURE
             - PROGRESS_UPDATE_1_P3
             - PROGRESS_UPDATE_2_P3
+            - NOTIFICATION_OF_COMPLIANCE_P4
+            - ACTION_PLAN_P4
+            - PROGRESS_UPDATE_1_P4
+            - PROGRESS_UPDATE_2_P4
+            - ORGANISATION_ACCOUNT_UPDATE
+            - PHASE_WORKFLOWS_CLOSURE
+            - PHASE_WORKFLOWS_CLOSURE_ACCOUNT_PROCESSING
         requestAccountId:
           type: integer
           format: int64
@@ -10092,6 +10552,8 @@ components:
             - ACCOUNT_CLOSURE_APPLICATION_SUBMITTED_PAYLOAD
             - PROGRESS_UPDATE_1_P3_APPLICATION_SUBMITTED_PAYLOAD
             - PROGRESS_UPDATE_2_P3_APPLICATION_SUBMITTED_PAYLOAD
+            - ORGANISATION_ACCOUNT_UPDATE_APPLICATION_SUBMITTED_PAYLOAD
+            - ORGANISATION_ACCOUNT_UPDATE_DECISION_SUBMITTED_PAYLOAD
       discriminator:
         propertyName: payloadType
         mapping:
@@ -10113,6 +10575,8 @@ components:
           ACCOUNT_CLOSURE_APPLICATION_SUBMITTED_PAYLOAD: '#/components/schemas/AccountClosureApplicationRequestActionPayload'
           PROGRESS_UPDATE_1_P3_APPLICATION_SUBMITTED_PAYLOAD: '#/components/schemas/ProgressUpdate1P3ApplicationRequestActionPayload'
           PROGRESS_UPDATE_2_P3_APPLICATION_SUBMITTED_PAYLOAD: '#/components/schemas/ProgressUpdate2P3ApplicationRequestActionPayload'
+          ORGANISATION_ACCOUNT_UPDATE_APPLICATION_SUBMITTED_PAYLOAD: '#/components/schemas/OrganisationAccountUpdateApplicationSubmittedRequestActionPayload'
+          ORGANISATION_ACCOUNT_UPDATE_DECISION_SUBMITTED_PAYLOAD: '#/components/schemas/OrganisationAccountUpdateDecisionSubmittedRequestActionPayload'
     RequestActionUserInfo:
       required:
         - name
@@ -10254,6 +10718,7 @@ components:
         - line1
         - name
         - postcode
+        - qualificationStatuses
         - type
       type: object
       properties:
@@ -10269,6 +10734,7 @@ components:
           enum:
             - SIC
             - OTHER
+            - INV_SIC
         otherTypeName:
           maxLength: 255
           minLength: 0
@@ -10320,6 +10786,27 @@ components:
             - CLOSED
         editable:
           type: boolean
+        qualificationStatuses:
+          type: array
+          items:
+            $ref: '#/components/schemas/QualificationStatusDTO'
+    QualificationStatusDTO:
+      required:
+        - phase
+        - qualified
+      type: object
+      properties:
+        phase:
+          type: string
+          enum:
+            - PHASE_3
+            - PHASE_4
+        qualified:
+          type: boolean
+        reason:
+          maxLength: 10000
+          minLength: 0
+          type: string
     OnboardingRegistrationNumberDTO:
       type: object
       properties:

@@ -11,7 +11,6 @@ import { PersonnelDetails } from 'esos-api';
 @Component({
   selector: 'esos-personnel-list-template',
   templateUrl: './personnel-list-template.component.html',
-  standalone: true,
   imports: [GovukComponentsModule, InternalExternalPipe, NgSwitch, NgSwitchCase, NgIf, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

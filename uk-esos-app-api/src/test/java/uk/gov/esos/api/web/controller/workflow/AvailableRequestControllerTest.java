@@ -86,7 +86,7 @@ class AvailableRequestControllerTest {
 
         mockMvc.perform(MockMvcRequestBuilders.get(BASE_PATH + "/permit/" + accountId))
                 .andExpect(status().isOk())
-                .andExpect(content().string("{\"ORGANISATION_ACCOUNT_OPENING_SUBMIT_APPLICATION\":{\"valid\":true}}"));
+                .andExpect(content().string("{\"ORGANISATION_ACCOUNT_OPENING_SUBMIT_APPLICATION\":{\"valid\":true,\"available\":true}}"));
 
         verify(availableRequestService, times(1)).getAvailableAccountWorkflows(accountId, pmrvUser);
     }
@@ -104,7 +104,7 @@ class AvailableRequestControllerTest {
 
         mockMvc.perform(MockMvcRequestBuilders.get(BASE_PATH + "/reporting/related-actions/" + requestId))
                 .andExpect(status().isOk())
-                .andExpect(content().string("{\"NOTIFICATION_OF_COMPLIANCE_P3\":{\"valid\":true}}"));
+                .andExpect(content().string("{\"NOTIFICATION_OF_COMPLIANCE_P3\":{\"valid\":true,\"available\":true}}"));
 
         verify(availableRequestService, times(1)).getAvailableRequestWorkflows(requestId, pmrvUser);
     }

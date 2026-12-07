@@ -1,4 +1,3 @@
-import { NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, Inject, Signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule, UntypedFormGroup } from '@angular/forms';
@@ -22,25 +21,13 @@ import {
 import { TASK_FORM } from '@tasks/task-form.token';
 import produce from 'immer';
 
-import { DetailsComponent, RadioComponent, RadioOptionComponent } from 'govuk-components';
-
 import { EnergyConsumption } from 'esos-api';
 
 @Component({
   selector: 'esos-reduction-achieved',
   templateUrl: './reduction-achieved.component.html',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    ReactiveFormsModule,
-    RadioOptionComponent,
-    WizardStepComponent,
-    RadioComponent,
-    EnergyConsumptionInputComponent,
-    DetailsComponent,
-    NgIf,
-    NoDataEnteredPipe,
-  ],
+  imports: [ReactiveFormsModule, WizardStepComponent, EnergyConsumptionInputComponent, NoDataEnteredPipe],
   providers: [reductionAchievedFormProvider],
 })
 export class ReductionAchievedComponent {

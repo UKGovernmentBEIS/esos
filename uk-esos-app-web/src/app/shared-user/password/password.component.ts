@@ -6,6 +6,7 @@ import { ControlContainer, FormGroupDirective } from '@angular/forms';
   selector: 'esos-password',
   templateUrl: './password.component.html',
   viewProviders: [{ provide: ControlContainer, useExisting: FormGroupDirective }],
+  standalone: false,
 })
 export class PasswordComponent {
   @Input() passwordLabel = 'Create a password to activate your account';

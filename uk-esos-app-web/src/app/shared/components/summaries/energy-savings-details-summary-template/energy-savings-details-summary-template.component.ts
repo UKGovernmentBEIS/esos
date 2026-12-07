@@ -13,7 +13,6 @@ import {
 @Component({
   selector: 'esos-energy-savings-details-summary-template',
   templateUrl: './energy-savings-details-summary-template.component.html',
-  standalone: true,
   imports: [
     SummaryListComponent,
     SummaryListColumnDirective,

@@ -706,4 +706,88 @@
         </rollback>
     </changeSet>
 
+    <changeSet id="0_1_0_add_permission_PERM_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_EXECUTE_TASK_to_operator_roles" author="stylianos.ntouvos@keyes.eu">
+        <sql>
+            insert into au_role_permission(id, role_id, permission)
+            select nextval('au_role_permission_seq'), id, 'PERM_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_EXECUTE_TASK'
+            from au_role
+            where code = 'operator_admin';
+        </sql>
+
+        <rollback>
+            <sql>
+                delete
+                from au_role_permission
+                where role_id in (select id from au_role where code = 'operator_admin')
+                and permission = 'PERM_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_EXECUTE_TASK';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_add_permission_PERM_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_VIEW_TASK_to_operator_roles" author="stylianos.ntouvos@keyes.eu">
+        <sql>
+            insert into au_role_permission(id, role_id, permission)
+            select nextval('au_role_permission_seq'), id, 'PERM_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_VIEW_TASK'
+            from au_role
+            where code = 'operator_admin';
+        </sql>
+
+        <rollback>
+            <sql>
+                delete
+                from au_role_permission
+                where role_id in (select id from au_role where code = 'operator_admin')
+                and permission = 'PERM_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_VIEW_TASK';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_populate_existing_operators_with_PERM_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_EXECUTE_TASK" author="stylianos.ntouvos@keyes.eu">
+        <sql>
+            insert into au_authority_permission(id, authority_id, permission)
+            select nextval('au_authority_permission_seq'), au.id, rp.permission
+            from au_authority au
+            join au_role r on au.code = r.code
+            join au_role_permission rp on r.id = rp.role_id
+            where r.code = 'operator_admin'
+            and rp.permission = 'PERM_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_EXECUTE_TASK';
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_authority_permission ap
+                using
+                au_authority au,
+                au_role r
+                where ap.authority_id = au.id
+                and au.code = r.code
+                and r.code = 'operator_admin'
+                and ap.permission = 'PERM_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_EXECUTE_TASK';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_populate_existing_operators_with_PERM_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_VIEW_TASK" author="stylianos.ntouvos@keyes.eu">
+        <sql>
+            insert into au_authority_permission(id, authority_id, permission)
+            select nextval('au_authority_permission_seq'), au.id, rp.permission
+            from au_authority au
+            join au_role r on au.code = r.code
+            join au_role_permission rp on r.id = rp.role_id
+            where r.code = 'operator_admin'
+            and rp.permission = 'PERM_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_VIEW_TASK';
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_authority_permission ap
+                using
+                au_authority au,
+                au_role r
+                where ap.authority_id = au.id
+                and au.code = r.code
+                and r.code = 'operator_admin'
+                and ap.permission = 'PERM_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_VIEW_TASK';
+            </sql>
+        </rollback>
+    </changeSet>
+
 </databaseChangeLog>

@@ -7,7 +7,6 @@ import { requestTaskQuery, RequestTaskStore } from '@common/request-task/+state'
 import { OrganisationStructureListTableComponent } from '@shared/components/organisations-structure-list-template/organisations-structure-list-template.component';
 import { sortOrganisations } from '@shared/components/organisations-structure-list-template/organisations-structure-list-template.helper';
 import { OrganisationStructureListTemplateViewModel } from '@shared/components/organisations-structure-list-template/organisations-structure-list-template.types';
-import { PendingButtonDirective } from '@shared/pending-button.directive';
 import { SharedModule } from '@shared/shared.module';
 import { WizardStepComponent } from '@shared/wizard/wizard-step.component';
 import { notificationQuery } from '@tasks/notification/+state/notification.selectors';
@@ -30,15 +29,7 @@ import {
 
 @Component({
   selector: 'esos-organisation-structure-list',
-  standalone: true,
-  imports: [
-    ButtonDirective,
-    OrganisationStructureListTableComponent,
-    PendingButtonDirective,
-    RouterLink,
-    WizardStepComponent,
-    SharedModule,
-  ],
+  imports: [ButtonDirective, OrganisationStructureListTableComponent, RouterLink, WizardStepComponent, SharedModule],
   templateUrl: './list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [listFormProvider],

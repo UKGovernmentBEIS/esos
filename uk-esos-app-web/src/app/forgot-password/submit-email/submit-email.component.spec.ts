@@ -11,7 +11,6 @@ import { BasePage } from '@testing';
 
 import { ForgotPasswordService } from 'esos-api';
 
-import { EmailSentComponent } from '../email-sent/email-sent.component';
 import { SubmitEmailComponent } from './submit-email.component';
 
 describe('SubmitEmailComponent', () => {
@@ -21,6 +20,7 @@ describe('SubmitEmailComponent', () => {
   let page: Page;
 
   @Component({
+    standalone: false,
     selector: 'esos-email-sent',
     template: '<p>Mock template</p>',
   })
@@ -66,7 +66,7 @@ describe('SubmitEmailComponent', () => {
   it('should accept valid email address', () => {
     const emailInput = fixture.debugElement.query(By.css('input'));
     const button = element.querySelector<HTMLButtonElement>('button');
-    const getEmailSent = () => fixture.debugElement.query(By.directive(EmailSentComponent));
+    const getEmailSent = () => fixture.debugElement.query(By.css('esos-email-sent'));
 
     const setValueAndSubmit = (value) => {
       emailInput.triggerEventHandler('input', { target: { value } });
@@ -78,6 +78,6 @@ describe('SubmitEmailComponent', () => {
     expect(page.inputError).toEqual(['Error: Enter an email address in the correct format, like name@example.com']);
 
     setValueAndSubmit('test@test.com');
-    expect(getEmailSent());
+    expect(getEmailSent()).toBeTruthy();
   });
 });

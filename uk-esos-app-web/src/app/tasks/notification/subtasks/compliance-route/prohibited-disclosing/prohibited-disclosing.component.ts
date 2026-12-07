@@ -14,7 +14,6 @@ import { prohibitedDisclosingFormProvider } from './prohibited-disclosing-form.p
 
 @Component({
   selector: 'esos-prohibited-disclosing',
-  standalone: true,
   imports: [SharedModule, WizardStepComponent],
   templateUrl: './prohibited-disclosing.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

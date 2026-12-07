@@ -22,8 +22,16 @@ export interface RequestSearchByAccountCriteria {
     | 'ACCOUNT_CLOSURE'
     | 'PROGRESS_UPDATE_1_P3'
     | 'PROGRESS_UPDATE_2_P3'
+    | 'NOTIFICATION_OF_COMPLIANCE_P4'
+    | 'ACTION_PLAN_P4'
+    | 'PROGRESS_UPDATE_1_P4'
+    | 'PROGRESS_UPDATE_2_P4'
+    | 'ORGANISATION_ACCOUNT_UPDATE'
+    | 'PHASE_WORKFLOWS_CLOSURE'
+    | 'PHASE_WORKFLOWS_CLOSURE_ACCOUNT_PROCESSING'
   >;
   requestStatuses?: Array<
+    | 'NOT_STARTED'
     | 'IN_PROGRESS'
     | 'COMPLETED'
     | 'CANCELLED'
@@ -33,6 +41,8 @@ export interface RequestSearchByAccountCriteria {
     | 'CLOSED'
     | 'EXEMPT'
     | 'TERMINATED'
+    | 'DISCONTINUED'
+    | 'COMPLETED_WITH_FAILURES'
   >;
   category: 'PERMIT' | 'REPORTING' | 'CA';
   pageNumber: number;

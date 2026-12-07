@@ -20,7 +20,6 @@ import { EnergyConsumption } from 'esos-api';
 
 @Component({
   selector: 'esos-energy-consumption-total-energy',
-  standalone: true,
   imports: [WizardStepComponent, EnergyConsumptionInputComponent, ReactiveFormsModule],
   templateUrl: './total-energy.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

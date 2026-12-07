@@ -13,7 +13,6 @@ import { requestTaskAllowedActions } from './request-task-allowed-actions.map';
 
 @Component({
   selector: 'esos-related-actions',
-  standalone: true,
   template: `
     <esos-related-content header="Related actions">
       <ul class="govuk-list govuk-!-font-size-16">

@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 
 import { RequestTaskStore } from '@common/request-task/+state/request-task.store';
+import { QualificationStatus } from '@shared/interfaces';
 import { OrganisationAccountStateProvider } from '@shared/providers/organisation-account.state.provider';
 import { organisationAccountReviewQuery } from '@tasks/organisation-account-application-review/+state/organisation-account-application-review.selectors';
 
@@ -40,5 +41,9 @@ export class OrganisationAccountApplicationReviewStateProvider implements Organi
 
   get codes(): OrganisationAccountDTO['codes'] {
     return this.store.select(organisationAccountReviewQuery.selectCodes)();
+  }
+
+  get qualificationStatus(): QualificationStatus {
+    return this.store.select(organisationAccountReviewQuery.selectQualificationStatus)();
   }
 }

@@ -16,7 +16,6 @@ import produce from 'immer';
 
 @Component({
   selector: 'esos-additional-info',
-  standalone: true,
   imports: [WizardStepComponent, ReactiveFormsModule, SharedModule],
   templateUrl: './additional-info.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

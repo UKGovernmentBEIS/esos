@@ -1,4 +1,3 @@
-import { KeyValuePipe, NgForOf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
@@ -10,7 +9,7 @@ import { WizardStepComponent } from '@shared/wizard/wizard-step.component';
 import { TASK_FORM } from '@tasks/task-form.token';
 import produce from 'immer';
 
-import { CheckboxComponent, RadioComponent, RadioOptionComponent } from 'govuk-components';
+import { RadioComponent, RadioOptionComponent } from 'govuk-components';
 
 import { NotificationTaskPayload } from '../../../notification.types';
 import {
@@ -22,17 +21,7 @@ import { QualificationReasonsFormModel, qualificationReasonsFormProvider } from 
 
 @Component({
   selector: 'esos-qualification-reasons',
-  standalone: true,
-  imports: [
-    WizardStepComponent,
-    ReactiveFormsModule,
-    RadioComponent,
-    RadioOptionComponent,
-    CheckboxComponent,
-    KeyValuePipe,
-    NgForOf,
-    PipesModule,
-  ],
+  imports: [WizardStepComponent, ReactiveFormsModule, RadioComponent, RadioOptionComponent, PipesModule],
   templateUrl: './qualification-reasons.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [qualificationReasonsFormProvider],

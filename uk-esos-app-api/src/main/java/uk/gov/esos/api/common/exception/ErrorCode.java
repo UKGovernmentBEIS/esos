@@ -31,6 +31,10 @@ public enum ErrorCode {
     VERIFICATION_BODY_NOT_ACCREDITED_TO_ACCOUNTS_EMISSION_TRADING_SCHEME("ACCOUNT1008", HttpStatus.BAD_REQUEST, "The verification body is not accredited to the account's emission trading scheme"),
     ACCOUNT_INVALID_STATUS("ACCOUNT1009", HttpStatus.BAD_REQUEST, "Account status is not valid"),
     VERIFICATION_RELATED_REQUEST_TASKS_EXIST_FOR_ACCOUNT("ACCOUNT1010", HttpStatus.BAD_REQUEST, "Verification body is attached on open tasks"),
+    ORGANISATION_ACCOUNT_UPDATE_NO_CHANGES("ACCOUNT1011", HttpStatus.BAD_REQUEST, "There is no change to be submitted"),
+    ORGANISATION_ACCOUNT_UPDATE_DAILY_LIMIT_REACHED("ACCOUNT1012", HttpStatus.BAD_REQUEST, "You have reached the maximum number of updates allowed per day. Try again tomorrow"),
+    INVALID_SIC_CODES("SIC1001", HttpStatus.BAD_REQUEST, "Invalid SIC codes"),
+    DUPLICATE_SIC_CODES("SIC1002", HttpStatus.BAD_REQUEST, "Each SIC code must be unique"),
     VERIFICATION_BODY_CONTAINS_NON_UNIQUE_REF_NUM("VERBODY1001", HttpStatus.BAD_REQUEST, "Accreditation reference number already exists"),
 
     /** Account Contact Types errors */
@@ -139,6 +143,7 @@ public enum ErrorCode {
     /** NOTIFICATION_OF COMPLIANCE */
     INVALID_NOC("NOC1001", HttpStatus.BAD_REQUEST, "Invalid NOC"),
     NOC_INVALID_SUBMIT_DATE("NOC1002",HttpStatus.BAD_REQUEST, "Invalid Submission Date"),
+    NOC_INVALID_QUALIFICATION_STATUS("NOC1003",HttpStatus.BAD_REQUEST, "Invalid qualification status"),
 
 
     /** Companies House API error codes */
@@ -164,7 +169,8 @@ public enum ErrorCode {
     INVALID_PROGRESS_UPDATE_1("PU11003", HttpStatus.BAD_REQUEST, "Invalid Progress Update 1 "),
     INVALID_PROGRESS_UPDATE_2("PU21004", HttpStatus.BAD_REQUEST, "Invalid Progress Update 2 "),
 
-
+    /** Phase workflows closure  error codes */
+    PHASE_WORKFLOWS_CLOSURE("PWC1001", HttpStatus.BAD_REQUEST, "Phase workflows closure already in progress"),
     ;
 
     /** The error code. */

@@ -14,7 +14,6 @@ interface ViewModel {
 
 @Component({
   selector: 'esos-timeline-confirmation',
-  standalone: true,
   imports: [PageHeadingComponent, NgIf, ConfirmationSummaryPageComponent],
   templateUrl: './confirmation.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

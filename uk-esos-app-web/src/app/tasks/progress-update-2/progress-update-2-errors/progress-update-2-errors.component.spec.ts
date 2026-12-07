@@ -1,5 +1,5 @@
 import { signal } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { Router, RouterModule } from '@angular/router';
 
 import { TaskService } from '@common/forms/services/task.service';
@@ -74,24 +74,28 @@ describe('ProgressUpdate2ErrorComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should display invalid submission date error', () => {
+  it('should display invalid submission date error', waitForAsync(() => {
     createComponent(data_PU11002);
 
-    expect(component).toBeTruthy();
-    expect(errorSummaryTitle()).toBeVisible();
-    expect(page.errorMessages.length).toEqual(1);
-    expect(errorMessageInvalidSubmissionDate()).toBeVisible();
-  });
+    fixture.whenStable().then(() => {
+      expect(component).toBeTruthy();
+      expect(errorSummaryTitle()).toBeVisible();
+      expect(page.errorMessages.length).toEqual(1);
+      expect(errorMessageInvalidSubmissionDate()).toBeVisible();
+    });
+  }));
 
-  it('should display two error messages with links', () => {
+  it('should display two error messages with links', waitForAsync(() => {
     createComponent(data_PU21004);
 
-    expect(component).toBeTruthy();
-    expect(errorSummaryTitle()).toBeVisible();
-    expect(page.errorMessages.length).toEqual(1);
-    expect(errorMessageResponsibleOfficerConfirmation()).toBeVisible();
-    expect(errorMessageResponsibleOfficerConfirmationLink()).toBeVisible();
-  });
+    fixture.whenStable().then(() => {
+      expect(component).toBeTruthy();
+      expect(errorSummaryTitle()).toBeVisible();
+      expect(page.errorMessages.length).toEqual(1);
+      expect(errorMessageResponsibleOfficerConfirmation()).toBeVisible();
+      expect(errorMessageResponsibleOfficerConfirmationLink()).toBeVisible();
+    });
+  }));
 
   function errorSummaryTitle() {
     return screen.getByText('There is a problem');

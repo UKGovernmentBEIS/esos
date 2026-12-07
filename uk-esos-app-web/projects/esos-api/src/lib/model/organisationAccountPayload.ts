@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { QualificationStatusDTO } from './qualificationStatusDTO';
 
 export interface OrganisationAccountPayload {
   registrationNumber?: string;
@@ -19,7 +20,8 @@ export interface OrganisationAccountPayload {
   city: string;
   county?: string;
   postcode: string;
-  type: 'SIC' | 'OTHER';
+  type: 'SIC' | 'OTHER' | 'INV_SIC';
   otherTypeName?: string;
   codes: Array<string>;
+  qualificationStatuses: Array<QualificationStatusDTO>;
 }

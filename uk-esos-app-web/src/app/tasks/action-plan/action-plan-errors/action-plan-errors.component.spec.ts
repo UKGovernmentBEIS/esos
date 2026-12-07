@@ -1,5 +1,5 @@
 import { signal } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { Router, RouterModule } from '@angular/router';
 
 import { TaskService } from '@common/forms/services/task.service';
@@ -79,26 +79,30 @@ describe('ActionPlanErrorComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should display invalid submission date error', () => {
+  it('should display invalid submission date error', waitForAsync(() => {
     createComponent(data_AP1001);
 
-    expect(component).toBeTruthy();
-    expect(errorSummaryTitle()).toBeVisible();
-    expect(page.errorMessages.length).toEqual(1);
-    expect(errorMessageInvalidSubmissionDate()).toBeVisible();
-  });
+    fixture.whenStable().then(() => {
+      expect(component).toBeTruthy();
+      expect(errorSummaryTitle()).toBeVisible();
+      expect(page.errorMessages.length).toEqual(1);
+      expect(errorMessageInvalidSubmissionDate()).toBeVisible();
+    });
+  }));
 
-  it('should display two error messages with links', () => {
+  it('should display two error messages with links', waitForAsync(() => {
     createComponent(data_AP1002);
 
-    expect(component).toBeTruthy();
-    expect(errorSummaryTitle()).toBeVisible();
-    expect(page.errorMessages.length).toEqual(2);
-    expect(errorMessageResponsibleOfficerConfirmation()).toBeVisible();
-    expect(errorMessageResponsibleOfficerConfirmationLink()).toBeVisible();
-    expect(errorMessageDeadline()).toBeVisible();
-    expect(errorMessageDeadlineLink()).toBeVisible();
-  });
+    fixture.whenStable().then(() => {
+      expect(component).toBeTruthy();
+      expect(errorSummaryTitle()).toBeVisible();
+      expect(page.errorMessages.length).toEqual(2);
+      expect(errorMessageResponsibleOfficerConfirmation()).toBeVisible();
+      expect(errorMessageResponsibleOfficerConfirmationLink()).toBeVisible();
+      expect(errorMessageDeadline()).toBeVisible();
+      expect(errorMessageDeadlineLink()).toBeVisible();
+    });
+  }));
 
   function errorSummaryTitle() {
     return screen.getByText('There is a problem');

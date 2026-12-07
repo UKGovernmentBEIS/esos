@@ -55,6 +55,19 @@
         "@typescript-eslint/no-explicit-any": "off",
         "@typescript-eslint/no-unused-vars": ["error", { "ignoreRestSiblings": true }],
         "@typescript-eslint/explicit-module-boundary-types": "off",
+        "@angular-eslint/prefer-inject": "off",
+        "@angular-eslint/prefer-signals": "off",
+        "@angular-eslint/prefer-output-emitter-ref": "off",
+        "@angular-eslint/sort-keys-in-type-decorator": "off",
+        "@angular-eslint/prefer-host-metadata-property": "off",
+        "@typescript-eslint/no-empty-object-type": "off",
+        "@typescript-eslint/no-unused-expressions": [
+          "error",
+          {
+            "allowShortCircuit": true,
+            "allowTernary": true
+          }
+        ],
         "simple-import-sort/imports": [
           "error",
           {
@@ -105,7 +118,8 @@
         "@angular-eslint/template/accessibility-interactive-supports-focus": "off",
         "@angular-eslint/template/no-interpolation-in-attributes": "off",
         "@angular-eslint/template/prefer-self-closing-tags": "off",
-        "@angular-eslint/template/prefer-ngsrc": "off"
+        "@angular-eslint/template/prefer-ngsrc": "off",
+        "@angular-eslint/template/prefer-template-literal": "off"
       }
     }
   ]

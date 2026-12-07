@@ -15,6 +15,7 @@ import { DestroySubject } from '@core/services/destroy-subject.service';
   ></govuk-back-link>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DestroySubject],
+  standalone: false,
 })
 export class BackLinkComponent {
   protected backlink$ = new BehaviorSubject<{ link: string; route: ActivatedRouteSnapshot }>(null);

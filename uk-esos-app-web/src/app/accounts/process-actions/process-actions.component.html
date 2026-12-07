@@ -1,54 +1,68 @@
 @if (accountId$ | async; as accountId) {
-  @if (availableTasks$ | async; as availableTasks) {
-    <esos-page-heading>Start a new task</esos-page-heading>
+  @if (availableTaskGroups$ | async; as taskGroups) {
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        <esos-page-heading>Start a new task</esos-page-heading>
 
-    @if (availableTasks?.length > 0) {
-      @for (task of availableTasks; track task) {
-        <div class="govuk-grid-row">
-          <div class="govuk-grid-column-full">
-            <h2 class="govuk-heading-m">{{ task.title }}</h2>
-            @switch (task.type) {
-              @case ('NOTIFICATION_OF_COMPLIANCE_P3') {
-                <esos-about-noc-p3-description />
-              }
-              @case ('ACTION_PLAN_P3') {
-                <esos-about-action-plan-p3-description />
-              }
-              @case ('PROGRESS_UPDATE_1_P3') {
-                <esos-about-progress-update-1-p3-description />
-              }
-              @case ('PROGRESS_UPDATE_2_P3') {
-                <esos-about-progress-update-2-p3-description />
-              }
+        @if (taskGroups?.length > 0) {
+          @for (group of taskGroups; track group.id) {
+            @if (group.heading) {
+              <h2 class="govuk-heading-l govuk-!-margin-bottom-1">{{ group.heading }}</h2>
+              <hr class="govuk-section-break govuk-section-break--visible govuk-!-margin-bottom-6" />
             }
-            @if (!task.errors) {
-              <button (click)="onRequestButtonClick(task.type, +accountId)" esosPendingButton govukButton type="button">
-                {{ task.button }}
-              </button>
-            } @else {
-              <ul class="govuk-list process-actions-error-list">
-                @for (error of task.errors; track error) {
-                  <li>{{ error }}</li>
-                }
-              </ul>
+            @for (task of group.tasks; track task.type) {
+              <div class="govuk-grid-row">
+                <div class="govuk-grid-column-full">
+                  <h2 class="govuk-heading-m">{{ task.title }}</h2>
+                  @if (!task.errors) {
+                    <button
+                      (click)="onRequestButtonClick(task.type, +accountId)"
+                      esosPendingButton
+                      govukButton
+                      type="button"
+                    >
+                      {{ task.button }}
+                    </button>
+                  } @else {
+                    <ul class="govuk-list process-actions-error-list">
+                      @for (error of task.errors; track error) {
+                        <li>{{ error }}</li>
+                      }
+                    </ul>
+                  }
+                  @if (task.showDisaggregatedTriggerPoint && task.disaggregatedTriggerPointText) {
+                    <div class="govuk-!-margin-bottom-6">
+                      <a
+                        govukLink
+                        class="govuk-body"
+                        [routerLink]="['disaggregated-start']"
+                        [state]="{ accountId, requestType: task.type }"
+                        >{{ task.disaggregatedTriggerPointText }}</a
+                      >
+                    </div>
+                  }
+                </div>
+              </div>
             }
-            @if (task.showDisaggregatedTriggerPoint && task.disaggregatedTriggerPointText) {
-              <a
-                govukLink
-                class="govuk-body"
-                [routerLink]="['disaggregated-start']"
-                [state]="{ accountId, requestType: task.type }"
-                >{{ task.disaggregatedTriggerPointText }}</a
-              >
-            }
-          </div>
+            <hr class="govuk-section-break govuk-section-break--m" />
+          }
+        } @else {
+          <ul class="govuk-list process-actions-error-list">
+            <li>There are no available processes to initiate.</li>
+          </ul>
+        }
+      </div>
+      @if ((userRoleType$ | async) === 'OPERATOR') {
+        <div class="govuk-grid-column-one-third">
+          <esos-related-content header="Related actions">
+            <ul class="govuk-list govuk-!-font-size-16">
+              <li>
+                <a govukLink [routerLink]="['workflows-about-page']">Guidance about the tasks</a>
+              </li>
+            </ul>
+          </esos-related-content>
         </div>
-        <hr class="govuk-section-break govuk-section-break--m" />
       }
-    } @else {
-      <ul class="govuk-list process-actions-error-list">
-        <li>There are no available processes to initiate.</li>
-      </ul>
-    }
+    </div>
   }
 }

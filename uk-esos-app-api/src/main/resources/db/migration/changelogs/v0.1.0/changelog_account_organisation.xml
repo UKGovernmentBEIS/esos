@@ -157,4 +157,187 @@
         </rollback>
     </changeSet>
 
+    <changeSet id="0_1_0_CREATE_TABLE_ACCOUNT_ORGANISATION_QUALIFICATION_STATUS" author="stylianos.ntouvos@keyes.eu">
+        <createSequence sequenceName="account_organisation_qualification_status_seq"/>
+        <createTable tableName="account_organisation_qualification_status"
+        			 remarks="Represents the qualification status of an organisation account for a given phase">
+            <column name="id" type="bigint" remarks="The qualification status id">
+                <constraints primaryKey="true" primaryKeyName="account_organisation_qualification_status_pk" nullable="false"/>
+            </column>
+            <column name="account_id" type="bigint" remarks="The organisation account id to which the qualification status belongs to">
+                <constraints nullable="false" foreignKeyName="account_organisation_qualification_status_fk" referencedTableName="account_organisation" referencedColumnNames="id" />
+            </column>
+            <column name="phase" type="varchar(20)" remarks="The qualification phase (e.g. PHASE_3, PHASE_4, PHASE_5)">
+                <constraints nullable="false" />
+            </column>
+            <column name="qualified" type="boolean" remarks="Whether the account is qualified for this phase">
+                <constraints nullable="false" />
+            </column>
+            <column name="reason" type="varchar(10000)" remarks="Reason for the qualification status, required when qualified is false"/>
+        </createTable>
+        <addUniqueConstraint tableName="account_organisation_qualification_status"
+                              columnNames="account_id, phase"
+                              constraintName="account_organisation_qualification_status_uq"/>
+        <rollback>
+            <sql>
+                DROP TABLE IF EXISTS account_organisation_qualification_status CASCADE;
+                DROP SEQUENCE IF EXISTS account_organisation_qualification_status_seq;
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_ACCOUNT_ORGANISATION_LIVE_REGISTRATION_NUMBER_UNIQUE_INDEX" author="stylianos.ntouvos@keyes.eu">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists tableName="account_organisation" indexName="account_organisation_live_registration_number_uq"/>
+            </not>
+        </preConditions>
+        <comment>Only one LIVE account can have a given registration number. Non-LIVE accounts and accounts without a registration number are not affected.</comment>
+        <sql>
+            CREATE UNIQUE INDEX account_organisation_live_registration_number_uq
+                ON account_organisation (registration_number)
+                WHERE status = 'LIVE';
+        </sql>
+        <rollback>
+            <sql>
+                DROP INDEX IF EXISTS account_organisation_live_registration_number_uq;
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_ACCOUNT_ORGANISATION_POPULATE_PHASE_3_NOT_QUALIFIED_STATUS_FOR_EXISTING_ACCOUNTS" author="dimitrios.mavroforakis@keyes.eu">
+        <sql>
+            <![CDATA[
+            INSERT INTO account_organisation_qualification_status (id, account_id, phase, qualified, reason)
+            SELECT nextval('account_organisation_qualification_status_seq'),
+                   acc.id,
+                   'PHASE_3',
+                   false,
+                   left(coalesce(nullif(btrim(noc.reporting_obligation ->> 'noQualificationReason'), ''), 'Awaiting entry of the reason'), 10000)
+            FROM account_organisation acc
+            JOIN LATERAL (
+                SELECT r.status,
+                       coalesce(task.payload, r.payload) -> 'noc' -> 'reportingObligation' AS reporting_obligation
+                FROM request r
+                LEFT JOIN LATERAL (
+                    SELECT rt.payload
+                    FROM request_task rt
+                    WHERE rt.request_id = r.id
+                      AND r.status = 'IN_PROGRESS'
+                      AND rt.type IN ('NOTIFICATION_OF_COMPLIANCE_P3_APPLICATION_SUBMIT', 'NOTIFICATION_OF_COMPLIANCE_P3_APPLICATION_EDIT')
+                    ORDER BY rt.id DESC
+                    LIMIT 1
+                ) task ON true
+                WHERE r.account_id = acc.id
+                  AND r.type = 'NOTIFICATION_OF_COMPLIANCE_P3'
+                  AND r.status IN ('IN_PROGRESS', 'COMPLETED')
+                ORDER BY r.creation_date DESC
+                LIMIT 1
+            ) noc ON true
+            WHERE acc.status IN ('LIVE', 'CLOSED')
+              AND noc.reporting_obligation ->> 'qualificationType' = 'NOT_QUALIFY'
+              AND (noc.status = 'COMPLETED'
+                   OR (noc.status = 'IN_PROGRESS'
+                       AND NOT EXISTS (SELECT 1
+                                       FROM request ap_pu
+                                       WHERE ap_pu.account_id = acc.id
+                                         AND ap_pu.type IN ('ACTION_PLAN_P3', 'PROGRESS_UPDATE_1_P3', 'PROGRESS_UPDATE_2_P3')
+                                         AND ap_pu.status IN ('IN_PROGRESS', 'COMPLETED'))))
+              AND NOT EXISTS (SELECT 1
+                              FROM account_organisation_qualification_status qs
+                              WHERE qs.account_id = acc.id
+                                AND qs.phase = 'PHASE_3');
+            ]]>
+        </sql>
+        <rollback/>
+    </changeSet>
+
+    <changeSet id="0_1_0_ACCOUNT_ORGANISATION_POPULATE_PHASE_3_QUALIFIED_STATUS_FOR_EXISTING_ACCOUNTS" author="dimitrios.mavroforakis@keyes.eu">
+        <sql>
+            INSERT INTO account_organisation_qualification_status (id, account_id, phase, qualified, reason)
+            SELECT nextval('account_organisation_qualification_status_seq'),
+                   acc.id,
+                   'PHASE_3',
+                   true,
+                   NULL
+            FROM account_organisation acc
+            WHERE acc.status IN ('LIVE', 'CLOSED')
+              AND NOT EXISTS (SELECT 1
+                              FROM account_organisation_qualification_status qs
+                              WHERE qs.account_id = acc.id
+                                AND qs.phase = 'PHASE_3');
+        </sql>
+        <rollback/>
+    </changeSet>
+
+    <changeSet id="0_1_0_ACCOUNT_ORGANISATION_POPULATE_PHASE_4_QUALIFIED_STATUS_FOR_EXISTING_ACCOUNTS" author="dimitrios.mavroforakis@keyes.eu">
+        <sql>
+            INSERT INTO account_organisation_qualification_status (id, account_id, phase, qualified, reason)
+            SELECT nextval('account_organisation_qualification_status_seq'),
+                   acc.id,
+                   'PHASE_4',
+                   true,
+                   NULL
+            FROM account_organisation acc
+            WHERE acc.status IN ('LIVE', 'CLOSED')
+              AND NOT EXISTS (SELECT 1
+                              FROM account_organisation_qualification_status qs
+                              WHERE qs.account_id = acc.id
+                                AND qs.phase = 'PHASE_4');
+        </sql>
+        <rollback/>
+    </changeSet>
+
+    <changeSet id="0_1_0_ACCOUNT_ORGANISATION_POPULATE_QUALIFICATION_STATUS_FOR_AWAITING_APPROVAL_ACCOUNTS" author="dimitrios.mavroforakis@keyes.eu">
+        <sql>
+            <![CDATA[
+            INSERT INTO account_organisation_qualification_status (id, account_id, phase, qualified, reason)
+            SELECT nextval('account_organisation_qualification_status_seq'),
+                   acc.id,
+                   ph.phase,
+                   true,
+                   NULL
+            FROM account_organisation acc
+            CROSS JOIN (VALUES ('PHASE_3'), ('PHASE_4')) AS ph(phase)
+            WHERE acc.status = 'AWAITING_APPROVAL'
+              AND NOT EXISTS (SELECT 1
+                              FROM account_organisation_qualification_status qs
+                              WHERE qs.account_id = acc.id
+                                AND qs.phase = ph.phase);
+
+            UPDATE request_task rt
+            SET payload = jsonb_set(rt.payload, '{account,qualificationStatuses}',
+                                    '[{"phase": "PHASE_3", "qualified": true}, {"phase": "PHASE_4", "qualified": true}]'::jsonb)
+            FROM request r
+            JOIN account_organisation acc ON acc.id = r.account_id
+            WHERE rt.request_id = r.id
+              AND rt.type = 'ORGANISATION_ACCOUNT_OPENING_APPLICATION_REVIEW'
+              AND acc.status = 'AWAITING_APPROVAL'
+              AND rt.payload -> 'account' IS NOT NULL
+              AND rt.payload -> 'account' -> 'qualificationStatuses' IS NULL;
+            ]]>
+        </sql>
+        <rollback/>
+    </changeSet>
+
+    <changeSet id="0_1_0_ACCOUNT_ORGANISATION_CLASSIFICATION_CODE_MARK_INVALID_SIC_CODES" author="stylianos.ntouvos@keyes.eu">
+        <comment>Marks all SIC codes of a LIVE or AWAITING_APPROVAL account as INV_SIC when any of its SIC codes is not in ref_sic_code, so the operator is asked to replace them. CLOSED and DENIED accounts cannot be updated, so they are left as they are.</comment>
+        <sql>
+            UPDATE account_organisation_classification_code cc
+            SET type = 'INV_SIC'
+            WHERE cc.type = 'SIC'
+              AND cc.account_id IN (SELECT c.account_id
+                                    FROM account_organisation_classification_code c
+                                    JOIN account_organisation ao ON ao.id = c.account_id
+                                    WHERE c.type = 'SIC'
+                                      AND ao.status IN ('LIVE', 'AWAITING_APPROVAL')
+                                      AND NOT EXISTS (SELECT 1 FROM ref_sic_code r WHERE r.code = c.code));
+        </sql>
+        <rollback>
+            <sql>
+                UPDATE account_organisation_classification_code SET type = 'SIC' WHERE type = 'INV_SIC';
+            </sql>
+        </rollback>
+    </changeSet>
+
 </databaseChangeLog>

@@ -15,7 +15,6 @@ import { energyConsumptionProfilingNotUsedRecordedFormProvider } from './energy-
 
 @Component({
   selector: 'esos-energy-consumption-profiling-not-used-recorded',
-  standalone: true,
   imports: [ReactiveFormsModule, RadioOptionComponent, RadioComponent, WizardStepComponent],
   templateUrl: './energy-consumption-profiling-not-used-recorded.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

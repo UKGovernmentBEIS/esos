@@ -12,7 +12,12 @@ export const expectBusinessErrorToBe = async (error: BusinessError) => {
   return expect(firstValueFrom(TestBed.inject(BusinessErrorService).error$)).resolves.toEqual(error);
 };
 
-@Component({ selector: 'esos-business-error', template: '', changeDetection: ChangeDetectionStrategy.OnPush })
+@Component({
+  standalone: false,
+  selector: 'esos-business-error',
+  template: '',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
 export class BusinessErrorStubComponent {}
 
 @NgModule({

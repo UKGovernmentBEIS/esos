@@ -10,7 +10,6 @@ import { ButtonDirective } from 'govuk-components';
 
 @Component({
   selector: 'esos-action-plan-submit-action',
-  standalone: true,
   imports: [ButtonDirective, PageHeadingComponent, ReturnToTaskOrActionPageComponent],
   template: `
     <esos-page-heading class="govuk-!-margin-bottom-7" size="l">Submit to regulator</esos-page-heading>

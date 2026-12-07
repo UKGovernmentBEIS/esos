@@ -16,6 +16,7 @@ import { ActivatedRoute } from '@angular/router';
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class TwoFaLinkComponent {
   @Input() title: string;

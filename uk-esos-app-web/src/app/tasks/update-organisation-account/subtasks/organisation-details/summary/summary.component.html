@@ -1,0 +1,17 @@
+<esos-page-heading [caption]="title" size="xl">Check your answers</esos-page-heading>
+
+<esos-organisation-account-summary
+  [organisation]="updatedDetails()"
+  [isEditable]="isEditable()"
+  [canChangeRN]="isEditable()"
+  [canChangeCA]="isEditable()"
+  [linkPrefix]="linkPrefix"
+  [canChangeQualificationStatus]="isEditable()"
+/>
+@if (isEditable()) {
+  <button (click)="onSubmit()" esosPendingButton govukButton type="button">Confirm and complete</button>
+}
+
+<div>
+  <esos-return-to-task-or-action-page />
+</div>

@@ -14,8 +14,8 @@ import { CheckboxComponent } from './checkbox/checkbox.component';
   @angular-eslint/component-selector
  */
 @Component({
-  selector: 'div[govuk-checkboxes]',
   standalone: true,
+  selector: 'div[govuk-checkboxes]',
   templateUrl: './checkboxes.component.html',
   imports: [
     ErrorMessageComponent,

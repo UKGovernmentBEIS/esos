@@ -23,6 +23,8 @@ import org.keycloak.services.messages.Messages;
 import org.keycloak.services.validation.Validation;
 import org.keycloak.sessions.AuthenticationSessionModel;
 
+import java.util.Set;
+
 public class OneLoginIdpVerifyPassword implements RequiredActionProvider, RequiredActionFactory, CredentialRegistrator {
     public static final String ID = "OL_IDP_VERIFY_PASSWORD";
 
@@ -117,7 +119,8 @@ public class OneLoginIdpVerifyPassword implements RequiredActionProvider, Requir
             context.getAuthenticationSession().setAuthNote(AuthenticationManager.PASSWORD_VALIDATED, "true");
             if (context.getRealm().isBruteForceProtected()) {
                 BruteForceProtector protector = context.getSession().getProvider(BruteForceProtector.class);
-                protector.successfulLogin(context.getRealm(), user, context.getSession().getContext().getConnection(), context.getSession().getContext().getUri());
+                protector.successfulLogin(context.getRealm(), user, context.getSession().getContext().getConnection(),
+                        context.getSession().getContext().getUri(), Set.of(PasswordCredentialModel.TYPE));
             }
             return true;
         } else {
@@ -132,7 +135,8 @@ public class OneLoginIdpVerifyPassword implements RequiredActionProvider, Requir
 
         Response challengeResponse = challenge(context, Messages.INVALID_PASSWORD, Validation.FIELD_PASSWORD);
         if (!isEmptyPassword && context.getRealm().isBruteForceProtected()) {
-            protector.failedLogin(context.getRealm(), user, context.getSession().getContext().getConnection(), context.getSession().getContext().getUri());
+            protector.failedLogin(context.getRealm(), user, context.getSession().getContext().getConnection(),
+                    context.getSession().getContext().getUri(), Set.of(PasswordCredentialModel.TYPE));
         }
 
         context.challenge(challengeResponse);

@@ -27,6 +27,7 @@ describe('MultipleFileInputComponent', () => {
   let control: FormControl;
 
   @Component({
+    standalone: false,
     template: `
       <form [formGroup]="form">
         <esos-multiple-file-input

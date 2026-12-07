@@ -18,7 +18,6 @@ type ViewModel = {
 
 @Component({
   selector: 'esos-organisation-account-decision',
-  standalone: true,
   imports: [
     NgIf,
     OrganisationAccountSummaryComponent,

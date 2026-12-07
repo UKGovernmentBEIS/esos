@@ -1,4 +1,3 @@
-import { NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, Inject, OnInit, Signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule, UntypedFormGroup } from '@angular/forms';
@@ -21,8 +20,6 @@ import { potentialReductionFormProvider } from '@tasks/notification/subtasks/com
 import { TASK_FORM } from '@tasks/task-form.token';
 import produce from 'immer';
 
-import { DetailsComponent, RadioComponent, RadioOptionComponent } from 'govuk-components';
-
 import { EnergyConsumption } from 'esos-api';
 
 import { COMPLIANCE_PERIOD_SUB_TASK, CompliancePeriod, CompliancePeriodSubtask } from '../../compliance-period.token';
@@ -30,18 +27,8 @@ import { COMPLIANCE_PERIOD_SUB_TASK, CompliancePeriod, CompliancePeriodSubtask }
 @Component({
   selector: 'esos-potential-reduction',
   templateUrl: './potential-reduction.component.html',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    ReactiveFormsModule,
-    RadioOptionComponent,
-    WizardStepComponent,
-    RadioComponent,
-    EnergyConsumptionInputComponent,
-    DetailsComponent,
-    NgIf,
-    NoDataEnteredPipe,
-  ],
+  imports: [ReactiveFormsModule, WizardStepComponent, EnergyConsumptionInputComponent, NoDataEnteredPipe],
   providers: [potentialReductionFormProvider],
 })
 export class PotentialReductionComponent implements OnInit {

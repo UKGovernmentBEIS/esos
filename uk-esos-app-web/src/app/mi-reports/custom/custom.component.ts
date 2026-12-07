@@ -20,6 +20,7 @@ import { MiReportsExportService } from '../core/mi-reports-export.service';
   templateUrl: './custom.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DestroySubject],
+  standalone: false,
 })
 export class CustomReportComponent {
   errorMessage$ = new BehaviorSubject<string>(null);

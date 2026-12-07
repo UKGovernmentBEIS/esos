@@ -27,7 +27,6 @@ interface ViewModel {
 
 @Component({
   selector: 'esos-landing-page',
-  standalone: true,
   templateUrl: './landing-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DestroySubject],
@@ -56,5 +55,8 @@ export class LandingPageComponent {
     })),
   );
 
-  constructor(private readonly authStore: AuthStore, public readonly authService: AuthService) {}
+  constructor(
+    private readonly authStore: AuthStore,
+    public readonly authService: AuthService,
+  ) {}
 }

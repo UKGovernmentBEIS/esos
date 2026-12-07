@@ -15,6 +15,7 @@ describe('CountriesDirective', () => {
   let fixture: ComponentFixture<TestComponent>;
 
   @Component({
+    standalone: false,
     template: '<div govuk-select esosCountries [formControl]="country" label="Country"> </div>',
   })
   class TestComponent {

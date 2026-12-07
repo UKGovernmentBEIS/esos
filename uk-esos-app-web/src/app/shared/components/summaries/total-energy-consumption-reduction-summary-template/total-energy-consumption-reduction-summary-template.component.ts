@@ -18,7 +18,6 @@ interface DataViewModel {
 
 @Component({
   selector: 'esos-total-energy-consumption-reduction-summary-template',
-  standalone: true,
   imports: [
     NgIf,
     RouterLink,

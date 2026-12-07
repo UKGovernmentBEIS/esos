@@ -133,24 +133,33 @@ export class MultiSelectComponent implements ControlValueAccessor, OnInit, After
       .pipe(
         takeUntil(this.destroy$),
         startWith(this.options),
-        tap((options: QueryList<MultiSelectItemComponent>) => {
-          this.itemMap = options.reduce((result, option) => ({ ...result, [option.itemValue]: option.label }), {});
-          options.forEach((option, index) => {
-            option.groupIdentifier = this.identifier;
-            option.index = index;
-            option.registerOnChange(() => {
-              this.currentValue = options.filter((opt) => opt.isChecked).map((opt) => opt.itemValue);
-              this.onChange(this.currentValue);
-            });
-            option.registerOnTouched(() => this.onBlur());
-            option.cdRef.markForCheck();
-          });
-
-          this.writeValue(this.control.value);
-          this.setDisabledState(this.control.disabled);
-        }),
+        tap((options: QueryList<MultiSelectItemComponent>) => this.handleOptionsChange(options)),
       )
       .subscribe();
+  }
+
+  private handleOptionsChange(options: QueryList<MultiSelectItemComponent>): void {
+    this.buildItemMap(options);
+    options.forEach((option, index) => this.initializeOption(option, index));
+    this.writeValue(this.control.value);
+    this.setDisabledState(this.control.disabled);
+  }
+
+  private buildItemMap(options: QueryList<MultiSelectItemComponent>): void {
+    this.itemMap = options.reduce((result, option) => ({ ...result, [option.itemValue]: option.label }), {});
+  }
+
+  private initializeOption(option: MultiSelectItemComponent, index: number): void {
+    option.groupIdentifier = this.identifier;
+    option.index = index;
+    option.registerOnChange(() => {
+      this.currentValue = Array.from(this.options)
+        .filter((opt) => opt.isChecked)
+        .map((opt) => opt.itemValue);
+      this.onChange(this.currentValue);
+    });
+    option.registerOnTouched(() => this.onBlur());
+    option.cdRef.markForCheck();
   }
 
   writeValue(value: any): void {

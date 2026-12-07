@@ -27,6 +27,7 @@ describe('FileInputComponent', () => {
   let control: FormControl;
 
   @Component({
+    standalone: false,
     template: `
       <form [formGroup]="form">
         <esos-file-input formControlName="file" [downloadUrl]="getDownloadUrl"></esos-file-input>

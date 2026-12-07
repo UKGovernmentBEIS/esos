@@ -20,9 +20,11 @@ public interface OrganisationAccountMapper extends CountyAddressMapper {
     @Mapping(target = "status",source = "status")
     @Mapping(target = "competentAuthority", expression = "java(uk.gov.esos.api.competentauthority.CompetentAuthorityEnum.ENGLAND)")
     @Mapping(target = "location", source = "accountDTO.competentAuthority")
+    @Mapping(target = "qualificationStatuses", ignore = true)
     OrganisationAccount toOrganisationAccount(OrganisationAccountDTO accountDTO, Long id, String organisationId,
                                               AccountType accountType, OrganisationAccountStatus status);
-
+    // qualificationStatuses is set explicitly where needed (see OrganisationAccountQueryService), similar to codes
     @Mapping(target = "competentAuthority", source = "source.location")
+    @Mapping(target = "qualificationStatuses", ignore = true)
     OrganisationAccountDTO toOrganisationAccountDTO(OrganisationAccount source);
 }

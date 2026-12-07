@@ -13,7 +13,6 @@ import { ProgressUpdate1P3, ProgressUpdate2P3 } from 'esos-api';
 
 @Component({
   selector: 'esos-pu-responsible-officer-confirmation-summary-page',
-  standalone: true,
   imports: [GovukComponentsModule, RouterLink, ProgressUpdateReviewPipe],
   templateUrl: './pu-responsible-officer-confirmation-summary-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

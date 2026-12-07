@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { QualificationStatusDTO } from './qualificationStatusDTO';
 
 export interface OrganisationAccountOpeningSubmitApplicationCreateActionPayloadAllOf {
   registrationNumber?: string;
@@ -22,4 +23,5 @@ export interface OrganisationAccountOpeningSubmitApplicationCreateActionPayloadA
   type?: 'SIC' | 'OTHER';
   otherTypeName?: string;
   codes?: Array<string>;
+  qualificationStatuses?: Array<QualificationStatusDTO>;
 }

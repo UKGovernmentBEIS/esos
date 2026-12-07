@@ -16,7 +16,6 @@ interface ViewModel {
 
 @Component({
   selector: 'esos-timeline-first-compliance-period',
-  standalone: true,
   imports: [PageHeadingComponent, NgIf, CompliancePeriodsSummaryPageComponent],
   templateUrl: './first-compliance-period.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -15,7 +15,6 @@ import { Assets } from 'esos-api';
 
 @Component({
   selector: 'esos-assets-summary-template',
-  standalone: true,
   imports: [
     LinkDirective,
     SummaryListComponent,

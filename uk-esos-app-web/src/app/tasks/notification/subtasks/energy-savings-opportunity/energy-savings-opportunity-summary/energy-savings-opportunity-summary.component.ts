@@ -33,7 +33,6 @@ interface ViewModel {
 
 @Component({
   selector: 'esos-energy-savings-opportunity-summary',
-  standalone: true,
   imports: [NgIf, PageHeadingComponent, ButtonDirective, EnergySavingsOpportunitiesSummaryPageComponent],
   templateUrl: './energy-savings-opportunity-summary.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

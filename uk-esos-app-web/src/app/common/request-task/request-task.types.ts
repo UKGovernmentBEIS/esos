@@ -9,6 +9,7 @@ type RequestTaskPageContent = {
   header: string;
   sections?: TaskSection[];
   warningMessage?: string;
+  hideTimeline?: boolean;
 };
 
 export type RequestTaskPageContentFactory = (injector: Injector) => RequestTaskPageContent;

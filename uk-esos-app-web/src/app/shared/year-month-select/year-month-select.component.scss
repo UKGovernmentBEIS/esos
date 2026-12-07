@@ -1,7 +1,7 @@
-@import 'base';
+@use 'govuk-frontend/dist/govuk/base' as govuk;
 
 .year-month-select {
   display: flex;
   flex-wrap: wrap;
-  gap: govuk-spacing(4);
+  gap: govuk.govuk-spacing(4);
 }

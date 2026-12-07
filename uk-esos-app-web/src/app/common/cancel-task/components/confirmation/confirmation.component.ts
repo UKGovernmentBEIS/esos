@@ -1,4 +1,3 @@
-import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
@@ -8,7 +7,6 @@ import { GovukComponentsModule } from 'govuk-components';
 
 @Component({
   selector: 'esos-cancel-confirmation',
-  standalone: true,
   template: `
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
@@ -19,6 +17,6 @@ import { GovukComponentsModule } from 'govuk-components';
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [GovukComponentsModule, RouterLink, AsyncPipe],
+  imports: [GovukComponentsModule, RouterLink],
 })
 export class ConfirmationComponent extends BaseSuccessComponent {}

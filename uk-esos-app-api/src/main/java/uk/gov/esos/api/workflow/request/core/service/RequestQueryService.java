@@ -5,6 +5,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
+
+import uk.gov.esos.api.account.organisation.domain.OrganisationAccount;
+import uk.gov.esos.api.account.organisation.service.OrganisationAccountQueryService;
 import uk.gov.esos.api.common.exception.BusinessException;
 import uk.gov.esos.api.competentauthority.CompetentAuthorityEnum;
 import uk.gov.esos.api.workflow.request.core.domain.Request;
@@ -12,11 +15,13 @@ import uk.gov.esos.api.workflow.request.core.domain.RequestPayloadCascadable;
 import uk.gov.esos.api.workflow.request.core.domain.dto.RequestDetailsDTO;
 import uk.gov.esos.api.workflow.request.core.domain.dto.RequestDetailsSearchResults;
 import uk.gov.esos.api.workflow.request.core.domain.dto.RequestSearchCriteria;
+import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestHistoryCategory;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestStatus;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestType;
 import uk.gov.esos.api.workflow.request.core.repository.RequestDetailsRepository;
 import uk.gov.esos.api.workflow.request.core.repository.RequestRepository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
@@ -31,10 +36,11 @@ public class RequestQueryService {
 
     private final RequestRepository requestRepository;
     private final RequestDetailsRepository requestDetailsRepository;
+    private final OrganisationAccountQueryService organisationAccountQueryService;
     
     @Transactional(readOnly = true)
-    public List<Request> findInProgressRequestsByAccount(Long accountId){
-        return requestRepository.findByAccountIdAndStatus(accountId, RequestStatus.IN_PROGRESS);
+    public List<Request> findRequestsByAccountAndStatus(Long accountId, RequestStatus status){
+        return requestRepository.findByAccountIdAndStatus(accountId, status);
     }
 
     public boolean existsRequestById(String requestId){
@@ -44,12 +50,25 @@ public class RequestQueryService {
     public boolean existsRequestByAccountAndType(Long accountId, RequestType requestType){
         return requestRepository.existsByAccountIdAndType(accountId, requestType);
     }
+
+    @Transactional(readOnly = true)
+    public long countRequestsByAccountAndTypeCreatedBetween(Long accountId, RequestType type, LocalDateTime from, LocalDateTime to) {
+        return requestRepository.countByAccountIdAndTypeAndCreationDateGreaterThanEqualAndCreationDateLessThan(
+                accountId, type, from, to);
+    }
     
     public boolean existByRequestTypeAndRequestStatusAndCompetentAuthority(RequestType type, RequestStatus status, CompetentAuthorityEnum competentAuthority) {
         return requestRepository.existsByTypeAndStatusAndCompetentAuthority(type, status, competentAuthority);
     }
 
     public RequestDetailsSearchResults findRequestDetailsBySearchCriteria(@Valid RequestSearchCriteria criteria) {
+    	
+    	if (RequestHistoryCategory.REPORTING.equals(criteria.getCategory())) {
+    		OrganisationAccount account = organisationAccountQueryService.getAccountById(criteria.getAccountId());
+    		
+    		return requestDetailsRepository.findReportingRequestDetailsBySearchCriteria(
+    				criteria.getAccountId(), criteria.getCompetentAuthority(), account.getQualifiedPhases());
+    	}
         return requestDetailsRepository.findRequestDetailsBySearchCriteria(criteria);
     }
 
@@ -79,9 +98,19 @@ public class RequestQueryService {
     public boolean existsRequestByAccountAndTypeAndStatus(Long accountId, RequestType type, RequestStatus status){
         return requestRepository.existsByAccountIdAndTypeAndStatus(accountId, type, status);
     }
+    
+    public boolean existsRequestByAccountAndTypeAndStatusIn(Long accountId, RequestType type, Set<RequestStatus> statuses){
+        return requestRepository.existsByAccountIdAndTypeAndStatusIn(accountId, type, statuses);
+    }
 
     public Request findByAccountAndType(Long accountId, RequestType type){
         return requestRepository.findByAccountIdAndType(accountId, type).orElseThrow(() -> new BusinessException(RESOURCE_NOT_FOUND));
     }
-
+    
+    public Set<Long> findAccountIdsByTypeInAndStatus(Set<RequestType> types, RequestStatus status){
+    	return requestRepository.findByTypeInAndStatus(types, status)
+    		    .stream()
+    		    .map(Request::getAccountId)
+    		    .collect(Collectors.toSet());
+    }
 }

@@ -25,7 +25,6 @@ import { notificationFormProvider } from './notification-form.provider';
 
 @Component({
   selector: 'esos-notification',
-  standalone: true,
   imports: [
     ReactiveFormsModule,
     TextInputComponent,

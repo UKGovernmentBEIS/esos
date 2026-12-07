@@ -1,15 +1,10 @@
 {
   "extends": "../../.eslintrc.json",
-  "ignorePatterns": [
-    "!**/*"
-  ],
+  "ignorePatterns": ["!**/*"],
   "overrides": [
     {
-      "files": [
-        "*.ts"
-      ],
+      "files": ["*.ts"],
       "rules": {
-        "@angular-eslint/prefer-standalone-component": "error",
         "@angular-eslint/directive-selector": [
           "error",
           {
@@ -25,7 +20,10 @@
             "prefix": "govuk",
             "style": "kebab-case"
           }
-        ]
+        ],
+        "@angular-eslint/sort-keys-in-type-decorator": "off",
+        "@angular-eslint/prefer-host-metadata-property": "off",
+        "@angular-eslint/prefer-output-emitter-ref": "off"
       }
     }
   ]

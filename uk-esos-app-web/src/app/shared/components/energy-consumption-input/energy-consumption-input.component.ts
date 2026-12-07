@@ -9,7 +9,6 @@ import { TextInputComponent } from 'govuk-components';
 @Component({
   selector: 'esos-energy-consumption-input',
   templateUrl: './energy-consumption-input.component.html',
-  standalone: true,
   imports: [ReactiveFormsModule, TextInputComponent],
   viewProviders: [existingControlContainer],
 })

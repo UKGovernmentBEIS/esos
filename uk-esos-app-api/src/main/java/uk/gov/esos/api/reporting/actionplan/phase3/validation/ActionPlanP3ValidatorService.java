@@ -12,7 +12,7 @@ import uk.gov.esos.api.common.exception.ErrorCode;
 import uk.gov.esos.api.reporting.actionplan.common.domain.ActionPlanViolation;
 import uk.gov.esos.api.reporting.actionplan.common.validation.ActionPlanPhaseValidatorService;
 import uk.gov.esos.api.reporting.actionplan.phase3.domain.*;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestType;
 import uk.gov.esos.api.workflowperiod.service.WorkFlowValidPeriodService;
 

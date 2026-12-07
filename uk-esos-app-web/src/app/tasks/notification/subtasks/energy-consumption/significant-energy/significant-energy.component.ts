@@ -25,7 +25,6 @@ import { SignificantEnergyConsumption } from 'esos-api';
 
 @Component({
   selector: 'esos-significant-energy-consumption',
-  standalone: true,
   imports: [WizardStepComponent, EnergyConsumptionInputComponent, ReactiveFormsModule],
   templateUrl: './significant-energy.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

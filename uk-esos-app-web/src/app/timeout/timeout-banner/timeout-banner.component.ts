@@ -1,8 +1,8 @@
-import { DOCUMENT } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
   Component,
+  DOCUMENT,
   ElementRef,
   Inject,
   Input,
@@ -24,6 +24,7 @@ import { TimeoutBannerService } from './timeout-banner.service';
   styleUrls: ['./timeout-banner.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DestroySubject],
+  standalone: false,
 })
 export class TimeoutBannerComponent implements OnInit, AfterViewInit {
   @Input() timeOffsetSeconds: number;

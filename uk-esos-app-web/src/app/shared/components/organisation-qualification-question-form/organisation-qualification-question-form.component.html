@@ -1,0 +1,15 @@
+<esos-wizard-step
+  [formGroup]="formGroup"
+  (formSubmit)="onSubmit()"
+  [heading]="content.questionHeading"
+  [caption]="headerCaption"
+  [showBackLink]="true"
+  [showReturnLink]="showReturnLink"
+  [showCancelLink]="showCancelLink"
+  [cancelLinkPath]="cancelLinkPath"
+>
+  <div formControlName="answer" govuk-radio [legend]="content.questionHeading" [isLegendHidden]="true">
+    <govuk-radio-option [value]="true" [label]="content.yesLabel"></govuk-radio-option>
+    <govuk-radio-option [value]="false" [label]="content.noLabel"></govuk-radio-option>
+  </div>
+</esos-wizard-step>

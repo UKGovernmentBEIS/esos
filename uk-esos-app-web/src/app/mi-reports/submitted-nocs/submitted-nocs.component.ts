@@ -17,7 +17,6 @@ import { NocReportResult } from './submitted-nocs.interfaces';
 
 @Component({
   selector: 'esos-submitted-nocs',
-  standalone: true,
   imports: [ButtonDirective, PageHeadingComponent, PendingButtonDirective],
   template: `
     <esos-page-heading>{{ header }}</esos-page-heading>

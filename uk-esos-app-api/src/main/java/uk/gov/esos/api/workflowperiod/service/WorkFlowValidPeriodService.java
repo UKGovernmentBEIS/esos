@@ -2,6 +2,8 @@ package uk.gov.esos.api.workflowperiod.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import uk.gov.esos.api.common.exception.BusinessException;
 import uk.gov.esos.api.common.exception.ErrorCode;
 import uk.gov.esos.api.workflowperiod.domain.WorkFlowValidPeriod;
@@ -9,6 +11,8 @@ import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestType;
 import uk.gov.esos.api.workflowperiod.repository.WorkFlowValidPeriodRepository;
 
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
@@ -56,7 +60,10 @@ public class WorkFlowValidPeriodService {
         return (LocalDateTime.now().isEqual(startDate) || LocalDateTime.now().isAfter(startDate)) &&
                 (LocalDateTime.now().isEqual(endDate) || LocalDateTime.now().isBefore(endDate));
     }
+    
+    @Transactional
+    public List<WorkFlowValidPeriod> findByTypes(Set<RequestType> types) {
+        return workFlowValidPeriodRepository.findByTypeIn(types);
+    }
 
 }
-
-

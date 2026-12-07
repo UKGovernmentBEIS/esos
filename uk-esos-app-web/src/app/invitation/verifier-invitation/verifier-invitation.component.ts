@@ -15,6 +15,7 @@ import { PASSWORD_FORM, passwordFormFactory } from '../../shared-user/password/p
   templateUrl: './verifier-invitation.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [passwordFormFactory, DestroySubject],
+  standalone: false,
 })
 export class VerifierInvitationComponent implements OnInit {
   isSummaryDisplayed = new BehaviorSubject(false);

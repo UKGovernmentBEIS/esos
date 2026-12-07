@@ -1,7 +1,7 @@
-import { AsyncPipe, NgForOf, NgIf } from '@angular/common';
+import { NgForOf, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
 import { ReactiveFormsModule, UntypedFormArray, UntypedFormGroup } from '@angular/forms';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 
 import { TaskService } from '@common/forms/services/task.service';
 import { alternativeComplianceRoutesMap } from '@shared/subtask-list-maps/subtask-list-maps';
@@ -20,7 +20,6 @@ import { ButtonDirective, DateInputComponent, LinkDirective, TextInputComponent 
 
 @Component({
   selector: 'esos-dec-certificates-details',
-  standalone: true,
   templateUrl: './dec-certificates-details.component.html',
   providers: [decCertificatesDetailsFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,9 +30,7 @@ import { ButtonDirective, DateInputComponent, LinkDirective, TextInputComponent 
     WizardStepComponent,
     NgForOf,
     ButtonDirective,
-    AsyncPipe,
     LinkDirective,
-    RouterLink,
     NgIf,
   ],
 })

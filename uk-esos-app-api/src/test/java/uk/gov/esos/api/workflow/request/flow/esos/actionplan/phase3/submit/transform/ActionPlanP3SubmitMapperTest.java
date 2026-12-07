@@ -5,7 +5,7 @@ import org.mapstruct.factory.Mappers;
 import uk.gov.esos.api.reporting.actionplan.phase3.domain.ActionPlanEnergyEfficiencyMeasure;
 import uk.gov.esos.api.reporting.actionplan.phase3.domain.ActionPlanP3;
 import uk.gov.esos.api.reporting.actionplan.phase3.domain.ActionPlanP3Container;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.workflow.request.flow.esos.actionplan.phase3.common.domain.ActionPlanP3RequestPayload;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

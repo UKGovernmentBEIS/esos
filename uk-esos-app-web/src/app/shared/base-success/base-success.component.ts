@@ -6,6 +6,7 @@ import { BreadcrumbService } from '@shared/breadcrumbs/breadcrumb.service';
   selector: 'esos-base-success',
   template: '',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class BaseSuccessComponent implements OnInit {
   protected readonly breadcrumbs = inject(BreadcrumbService);

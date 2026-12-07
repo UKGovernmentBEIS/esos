@@ -17,16 +17,13 @@ import { explanationOfChangesToTotalEnergyConsumptionFormProvider } from '@tasks
 import { TASK_FORM } from '@tasks/task-form.token';
 import produce from 'immer';
 
-import { RadioComponent, RadioOptionComponent } from 'govuk-components';
-
 import { COMPLIANCE_PERIOD_SUB_TASK, CompliancePeriod, CompliancePeriodSubtask } from '../../compliance-period.token';
 
 @Component({
   selector: 'esos-explanation-of-changes-total-energy-consumption',
   templateUrl: './explanation-of-changes-to-total-energy-consumption.component.html',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, RadioOptionComponent, WizardStepComponent, RadioComponent, SharedModule, NgIf],
+  imports: [ReactiveFormsModule, WizardStepComponent, SharedModule, NgIf],
   providers: [explanationOfChangesToTotalEnergyConsumptionFormProvider],
 })
 export class ExplanationOfChangesToTotalEnergyConsumptionComponent implements OnInit {

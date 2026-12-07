@@ -3,11 +3,13 @@ import { RouterTestingModule } from '@angular/router/testing';
 
 import { BehaviorSubject } from 'rxjs';
 
+import { mockKeycloak, mockKeycloakEventSignal } from '@core/guards/mocks';
 import { BREADCRUMB_ITEMS, BreadcrumbItem } from '@core/navigation/breadcrumbs';
 import { AuthStore } from '@core/store/auth';
 import { SharedModule } from '@shared/shared.module';
 import { BasePage } from '@testing';
-import { KeycloakService } from 'keycloak-angular';
+import { KEYCLOAK_EVENT_SIGNAL } from 'keycloak-angular';
+import Keycloak from 'keycloak-js';
 
 import { UserStateDTO } from 'esos-api';
 
@@ -68,7 +70,10 @@ describe('AppComponent', () => {
     await TestBed.configureTestingModule({
       imports: [RouterTestingModule, SharedModule, TimeoutModule],
       declarations: [AppComponent],
-      providers: [KeycloakService],
+      providers: [
+        { provide: Keycloak, useValue: mockKeycloak },
+        { provide: KEYCLOAK_EVENT_SIGNAL, useValue: mockKeycloakEventSignal },
+      ],
     }).compileComponents();
 
     authStore = TestBed.inject(AuthStore);

@@ -23,7 +23,6 @@ import {
 
 @Component({
   selector: 'esos-no-qualification-reason',
-  standalone: true,
   templateUrl: './no-qualification-reason.component.html',
   imports: [WizardStepComponent, ReactiveFormsModule, TextareaComponent, DetailsComponent, LinkDirective, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,

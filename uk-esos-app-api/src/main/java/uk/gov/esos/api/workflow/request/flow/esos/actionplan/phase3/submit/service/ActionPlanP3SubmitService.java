@@ -5,7 +5,7 @@ import org.mapstruct.factory.Mappers;
 import org.springframework.stereotype.Service;
 import uk.gov.esos.api.reporting.actionplan.common.domain.ActionPlanSubmitParams;
 import uk.gov.esos.api.reporting.actionplan.common.service.ActionPlanService;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.workflow.request.core.domain.Request;
 import uk.gov.esos.api.workflow.request.core.domain.RequestTask;
 import uk.gov.esos.api.workflow.request.flow.esos.actionplan.phase3.common.domain.ActionPlanP3RequestPayload;

@@ -13,7 +13,6 @@ import { ProgressUpdate1UpdateForMeasureSummaryTemplateComponent } from '../pu1-
 
 @Component({
   selector: 'esos-pu1-energy-efficiency-measures-summary-page',
-  standalone: true,
   imports: [
     RouterLink,
     GovukComponentsModule,

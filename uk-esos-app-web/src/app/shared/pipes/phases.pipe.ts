@@ -9,6 +9,8 @@ export class PhasesPipe implements PipeTransform {
     switch (value) {
       case 'PHASE_3':
         return 'Phase 3';
+      case 'PHASE_4':
+        return 'Phase 4';
     }
     return value;
   }

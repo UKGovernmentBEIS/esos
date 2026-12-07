@@ -80,6 +80,7 @@ describe('RelatedActionsComponent', () => {
       'ACTION_PLAN_CANCEL_APPLICATION',
       'PROGRESS_UPDATE_1_CANCEL_APPLICATION',
       'PROGRESS_UPDATE_2_CANCEL_APPLICATION',
+      'ORGANISATION_ACCOUNT_UPDATE_CANCEL_APPLICATION',
     ];
     fixture.detectChanges();
 
@@ -87,6 +88,7 @@ describe('RelatedActionsComponent', () => {
       ['http://localhost/', 'Reassign task'],
       ['http://localhost/rfi/1/questions', 'Request for information'],
       ['http://localhost/rde/1/extend-determination', 'Request deadline extension'],
+      ['http://localhost/', 'Cancel task'],
       ['http://localhost/', 'Cancel task'],
       ['http://localhost/', 'Cancel task'],
       ['http://localhost/', 'Cancel task'],

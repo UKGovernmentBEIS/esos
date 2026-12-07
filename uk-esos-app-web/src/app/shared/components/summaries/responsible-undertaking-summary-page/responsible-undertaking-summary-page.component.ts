@@ -23,7 +23,6 @@ import { ResponsibleUndertaking } from 'esos-api';
 
 @Component({
   selector: 'esos-responsible-undertaking-summary-page',
-  standalone: true,
   imports: [
     LinkDirective,
     SummaryListComponent,

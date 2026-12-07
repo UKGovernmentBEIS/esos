@@ -1,0 +1,21 @@
+<form (ngSubmit)="onSubmit()" [formGroup]="decisionForm">
+  <h2 class="govuk-heading-m">Approve or reject this organisation account application</h2>
+  <div
+    formControlName="isAccepted"
+    govuk-radio
+    legend="Regulator approval is needed for changed values relating to the first two fields and the last three fields below."
+  >
+    <govuk-radio-option [value]="true" label="Approve">
+      <div govukConditionalContent>
+        <div formControlName="acceptanceReason" govuk-textarea [maxLength]="10000" label="Reason of approval"></div>
+      </div>
+    </govuk-radio-option>
+    <govuk-radio-option [value]="false" label="Reject">
+      <div govukConditionalContent>
+        <div formControlName="rejectionReason" govuk-textarea [maxLength]="10000" label="Reason of rejection"></div>
+      </div>
+    </govuk-radio-option>
+  </div>
+  <button esosPendingButton govukButton type="submit">Submit</button>
+</form>
+<hr class="govuk-!-margin-bottom-6" />

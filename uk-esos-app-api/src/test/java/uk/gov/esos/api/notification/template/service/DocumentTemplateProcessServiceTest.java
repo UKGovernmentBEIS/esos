@@ -1,6 +1,7 @@
 package uk.gov.esos.api.notification.template.service;
 
 import fr.opensagres.xdocreport.template.freemarker.FreemarkerTemplateEngine;
+import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
 import org.junit.jupiter.api.BeforeAll;
@@ -65,7 +66,7 @@ class DocumentTemplateProcessServiceTest {
                 .generateFileDocumentFromTemplate(rfiTemplateEnglandFile, templateParams, "fileNameToGenerate");
 
         //assertions
-        try (PDDocument pdfDoc = PDDocument.load(generatedPdfFile)) {
+        try (PDDocument pdfDoc = Loader.loadPDF(generatedPdfFile)) {
             PDFTextStripper pdfStripper = new PDFTextStripper();
             pdfStripper.setSortByPosition(true);
             pdfStripper.setStartPage(0);

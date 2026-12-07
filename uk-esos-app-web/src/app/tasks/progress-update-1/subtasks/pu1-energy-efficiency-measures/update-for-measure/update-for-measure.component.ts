@@ -36,7 +36,6 @@ import { updateForMeasureFormProvider } from './update-for-measure-form.provider
 
 @Component({
   selector: 'esos-update-for-measure',
-  standalone: true,
   imports: [
     BooleanRadioGroupComponent,
     EnergyEfficiencyMeasureSummaryListTemplateComponent,

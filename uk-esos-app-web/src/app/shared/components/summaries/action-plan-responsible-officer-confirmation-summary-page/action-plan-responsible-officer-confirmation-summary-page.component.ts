@@ -6,7 +6,6 @@ import { ResponsibleOfficerConfirmationStepUrl } from '@tasks/action-plan/subtas
 import { REVIEW_CONTENT } from '@tasks/action-plan/subtasks/responsible-officer-confirmation/review/review-content';
 
 import {
-  ButtonDirective,
   LinkDirective,
   SummaryListComponent,
   SummaryListRowActionsDirective,
@@ -19,7 +18,6 @@ import { ActionPlanP3 } from 'esos-api';
 
 @Component({
   selector: 'esos-action-plan-responsible-officer-confirmation-summary-page',
-  standalone: true,
   imports: [
     SummaryListComponent,
     SummaryListRowActionsDirective,
@@ -27,7 +25,6 @@ import { ActionPlanP3 } from 'esos-api';
     SummaryListRowKeyDirective,
     SummaryListRowValueDirective,
     RouterLink,
-    ButtonDirective,
     LinkDirective,
     ActionPlanReviewPipe,
   ],

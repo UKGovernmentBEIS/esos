@@ -62,9 +62,9 @@ describe('TaskItemComponent', () => {
       }
       expect(item.querySelector('span').textContent.trim()).toEqual(tasks[index].linkText);
     });
-    expect(items[0].querySelector('strong').classList.contains('govuk-tag--grey')).toBeTruthy();
+    expect(items[0].querySelector('strong').classList.contains('govuk-tag--blue')).toBeTruthy();
     expect(items[1].querySelector('strong').classList.contains('govuk-tag--grey')).toBeTruthy();
-    expect(items[2].querySelector('strong').classList.contains('govuk-tag--blue')).toBeTruthy();
+    expect(items[2].querySelector('strong').classList.contains('govuk-tag--light-blue')).toBeTruthy();
     expect(customTmpl.textContent.trim()).toContain('tmpl');
   });
 });

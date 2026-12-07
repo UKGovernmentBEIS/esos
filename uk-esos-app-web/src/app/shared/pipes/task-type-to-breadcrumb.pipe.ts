@@ -26,6 +26,10 @@ export class TaskTypeToBreadcrumbPipe implements PipeTransform {
         return 'Submit Phase 3 Progress Update 1';
       case 'PROGRESS_UPDATE_2_P3_APPLICATION_SUBMIT':
         return 'Submit Phase 3 Progress Update 2';
+      case 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION':
+        return 'Account details update';
+      case 'ORGANISATION_ACCOUNT_UPDATE_REVIEW':
+        return 'Review account details update';
 
       default:
         return null;

@@ -6,8 +6,10 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccountStatus;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.account.organisation.domain.dto.OrganisationAccountDTO;
 import uk.gov.esos.api.account.organisation.domain.dto.OrganisationAccountPayload;
+import uk.gov.esos.api.account.organisation.domain.dto.QualificationStatusDTO;
 import uk.gov.esos.api.account.organisation.onboarding.service.OrganisationAccountOnboardingRegistryQueryService;
 import uk.gov.esos.api.account.organisation.service.OrganisationAccountCreateService;
 import uk.gov.esos.api.authorization.core.domain.AppUser;
@@ -90,6 +92,7 @@ class OrganisationAccountOpeningSubmitApplicationCreateActionHandlerTest {
                 .registrationNumber(registrationNumber)
                 .codes(codes)
                 .address(addressDTO)
+                .qualificationStatuses(buildQualificationStatuses())
                 .build();
 
         OrganisationParticipantDetails participantDetails = OrganisationParticipantDetails.builder()
@@ -129,6 +132,7 @@ class OrganisationAccountOpeningSubmitApplicationCreateActionHandlerTest {
                 		.otherTypeName("NACE")
         		        .codes(List.of("code1", "code2"))
         		        .build())
+                .qualificationStatuses(buildQualificationStatuses())
                 .build();
 
         OrganisationAccountDTO persistedAccountDTO = OrganisationAccountDTO.builder()
@@ -144,6 +148,7 @@ class OrganisationAccountOpeningSubmitApplicationCreateActionHandlerTest {
                 		.otherTypeName("NACE")
         		        .codes(List.of("code1", "code2"))
         		        .build())
+                .qualificationStatuses(buildQualificationStatuses())
                 .build();
 
         RequestParams requestParams = RequestParams.builder()
@@ -199,6 +204,7 @@ class OrganisationAccountOpeningSubmitApplicationCreateActionHandlerTest {
             .name("name")
             .registrationNumber(registrationNumber)
             .address(addressDTO)
+            .qualificationStatuses(buildQualificationStatuses())
             .build();
 
         OrganisationParticipantDetails participantDetails = OrganisationParticipantDetails.builder()
@@ -233,6 +239,7 @@ class OrganisationAccountOpeningSubmitApplicationCreateActionHandlerTest {
             .registrationNumber(registrationNumber)
             .address(addressDTO)
             .name("name")
+            .qualificationStatuses(buildQualificationStatuses())
             .build();
 
         OrganisationAccountDTO persistedAccountDTO = OrganisationAccountDTO.builder()
@@ -243,6 +250,7 @@ class OrganisationAccountOpeningSubmitApplicationCreateActionHandlerTest {
             .registrationNumber(registrationNumber)
             .address(addressDTO)
             .name("name")
+            .qualificationStatuses(buildQualificationStatuses())
             .build();
 
         RequestParams requestParams = RequestParams.builder()
@@ -275,6 +283,19 @@ class OrganisationAccountOpeningSubmitApplicationCreateActionHandlerTest {
                 accountSubmittedPayload,
                 RequestActionType.ORGANISATION_ACCOUNT_OPENING_CREATED,
                 appUser.getUserId());
+    }
+
+    private List<QualificationStatusDTO> buildQualificationStatuses() {
+        return List.of(
+                QualificationStatusDTO.builder()
+                        .phase(Phase.PHASE_3)
+                        .qualified(false)
+                        .reason("phase3 reason")
+                        .build(),
+                QualificationStatusDTO.builder()
+                        .phase(Phase.PHASE_4)
+                        .qualified(true)
+                        .build());
     }
 
 }

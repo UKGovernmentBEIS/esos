@@ -23,8 +23,8 @@ import { RadioOptionComponent } from './radio-option/radio-option.component';
   @angular-eslint/component-selector
  */
 @Component({
-  selector: 'div[govuk-radio]',
   standalone: true,
+  selector: 'div[govuk-radio]',
   templateUrl: './radio.component.html',
   imports: [
     LegendDirective,

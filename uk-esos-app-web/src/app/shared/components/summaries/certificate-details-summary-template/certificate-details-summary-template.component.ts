@@ -17,7 +17,6 @@ import { CertificateDetails } from 'esos-api';
 
 @Component({
   selector: 'esos-certificate-details-summary-template',
-  standalone: true,
   imports: [
     LinkDirective,
     SummaryListComponent,

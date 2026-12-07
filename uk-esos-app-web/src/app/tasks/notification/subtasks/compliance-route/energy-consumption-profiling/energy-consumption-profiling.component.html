@@ -16,9 +16,9 @@
   </p>
 
   <div formControlName="energyConsumptionProfilingUsed" govuk-radio>
-    <govuk-radio-option [value]="'YES'" [label]="'YES' | notApplicable"></govuk-radio-option>
-    <govuk-radio-option [value]="'NO'" [label]="'NO' | notApplicable"></govuk-radio-option>
-    <govuk-radio-option [value]="'NOT_APPLICABLE'" [label]="'NOT_APPLICABLE' | notApplicable">
+    <govuk-radio-option value="YES" [label]="'YES' | notApplicable"></govuk-radio-option>
+    <govuk-radio-option value="NO" [label]="'NO' | notApplicable"></govuk-radio-option>
+    <govuk-radio-option value="NOT_APPLICABLE" [label]="'NOT_APPLICABLE' | notApplicable">
       <div govukConditionalContent>
         <p class="govuk-body">
           All significant energy consumption is covered by ISO 50001 certification, Display Energy Certificates or Green

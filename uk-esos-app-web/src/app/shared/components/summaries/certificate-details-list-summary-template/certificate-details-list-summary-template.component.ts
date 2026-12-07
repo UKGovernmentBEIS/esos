@@ -4,32 +4,13 @@ import { Params, RouterLink } from '@angular/router';
 
 import { GovukDatePipe } from '@shared/pipes/govuk-date.pipe';
 
-import {
-  GovukTableColumn,
-  LinkDirective,
-  SummaryListComponent,
-  SummaryListRowActionsDirective,
-  SummaryListRowDirective,
-  TableComponent,
-} from 'govuk-components';
+import { GovukTableColumn, LinkDirective, TableComponent } from 'govuk-components';
 
 import { CertificateDetails } from 'esos-api';
 
 @Component({
   selector: 'esos-certificate-details-list-summary-template',
-  standalone: true,
-  imports: [
-    GovukDatePipe,
-    LinkDirective,
-    SummaryListComponent,
-    SummaryListRowActionsDirective,
-    SummaryListRowDirective,
-    TableComponent,
-    RouterLink,
-    NgIf,
-    NgSwitch,
-    NgSwitchCase,
-  ],
+  imports: [GovukDatePipe, LinkDirective, TableComponent, RouterLink, NgIf, NgSwitch, NgSwitchCase],
   templateUrl: './certificate-details-list-summary-template.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

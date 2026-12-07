@@ -6,7 +6,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.reporting.noc.common.domain.NocEntity;
 import uk.gov.esos.api.reporting.noc.common.domain.NocSubmitParams;
 import uk.gov.esos.api.reporting.noc.common.repository.NocRepository;
@@ -54,6 +54,6 @@ class NocServiceTest {
         assertEquals(accountId, savedEntity.getAccountId());
         assertEquals(nocContainer, savedEntity.getNocContainer());
 
-        verify(nocValidatorService, times(1)).validate(nocContainer);
+        verify(nocValidatorService, times(1)).validate(nocContainer, accountId);
     }
 }

@@ -5,10 +5,14 @@ import org.mapstruct.factory.Mappers;
 import uk.gov.esos.api.common.domain.CountyAddress;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccount;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccountStatus;
+import uk.gov.esos.api.common.domain.Phase;
+import uk.gov.esos.api.account.organisation.domain.QualificationStatus;
 import uk.gov.esos.api.common.domain.dto.CountyAddressDTO;
 import uk.gov.esos.api.account.organisation.domain.dto.OrganisationAccountDTO;
 import uk.gov.esos.api.common.domain.enumeration.AccountType;
 import uk.gov.esos.api.competentauthority.CompetentAuthorityEnum;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -31,6 +35,10 @@ class OrganisationAccountMapperTest {
                 .postcode("postcode")
                 .build())
             .location(CompetentAuthorityEnum.WALES)
+            .qualificationStatuses(List.of(
+                QualificationStatus.builder().phase(Phase.PHASE_3).qualified(true).build(),
+                QualificationStatus.builder().phase(Phase.PHASE_4).qualified(false).reason("reason").build()
+            ))
             .build();
 
         //invoke
@@ -47,6 +55,9 @@ class OrganisationAccountMapperTest {
         assertEquals(source.getAddress().getCity(), target.getAddress().getCity());
         assertEquals(source.getAddress().getCounty(), target.getAddress().getCounty());
         assertEquals(source.getAddress().getPostcode(), target.getAddress().getPostcode());
+
+        // qualificationStatuses is deliberately ignored by this mapper method - set explicitly where needed
+        assertNull(target.getQualificationStatuses());
     }
 
     @Test

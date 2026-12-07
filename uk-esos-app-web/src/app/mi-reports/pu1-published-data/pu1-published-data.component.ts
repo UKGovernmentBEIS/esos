@@ -15,7 +15,6 @@ import { ProgressUpdate1PublishedDataService } from './pu1-published-data.servic
 
 @Component({
   selector: 'esos-pu1-published-data',
-  standalone: true,
   imports: [ButtonDirective, PageHeadingComponent, PendingButtonDirective],
   template: `
     <esos-page-heading>{{ header }}</esos-page-heading>

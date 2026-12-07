@@ -1,12 +1,11 @@
-FROM nginx:1.28
+FROM nginx:1.30-alpine
 
-RUN rm /etc/nginx/conf.d/default.conf
-RUN rm /etc/nginx/nginx.conf
+RUN rm /etc/nginx/conf.d/default.conf /etc/nginx/nginx.conf && \
+    mkdir /usr/share/nginx/cookies
 
 COPY confs/nginx.conf /etc/nginx/nginx.conf
 COPY confs/page.conf /etc/nginx/conf.d/page.conf
 
-RUN  mkdir /usr/share/nginx/cookies
 COPY index.html /usr/share/nginx/cookies
 COPY favicon.ico /usr/share/nginx/cookies
 COPY css /usr/share/nginx/cookies/css

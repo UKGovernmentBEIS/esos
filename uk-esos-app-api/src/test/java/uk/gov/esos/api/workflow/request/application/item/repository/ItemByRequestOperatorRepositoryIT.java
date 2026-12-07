@@ -14,6 +14,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 
 import uk.gov.esos.api.AbstractContainerBaseTest;
 import uk.gov.esos.api.competentauthority.CompetentAuthorityEnum;
+import uk.gov.esos.api.workflow.WorkflowEngineType;
 import uk.gov.esos.api.workflow.request.application.item.domain.Item;
 import uk.gov.esos.api.workflow.request.application.item.domain.ItemPage;
 import uk.gov.esos.api.workflow.request.core.domain.Request;
@@ -97,6 +98,7 @@ class ItemByRequestOperatorRepositoryIT extends AbstractContainerBaseTest {
     private Request createRequest(Long accountId, RequestType type, RequestStatus status, Long vbId, LocalDateTime creationDate) {
         Request request = Request.builder()
                 .id(RandomStringUtils.random(5))
+                .engine(WorkflowEngineType.CAMUNDA)
                 .competentAuthority(CompetentAuthorityEnum.ENGLAND)
                 .type(type)
                 .status(status)

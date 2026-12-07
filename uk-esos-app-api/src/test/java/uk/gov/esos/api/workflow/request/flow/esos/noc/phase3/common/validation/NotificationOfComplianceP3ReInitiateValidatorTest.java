@@ -5,10 +5,15 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+
+import uk.gov.esos.api.account.organisation.domain.OrganisationAccount;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccountStatus;
+import uk.gov.esos.api.account.organisation.domain.QualificationStatus;
+import uk.gov.esos.api.account.organisation.service.OrganisationAccountQueryService;
 import uk.gov.esos.api.authorization.core.domain.AppUser;
 import uk.gov.esos.api.authorization.rules.domain.Scope;
 import uk.gov.esos.api.authorization.rules.services.resource.AccountAuthorizationResourceService;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.workflow.request.core.domain.dto.RequestDetailsDTO;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestCreateActionType;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestStatus;
@@ -22,6 +27,7 @@ import uk.gov.esos.api.workflow.request.flow.common.service.RequestCreateValidat
 import uk.gov.esos.api.workflow.request.flow.esos.noc.phase3.common.domain.NotificationOfComplianceP3RequestMetadata;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -44,6 +50,9 @@ class NotificationOfComplianceP3ReInitiateValidatorTest {
 
     @Mock
     private AccountAuthorizationResourceService accountAuthorizationResourceService;
+    
+    @Mock
+    private OrganisationAccountQueryService organisationAccountQueryService;
 
     @Test
     void getType() {
@@ -55,6 +64,10 @@ class NotificationOfComplianceP3ReInitiateValidatorTest {
         final AppUser appUser = AppUser.builder().build();
         final Long accountId = 1L;
         final String requestId = "NOC000001-P3";
+        final OrganisationAccount account = OrganisationAccount.builder()
+        		.id(accountId)
+        		.qualificationStatuses(List.of(QualificationStatus.builder().phase(Phase.PHASE_3).qualified(true).build()))
+        		.build();
         final ReportRelatedRequestCreateActionPayload createActionPayload =
                 ReportRelatedRequestCreateActionPayload.builder().requestId(requestId).build();
 
@@ -64,8 +77,10 @@ class NotificationOfComplianceP3ReInitiateValidatorTest {
         when(requestQueryService.findRequestDetailsByIdAndAccountId(requestId, accountId)).thenReturn(requestDetailsDTO);
         when(accountAuthorizationResourceService.hasUserScopeToAccountAndResourceSubType(appUser, accountId, Scope.REQUEST_CREATE, RequestCreateActionType.RE_INITIATE_NOTIFICATION_OF_COMPLIANCE_P3.name()))
                 .thenReturn(true);
-        when(requestCreateValidatorService.validateAccountStatuses(accountId, Set.of(OrganisationAccountStatus.LIVE)))
+        when(organisationAccountQueryService.getAccountById(accountId)).thenReturn(account);
+        when(requestCreateValidatorService.validateAccountStatuses(account, Set.of(OrganisationAccountStatus.LIVE)))
                 .thenReturn(RequestCreateAccountStatusValidationResult.builder().valid(true).build());
+        when(requestCreateValidatorService.isQualifiedForPhase(account, Phase.PHASE_3)).thenReturn(true);
 
         // Invoke
         RequestCreateValidationResult result = validator.validateAction(accountId, createActionPayload, appUser);
@@ -76,7 +91,9 @@ class NotificationOfComplianceP3ReInitiateValidatorTest {
         verify(accountAuthorizationResourceService, times(1))
                 .hasUserScopeToAccountAndResourceSubType(appUser, accountId, Scope.REQUEST_CREATE, RequestCreateActionType.RE_INITIATE_NOTIFICATION_OF_COMPLIANCE_P3.name());
         verify(requestCreateValidatorService, times(1))
-                .validateAccountStatuses(accountId, Set.of(OrganisationAccountStatus.LIVE));
+                .validateAccountStatuses(account, Set.of(OrganisationAccountStatus.LIVE));
+        verify(organisationAccountQueryService, times(1)).getAccountById(accountId);
+        verify(requestCreateValidatorService, times(1)).isQualifiedForPhase(account, Phase.PHASE_3);
     }
 
     @Test
@@ -84,6 +101,10 @@ class NotificationOfComplianceP3ReInitiateValidatorTest {
         final AppUser appUser = AppUser.builder().build();
         final Long accountId = 1L;
         final String requestId = "NOC000001-P3";
+        final OrganisationAccount account = OrganisationAccount.builder()
+        		.id(accountId)
+        		.qualificationStatuses(List.of(QualificationStatus.builder().phase(Phase.PHASE_3).qualified(true).build()))
+        		.build();
         final ReportRelatedRequestCreateActionPayload createActionPayload =
                 ReportRelatedRequestCreateActionPayload.builder().requestId(requestId).build();
 
@@ -93,8 +114,10 @@ class NotificationOfComplianceP3ReInitiateValidatorTest {
         when(requestQueryService.findRequestDetailsByIdAndAccountId(requestId, accountId)).thenReturn(requestDetailsDTO);
         when(accountAuthorizationResourceService.hasUserScopeToAccountAndResourceSubType(appUser, accountId, Scope.REQUEST_CREATE, RequestCreateActionType.RE_INITIATE_NOTIFICATION_OF_COMPLIANCE_P3.name()))
                 .thenReturn(true);
-        when(requestCreateValidatorService.validateAccountStatuses(accountId, Set.of(OrganisationAccountStatus.LIVE)))
+        when(requestCreateValidatorService.validateAccountStatuses(account, Set.of(OrganisationAccountStatus.LIVE)))
                 .thenReturn(RequestCreateAccountStatusValidationResult.builder().valid(false).build());
+        when(organisationAccountQueryService.getAccountById(accountId)).thenReturn(account);
+        when(requestCreateValidatorService.isQualifiedForPhase(account, Phase.PHASE_3)).thenReturn(true);
 
         // Invoke
         RequestCreateValidationResult result = validator.validateAction(accountId, createActionPayload, appUser);
@@ -105,7 +128,7 @@ class NotificationOfComplianceP3ReInitiateValidatorTest {
         verify(accountAuthorizationResourceService, times(1))
                 .hasUserScopeToAccountAndResourceSubType(appUser, accountId, Scope.REQUEST_CREATE, RequestCreateActionType.RE_INITIATE_NOTIFICATION_OF_COMPLIANCE_P3.name());
         verify(requestCreateValidatorService, times(1))
-                .validateAccountStatuses(accountId, Set.of(OrganisationAccountStatus.LIVE));
+                .validateAccountStatuses(account, Set.of(OrganisationAccountStatus.LIVE));
     }
 
     @Test
@@ -132,6 +155,39 @@ class NotificationOfComplianceP3ReInitiateValidatorTest {
         verify(accountAuthorizationResourceService, times(1))
                 .hasUserScopeToAccountAndResourceSubType(appUser, accountId, Scope.REQUEST_CREATE, RequestCreateActionType.RE_INITIATE_NOTIFICATION_OF_COMPLIANCE_P3.name());
         verifyNoInteractions(requestCreateValidatorService);
+    }
+    
+    @Test
+    void validateAction_phase_not_valid() {
+        final AppUser appUser = AppUser.builder().build();
+        final Long accountId = 1L;
+        final String requestId = "NOC000001-P3";
+        final OrganisationAccount account = OrganisationAccount.builder()
+        		.id(accountId)
+        		.qualificationStatuses(List.of(QualificationStatus.builder().phase(Phase.PHASE_4).qualified(true).build()))
+        		.build();
+        final ReportRelatedRequestCreateActionPayload createActionPayload =
+                ReportRelatedRequestCreateActionPayload.builder().requestId(requestId).build();
+
+        final RequestDetailsDTO requestDetailsDTO = new RequestDetailsDTO(requestId, RequestType.NOTIFICATION_OF_COMPLIANCE_P3,
+                RequestStatus.COMPLETED, LocalDateTime.now(), NotificationOfComplianceP3RequestMetadata.builder().build());
+
+        when(requestQueryService.findRequestDetailsByIdAndAccountId(requestId, accountId)).thenReturn(requestDetailsDTO);
+        when(accountAuthorizationResourceService.hasUserScopeToAccountAndResourceSubType(appUser, accountId, Scope.REQUEST_CREATE, RequestCreateActionType.RE_INITIATE_NOTIFICATION_OF_COMPLIANCE_P3.name()))
+                .thenReturn(true);
+        when(organisationAccountQueryService.getAccountById(accountId)).thenReturn(account);
+        when(requestCreateValidatorService.isQualifiedForPhase(account, Phase.PHASE_3)).thenReturn(false);
+
+        // Invoke
+        RequestCreateValidationResult result = validator.validateAction(accountId, createActionPayload, appUser);
+
+        // Verify
+        assertThat(result.isValid()).isFalse();
+        verify(requestQueryService, times(1)).findRequestDetailsByIdAndAccountId(requestId, accountId);
+        verify(accountAuthorizationResourceService, times(1))
+                .hasUserScopeToAccountAndResourceSubType(appUser, accountId, Scope.REQUEST_CREATE, RequestCreateActionType.RE_INITIATE_NOTIFICATION_OF_COMPLIANCE_P3.name());
+        verify(organisationAccountQueryService, times(1)).getAccountById(accountId);
+        verify(requestCreateValidatorService, times(1)).isQualifiedForPhase(account, Phase.PHASE_3);
     }
 
     @Test
@@ -190,5 +246,10 @@ class NotificationOfComplianceP3ReInitiateValidatorTest {
     @Test
     void getReferableRequestType() {
         assertThat(validator.getReferableRequestType()).isEqualTo(RequestType.NOTIFICATION_OF_COMPLIANCE_P3);
+    }
+    
+    @Test
+    void getApplicablePhase() {
+        assertThat(validator.getApplicablePhase()).isEqualTo(Phase.PHASE_3);
     }
 }

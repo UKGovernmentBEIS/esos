@@ -13,6 +13,9 @@ export const phasesStatusesMap: Record<string, Partial<Record<RequestDetailsDTO[
     IN_PROGRESS: 'In Progress',
     REJECTED: 'Rejected',
     TERMINATED: 'Terminated',
+    WITHDRAWN: 'Withdrawn',
+    DISCONTINUED: 'Discontinued',
+    NOT_STARTED: 'Not Started',
   },
 };
 
@@ -24,4 +27,7 @@ export const phasesStatusesTagMap: Partial<Record<RequestDetailsDTO['requestStat
   REJECTED: 'REJECTED',
   CLOSED: 'CLOSED',
   TERMINATED: 'TERMINATED',
+  WITHDRAWN: 'WITHDRAWN',
+  DISCONTINUED: 'DISCONTINUED',
+  NOT_STARTED: 'NOT STARTED',
 };

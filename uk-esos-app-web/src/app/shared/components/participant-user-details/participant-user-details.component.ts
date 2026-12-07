@@ -15,7 +15,6 @@ import { OrganisationParticipantDetails } from 'esos-api';
 @Component({
   selector: 'esos-participant-user-details',
   templateUrl: './participant-user-details.component.html',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     SummaryListRowDirective,

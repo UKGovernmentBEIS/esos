@@ -10,6 +10,8 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 
 import uk.gov.esos.api.AbstractContainerBaseTest;
 import uk.gov.esos.api.authorization.regulator.event.RegulatorAuthorityDeletionEvent;
+import uk.gov.esos.api.workflow.WorkflowTypeServiceDelegator;
+import uk.gov.esos.api.workflow.bpmn.camunda.CamundaWorkflowService;
 import uk.gov.esos.api.workflow.request.WorkflowService;
 import uk.gov.esos.api.workflow.request.application.userdeleted.RegulatorAuthorityDeletionEventListener;
 
@@ -35,6 +37,12 @@ class RegulatorAuthorityDeletionEventListenerIT extends AbstractContainerBaseTes
 
     @MockBean
     WorkflowService workflowService;
+
+    @MockBean
+    CamundaWorkflowService camundaWorkflowService;
+
+    @MockBean
+    WorkflowTypeServiceDelegator workflowTypeServiceDelegator;
 
     @Test
     void listenersInvoked() {

@@ -1,15 +1,15 @@
 package uk.gov.esos.api.workflow.request.flow.esos.noc.phase3.common.domain;
 
-import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
-
-import uk.gov.esos.api.workflow.request.flow.esos.noc.common.domain.NotificationOfComplianceRequestMetadata;
+import uk.gov.esos.api.workflow.request.flow.common.domain.ReportingRequestMetadata;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-@AllArgsConstructor
+@NoArgsConstructor
 @SuperBuilder
-public class NotificationOfComplianceP3RequestMetadata extends NotificationOfComplianceRequestMetadata {
+public class NotificationOfComplianceP3RequestMetadata extends ReportingRequestMetadata {
+	
 }

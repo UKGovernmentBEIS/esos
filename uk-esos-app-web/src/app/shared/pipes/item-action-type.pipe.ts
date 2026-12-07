@@ -82,6 +82,24 @@ export class ItemActionTypePipe implements PipeTransform {
         return 'Progress Update 2 returned for changes';
       case 'PROGRESS_UPDATE_2_APPLICATION_CANCELLED':
         return 'Progress Update 2 cancelled';
+      case 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_CANCELLED':
+        return 'Account details update cancelled';
+      case 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_SUBMITTED':
+        return 'Change submitted';
+      case 'ORGANISATION_ACCOUNT_UPDATE_APPROVED':
+        return 'Change approved';
+      case 'ORGANISATION_ACCOUNT_UPDATE_REJECTED':
+        return 'Change rejected';
+      case 'PHASE_3_WORKFLOWS_CLOSURE':
+        return 'Closure of Phase 3 open workflows is completed';
+      case 'REQUEST_DISCONTINUED':
+        return 'Workflow was discontinued';
+      case 'REQUEST_WITHDRAWN':
+        return 'Workflow was withdrawn';
+      case 'REQUEST_WITHDRAWN_REVERTED':
+        return 'Workflow reverted to Completed';
+      case 'REQUEST_CLOSED':
+        return 'Workflow was closed';
 
       default:
         return 'Approved Application';

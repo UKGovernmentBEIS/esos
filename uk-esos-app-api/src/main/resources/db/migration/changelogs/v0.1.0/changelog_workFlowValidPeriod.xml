@@ -159,5 +159,21 @@
         </sql>
     </changeSet>
 
+	<changeSet id="0_1_0_add_initial_values_for_P4_workflows" author="apostolouk@unisystems.gr">
+        <sql>
+            INSERT INTO workflow_valid_period (id, type, initiate_start_date, initiate_end_date, submit_start_date, submit_end_date)
+            VALUES (nextval('workflow_valid_period_seq'), 'NOTIFICATION_OF_COMPLIANCE_P4', '2027-12-06 00:00:00', '2031-12-06 00:00:00', '2027-12-06 00:00:00', '2031-12-06 00:00:00'),
+                     (nextval('workflow_valid_period_seq'), 'ACTION_PLAN_P4', '2028-12-06 00:00:00', '2031-12-06 00:00:00', '2028-12-06 00:00:00', '2031-12-06 00:00:00'),
+                     (nextval('workflow_valid_period_seq'), 'PROGRESS_UPDATE_1_P4', '2029-12-06 00:00:00', '2031-12-06 00:00:00', '2029-12-06 00:00:00', '2031-12-06 00:00:00'),
+                     (nextval('workflow_valid_period_seq'), 'PROGRESS_UPDATE_2_P4', '2030-12-06 00:00:00', '2031-12-06 00:00:00', '2030-12-06 00:00:00', '2031-12-06 00:00:00');
+        </sql>
+        <rollback>
+            <sql>
+                delete
+                from workflow_valid_period
+                where type in ('NOTIFICATION_OF_COMPLIANCE_P4', 'ACTION_PLAN_P4', 'PROGRESS_UPDATE_1_P4', 'PROGRESS_UPDATE_2_P4');
+            </sql>
+        </rollback>
+    </changeSet>
 
 </databaseChangeLog>

@@ -1,8 +1,9 @@
-import { AsyncPipe, DOCUMENT, KeyValue, KeyValuePipe, NgForOf, NgIf, NgTemplateOutlet } from '@angular/common';
+import { AsyncPipe, KeyValue, KeyValuePipe, NgForOf, NgIf, NgTemplateOutlet } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
   Component,
+  DOCUMENT,
   ElementRef,
   Inject,
   Input,
@@ -21,8 +22,8 @@ import { FormService } from '../form';
 import { NestedMessageValidationErrors } from './nested-message-validation-errors';
 
 @Component({
-  selector: 'govuk-error-summary',
   standalone: true,
+  selector: 'govuk-error-summary',
   imports: [RouterLink, NgForOf, KeyValuePipe, AsyncPipe, NgIf, NgTemplateOutlet],
   templateUrl: './error-summary.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

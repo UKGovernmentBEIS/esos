@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:flowable="http://flowable.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:design="http://flowable.org/design" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Flowable Design" exporterVersion="2025.2.04" design:palette="flowable-work-process-palette">
+  <process id="PROCESS_APPLICATION_EDIT_NOC" name="Process Edit NOC" isExecutable="true">
+    <extensionElements>
+      <design:stencilid><![CDATA[BPMNDiagram]]></design:stencilid>
+      <design:creationdate><![CDATA[2026-04-07T08:48:12.122Z]]></design:creationdate>
+      <design:modificationdate><![CDATA[2026-04-07T08:48:12.122Z]]></design:modificationdate>
+    </extensionElements>
+    <startEvent id="Event_0bfxsrp">
+      <extensionElements>
+        <design:stencilid><![CDATA[StartNoneEvent]]></design:stencilid>
+      </extensionElements>
+    </startEvent>
+    <parallelGateway id="Gateway_09l299r">
+      <extensionElements>
+        <design:stencilid><![CDATA[ParallelGateway]]></design:stencilid>
+      </extensionElements>
+    </parallelGateway>
+    <userTask id="WAIT_FOR_EDIT" name="Operator: Wait for edit">
+      <extensionElements>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <endEvent id="Event_1tgorrx">
+      <extensionElements>
+        <design:stencilid><![CDATA[EndTerminateEvent]]></design:stencilid>
+      </extensionElements>
+      <terminateEventDefinition></terminateEventDefinition>
+    </endEvent>
+    <sequenceFlow id="Flow_1938er6" sourceRef="Event_0bfxsrp" targetRef="Gateway_09l299r">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_1wqnk8l" sourceRef="Gateway_09l299r" targetRef="APPLICATION_EDIT">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_1e4xntd" sourceRef="Gateway_09l299r" targetRef="WAIT_FOR_EDIT">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_0f4ekud" sourceRef="WAIT_FOR_EDIT" targetRef="Event_1tgorrx">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <userTask id="APPLICATION_EDIT" name="Operator: Edit">
+      <extensionElements>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <sequenceFlow id="Flow_130o6tc" sourceRef="APPLICATION_EDIT" targetRef="Event_1tgorrx">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_PROCESS_APPLICATION_EDIT_NOC">
+    <bpmndi:BPMNPlane bpmnElement="PROCESS_APPLICATION_EDIT_NOC" id="BPMNPlane_PROCESS_APPLICATION_EDIT_NOC">
+      <bpmndi:BPMNShape bpmnElement="Event_0bfxsrp" id="BPMNShape_Event_0bfxsrp">
+        <omgdc:Bounds height="30.0" width="30.0" x="155.0" y="197.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Gateway_09l299r" id="BPMNShape_Gateway_09l299r">
+        <omgdc:Bounds height="40.0" width="40.0" x="280.0" y="192.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="WAIT_FOR_EDIT" id="BPMNShape_WAIT_FOR_EDIT">
+        <omgdc:Bounds height="80.0" width="100.0" x="380.0" y="265.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Event_1tgorrx" id="BPMNShape_Event_1tgorrx">
+        <omgdc:Bounds height="28.0" width="28.0" x="536.0" y="198.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="APPLICATION_EDIT" id="BPMNShape_APPLICATION_EDIT">
+        <omgdc:Bounds height="80.0" width="100.0" x="380.0" y="82.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="Flow_1e4xntd" id="BPMNEdge_Flow_1e4xntd" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="300.0" y="232.0"></omgdi:waypoint>
+        <omgdi:waypoint x="300.0" y="305.0"></omgdi:waypoint>
+        <omgdi:waypoint x="380.0" y="305.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_130o6tc" id="BPMNEdge_Flow_130o6tc" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="14.0" flowable:targetDockerY="14.0">
+        <omgdi:waypoint x="480.0" y="122.0"></omgdi:waypoint>
+        <omgdi:waypoint x="550.0" y="122.0"></omgdi:waypoint>
+        <omgdi:waypoint x="550.0" y="198.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_1wqnk8l" id="BPMNEdge_Flow_1wqnk8l" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="300.0" y="192.0"></omgdi:waypoint>
+        <omgdi:waypoint x="300.0" y="122.0"></omgdi:waypoint>
+        <omgdi:waypoint x="380.0" y="122.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_0f4ekud" id="BPMNEdge_Flow_0f4ekud" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="14.0" flowable:targetDockerY="14.0">
+        <omgdi:waypoint x="480.0" y="305.0"></omgdi:waypoint>
+        <omgdi:waypoint x="550.0" y="305.0"></omgdi:waypoint>
+        <omgdi:waypoint x="550.0" y="226.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_1938er6" id="BPMNEdge_Flow_1938er6" flowable:sourceDockerX="15.0" flowable:sourceDockerY="15.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
+        <omgdi:waypoint x="185.0" y="212.0"></omgdi:waypoint>
+        <omgdi:waypoint x="280.0" y="212.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

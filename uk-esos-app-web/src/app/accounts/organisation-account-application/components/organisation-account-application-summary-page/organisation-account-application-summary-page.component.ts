@@ -1,5 +1,4 @@
-import { NgIf } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ErrorHandler } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { catchError, tap, throwError } from 'rxjs';
@@ -26,9 +25,8 @@ import { organisationAccountQuery, OrganisationAccountStore } from '../../+state
 @Component({
   selector: 'esos-organisation-account-application-summary-page',
   templateUrl: './organisation-account-application-summary-page.component.html',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageHeadingComponent, NgIf, GovukComponentsModule, OrganisationAccountSummaryComponent, RouterLink],
+  imports: [PageHeadingComponent, GovukComponentsModule, OrganisationAccountSummaryComponent, RouterLink],
 })
 export class OrganisationAccountApplicationSummaryPageComponent {
   isSubmitDisabled: boolean;
@@ -47,6 +45,7 @@ export class OrganisationAccountApplicationSummaryPageComponent {
     private readonly businessErrorService: BusinessErrorService,
     private readonly route: ActivatedRoute,
     private readonly router: Router,
+    private readonly errorHandler: ErrorHandler,
   ) {
     this.organisation = organisationAccountService.payload;
   }
@@ -81,6 +80,7 @@ export class OrganisationAccountApplicationSummaryPageComponent {
         next: () => {
           this.router.navigate(['../submitted'], { relativeTo: this.route });
         },
+        error: (err) => this.errorHandler.handleError(err),
       });
   }
 }

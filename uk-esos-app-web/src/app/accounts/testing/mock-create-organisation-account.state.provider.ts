@@ -16,4 +16,7 @@ export const mockCreateOrganisationAccountStateProvider = {
   get registrationNumber() {
     return mockCreateOrganisationAccountStore.state.registrationNumber;
   },
+  get qualificationStatus() {
+    return mockCreateOrganisationAccountStore.state.qualificationStatus;
+  },
 };

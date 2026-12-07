@@ -6,6 +6,7 @@ import { expand, map, Observable, switchMap, timer } from 'rxjs';
 import { DocumentTemplateFilesService, FileDocumentTemplatesService, FileToken } from 'esos-api';
 
 @Component({
+  standalone: false,
   selector: 'esos-template-file-download',
   template: `
     <h1 class="govuk-heading-l">Your download has started</h1>

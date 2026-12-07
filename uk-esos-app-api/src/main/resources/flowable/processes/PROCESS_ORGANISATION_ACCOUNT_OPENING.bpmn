@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:flowable="http://flowable.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:design="http://flowable.org/design" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Flowable Design" exporterVersion="2025.2.04" design:palette="flowable-work-process-palette">
+  <process id="PROCESS_ORGANISATION_ACCOUNT_OPENING" name="Organisation account opening process" isExecutable="true">
+    <extensionElements>
+      <design:stencilid><![CDATA[BPMNDiagram]]></design:stencilid>
+      <design:creationdate><![CDATA[2026-04-21T08:29:03.702Z]]></design:creationdate>
+      <design:modificationdate><![CDATA[2026-04-21T08:31:10.290Z]]></design:modificationdate>
+    </extensionElements>
+    <serviceTask id="Activity_064ky27" name="Add Approved Request Action" flowable:delegateExpression="#{organisationAccountOpeningAddApprovedRequestActionHandlerFlowable}">
+      <extensionElements>
+        <design:stencilid><![CDATA[ServiceTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </serviceTask>
+    <serviceTask id="Activity_0d377x9" name="Update Workflow status to APPROVED" flowable:delegateExpression="#{requestUpdateStatusHandlerFlowable}">
+      <extensionElements>
+        <flowable:field name="requestStatus">
+          <flowable:string><![CDATA[APPROVED]]></flowable:string>
+        </flowable:field>
+        <design:stencilid><![CDATA[ServiceTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </serviceTask>
+    <userTask id="ORGANISATION_ACCOUNT_OPENING_APPLICATION_REVIEW" name="Review application" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+        <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <serviceTask id="Activity_0np9ne0" name="Add Rejected Request Action" flowable:delegateExpression="#{organisationAccountOpeningAddRejectedRequestActionHandlerFlowable}">
+      <extensionElements>
+        <design:stencilid><![CDATA[ServiceTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </serviceTask>
+    <serviceTask id="Activity_1ka37gt" name="Update Workflow status to REJECTED" flowable:delegateExpression="#{requestUpdateStatusHandlerFlowable}">
+      <extensionElements>
+        <flowable:field name="requestStatus">
+          <flowable:string><![CDATA[REJECTED]]></flowable:string>
+        </flowable:field>
+        <design:stencilid><![CDATA[ServiceTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </serviceTask>
+    <serviceTask id="Activity_064kx1e" name="Activate account" flowable:delegateExpression="#{organisationAccountOpeningActivateAccountHandlerFlowable}">
+      <extensionElements>
+        <design:stencilid><![CDATA[ServiceTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </serviceTask>
+    <serviceTask id="Activity_0y9x79f" name="Reject account" flowable:delegateExpression="#{organisationAccountOpeningRejectAccountHandlerFlowable}">
+      <extensionElements>
+        <design:stencilid><![CDATA[ServiceTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </serviceTask>
+    <serviceTask id="Activity_0mhg9c6" name="Send approval email" flowable:delegateExpression="#{organisationAccountOpeningSendApprovalEmailHandlerFlowable}">
+      <extensionElements>
+        <design:stencilid><![CDATA[ServiceTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </serviceTask>
+    <serviceTask id="Activity_088orvl" name="Send rejection email" flowable:delegateExpression="#{organisationAccountOpeningSendRejectionEmailHandlerFlowable}">
+      <extensionElements>
+        <design:stencilid><![CDATA[ServiceTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </serviceTask>
+    <serviceTask id="Activity_1z0vs73" name="Activate account" flowable:delegateExpression="#{organisationAccountOpeningActivateAccountHandlerFlowable}">
+      <extensionElements>
+        <design:stencilid><![CDATA[ServiceTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </serviceTask>
+    <serviceTask id="Activity_0lj5o34" name="Update Workflow status to COMPLETED" flowable:delegateExpression="#{requestUpdateStatusHandlerFlowable}">
+      <extensionElements>
+        <flowable:field name="requestStatus">
+          <flowable:string><![CDATA[COMPLETED]]></flowable:string>
+        </flowable:field>
+        <design:stencilid><![CDATA[ServiceTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </serviceTask>
+    <serviceTask id="Activity_1sk5fgh" name="Complete onboarding " flowable:delegateExpression="#{organisationAccountOpeningCompleteOnboardingHandlerFlowable}">
+      <extensionElements>
+        <design:stencilid><![CDATA[ServiceTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </serviceTask>
+    <serviceTask id="Activity_1pq1c8g" name="Send creation confirmation email" flowable:delegateExpression="#{organisationAccountOpeningSendCreationEmailHandlerFlowable}">
+      <extensionElements>
+        <design:stencilid><![CDATA[ServiceTask]]></design:stencilid>
+        <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+      </extensionElements>
+    </serviceTask>
+    <exclusiveGateway id="ORGANISATION_ACCOUNT_OPENING_REVIEW_DECISION_GATEWAY" name="Application Approved?">
+      <extensionElements>
+        <design:stencilid><![CDATA[Exclusive_Databased_Gateway]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+    </exclusiveGateway>
+    <exclusiveGateway id="Gateway_0ltpd8c">
+      <extensionElements>
+        <design:stencilid><![CDATA[Exclusive_Databased_Gateway]]></design:stencilid>
+      </extensionElements>
+    </exclusiveGateway>
+    <exclusiveGateway id="ORGANISATION_ACCOUNT_OPENING_DECISION_GATEWAY" name="Exists verified registation number?">
+      <extensionElements>
+        <design:stencilid><![CDATA[Exclusive_Databased_Gateway]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+    </exclusiveGateway>
+    <startEvent id="StartEvent_1" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:work-form-field-validation><![CDATA[false]]></flowable:work-form-field-validation>
+        <design:stencilid><![CDATA[StartNoneEvent]]></design:stencilid>
+      </extensionElements>
+    </startEvent>
+    <endEvent id="Event_1k4fo65">
+      <extensionElements>
+        <design:stencilid><![CDATA[EndNoneEvent]]></design:stencilid>
+      </extensionElements>
+    </endEvent>
+    <sequenceFlow id="Flow_1n9axdy" sourceRef="Activity_064ky27" targetRef="Activity_0mhg9c6">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_101vt1f" sourceRef="Activity_0d377x9" targetRef="Gateway_0ltpd8c">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_0ec4ozy" sourceRef="ORGANISATION_ACCOUNT_OPENING_APPLICATION_REVIEW" targetRef="ORGANISATION_ACCOUNT_OPENING_REVIEW_DECISION_GATEWAY">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_1fffhsr" sourceRef="Activity_0np9ne0" targetRef="Activity_088orvl">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_0dp2sd2" sourceRef="Activity_1ka37gt" targetRef="Gateway_0ltpd8c">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_0qyhi48" sourceRef="Activity_064kx1e" targetRef="Activity_064ky27">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_0jjp9gw" sourceRef="Activity_0y9x79f" targetRef="Activity_0np9ne0">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_08rs9ca" sourceRef="Activity_0mhg9c6" targetRef="Activity_0d377x9">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_1pz2wxy" sourceRef="Activity_088orvl" targetRef="Activity_1ka37gt">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_02wq9f3" sourceRef="Activity_1z0vs73" targetRef="Activity_1sk5fgh">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_058sywv" sourceRef="Activity_0lj5o34" targetRef="Gateway_0ltpd8c">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_1wwstkl" sourceRef="Activity_1sk5fgh" targetRef="Activity_1pq1c8g">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_1y96owx" sourceRef="Activity_1pq1c8g" targetRef="Activity_0lj5o34">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="ORGANISATION_ACCOUNT_OPENING_DECISION_ACCEPTED" name="Yes" sourceRef="ORGANISATION_ACCOUNT_OPENING_REVIEW_DECISION_GATEWAY" targetRef="Activity_064kx1e">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[#{applicationApproved}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="ORGANISATION_ACCOUNT_OPENING_DECISION_REJECTED" name="No" sourceRef="ORGANISATION_ACCOUNT_OPENING_REVIEW_DECISION_GATEWAY" targetRef="Activity_0y9x79f">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[#{!applicationApproved}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_0paf0cn" sourceRef="Gateway_0ltpd8c" targetRef="Event_1k4fo65">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_0selbzi" name="No" sourceRef="ORGANISATION_ACCOUNT_OPENING_DECISION_GATEWAY" targetRef="ORGANISATION_ACCOUNT_OPENING_APPLICATION_REVIEW">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[#{!existsVerifiedRegistrationNumber}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_03u35c3" name="Yes" sourceRef="ORGANISATION_ACCOUNT_OPENING_DECISION_GATEWAY" targetRef="Activity_1z0vs73">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        <design:display_ref_in_diagram><![CDATA[true]]></design:display_ref_in_diagram>
+      </extensionElements>
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[#{existsVerifiedRegistrationNumber}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_19pxnul" sourceRef="StartEvent_1" targetRef="ORGANISATION_ACCOUNT_OPENING_DECISION_GATEWAY">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_PROCESS_ORGANISATION_ACCOUNT_OPENING">
+    <bpmndi:BPMNPlane bpmnElement="PROCESS_ORGANISATION_ACCOUNT_OPENING" id="BPMNPlane_PROCESS_ORGANISATION_ACCOUNT_OPENING">
+      <bpmndi:BPMNShape bpmnElement="Activity_064ky27" id="BPMNShape_Activity_064ky27">
+        <omgdc:Bounds height="80.0" width="100.0" x="950.0" y="77.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Activity_0d377x9" id="BPMNShape_Activity_0d377x9">
+        <omgdc:Bounds height="80.0" width="100.0" x="1300.0" y="77.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="ORGANISATION_ACCOUNT_OPENING_APPLICATION_REVIEW" id="BPMNShape_ORGANISATION_ACCOUNT_OPENING_APPLICATION_REVIEW">
+        <omgdc:Bounds height="80.0" width="100.0" x="450.0" y="77.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Activity_0np9ne0" id="BPMNShape_Activity_0np9ne0">
+        <omgdc:Bounds height="80.0" width="100.0" x="950.0" y="320.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Activity_1ka37gt" id="BPMNShape_Activity_1ka37gt">
+        <omgdc:Bounds height="80.0" width="100.0" x="1300.0" y="320.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Activity_064kx1e" id="BPMNShape_Activity_064kx1e">
+        <omgdc:Bounds height="80.0" width="100.0" x="780.0" y="77.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Activity_0y9x79f" id="BPMNShape_Activity_0y9x79f">
+        <omgdc:Bounds height="80.0" width="100.0" x="780.0" y="320.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Activity_0mhg9c6" id="BPMNShape_Activity_0mhg9c6">
+        <omgdc:Bounds height="80.0" width="100.0" x="1130.0" y="77.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Activity_088orvl" id="BPMNShape_Activity_088orvl">
+        <omgdc:Bounds height="80.0" width="100.0" x="1130.0" y="320.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Activity_1z0vs73" id="BPMNShape_Activity_1z0vs73">
+        <omgdc:Bounds height="80.0" width="100.0" x="780.0" y="520.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Activity_0lj5o34" id="BPMNShape_Activity_0lj5o34">
+        <omgdc:Bounds height="80.0" width="100.0" x="1300.0" y="520.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Activity_1sk5fgh" id="BPMNShape_Activity_1sk5fgh">
+        <omgdc:Bounds height="80.0" width="100.0" x="950.0" y="520.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Activity_1pq1c8g" id="BPMNShape_Activity_1pq1c8g">
+        <omgdc:Bounds height="80.0" width="100.0" x="1130.0" y="520.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="ORGANISATION_ACCOUNT_OPENING_REVIEW_DECISION_GATEWAY" id="BPMNShape_ORGANISATION_ACCOUNT_OPENING_REVIEW_DECISION_GATEWAY">
+        <omgdc:Bounds height="40.0" width="40.0" x="650.0" y="97.0"></omgdc:Bounds>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="124.0" x="644.0" y="62.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Gateway_0ltpd8c" id="BPMNShape_Gateway_0ltpd8c">
+        <omgdc:Bounds height="40.0" width="40.0" x="1580.0" y="340.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="ORGANISATION_ACCOUNT_OPENING_DECISION_GATEWAY" id="BPMNShape_ORGANISATION_ACCOUNT_OPENING_DECISION_GATEWAY">
+        <omgdc:Bounds height="40.0" width="40.0" x="220.0" y="97.0"></omgdc:Bounds>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="190.0" x="206.0" y="40.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="StartEvent_1" id="BPMNShape_StartEvent_1">
+        <omgdc:Bounds height="30.0" width="30.0" x="135.0" y="102.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Event_1k4fo65" id="BPMNShape_Event_1k4fo65">
+        <omgdc:Bounds height="28.0" width="28.0" x="1716.0" y="346.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="Flow_0ec4ozy" id="BPMNEdge_Flow_0ec4ozy" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
+        <omgdi:waypoint x="550.0" y="117.0"></omgdi:waypoint>
+        <omgdi:waypoint x="650.0" y="117.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_08rs9ca" id="BPMNEdge_Flow_08rs9ca" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="1230.0" y="117.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1300.0" y="117.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_0dp2sd2" id="BPMNEdge_Flow_0dp2sd2" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
+        <omgdi:waypoint x="1400.0" y="360.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1580.0" y="360.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_0jjp9gw" id="BPMNEdge_Flow_0jjp9gw" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="880.0" y="360.0"></omgdi:waypoint>
+        <omgdi:waypoint x="950.0" y="360.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_0selbzi" id="BPMNEdge_Flow_0selbzi" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="260.0" y="117.0"></omgdi:waypoint>
+        <omgdi:waypoint x="450.0" y="117.0"></omgdi:waypoint>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="16.0" x="350.0" y="99.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_1wwstkl" id="BPMNEdge_Flow_1wwstkl" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="1050.0" y="560.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1130.0" y="560.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_1n9axdy" id="BPMNEdge_Flow_1n9axdy" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="1050.0" y="117.00000000000001"></omgdi:waypoint>
+        <omgdi:waypoint x="1130.0" y="117.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_058sywv" id="BPMNEdge_Flow_058sywv" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
+        <omgdi:waypoint x="1400.0" y="560.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1600.0" y="560.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1600.0" y="380.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="ORGANISATION_ACCOUNT_OPENING_DECISION_ACCEPTED" id="BPMNEdge_ORGANISATION_ACCOUNT_OPENING_DECISION_ACCEPTED" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="690.0" y="117.0"></omgdi:waypoint>
+        <omgdi:waypoint x="780.0" y="117.0"></omgdi:waypoint>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="19.0" x="708.0" y="99.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="ORGANISATION_ACCOUNT_OPENING_DECISION_REJECTED" id="BPMNEdge_ORGANISATION_ACCOUNT_OPENING_DECISION_REJECTED" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="670.0" y="137.0"></omgdi:waypoint>
+        <omgdi:waypoint x="670.0" y="360.0"></omgdi:waypoint>
+        <omgdi:waypoint x="780.0" y="360.0"></omgdi:waypoint>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="16.0" x="642.0" y="248.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_0paf0cn" id="BPMNEdge_Flow_0paf0cn" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="14.0" flowable:targetDockerY="14.0">
+        <omgdi:waypoint x="1620.0" y="360.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1716.0" y="360.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_0qyhi48" id="BPMNEdge_Flow_0qyhi48" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="880.0" y="117.0"></omgdi:waypoint>
+        <omgdi:waypoint x="950.0" y="117.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_1fffhsr" id="BPMNEdge_Flow_1fffhsr" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="1050.0" y="360.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1130.0" y="360.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_03u35c3" id="BPMNEdge_Flow_03u35c3" flowable:sourceDockerX="20.0" flowable:sourceDockerY="20.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="240.0" y="137.0"></omgdi:waypoint>
+        <omgdi:waypoint x="240.0" y="560.0"></omgdi:waypoint>
+        <omgdi:waypoint x="780.0" y="560.0"></omgdi:waypoint>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="19.0" x="211.0" y="353.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_1pz2wxy" id="BPMNEdge_Flow_1pz2wxy" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="1230.0" y="360.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1300.0" y="360.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_1y96owx" id="BPMNEdge_Flow_1y96owx" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="1230.0" y="560.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1300.0" y="560.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_19pxnul" id="BPMNEdge_Flow_19pxnul" flowable:sourceDockerX="15.0" flowable:sourceDockerY="15.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
+        <omgdi:waypoint x="165.0" y="117.0"></omgdi:waypoint>
+        <omgdi:waypoint x="220.0" y="117.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_101vt1f" id="BPMNEdge_Flow_101vt1f" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="20.0" flowable:targetDockerY="20.0">
+        <omgdi:waypoint x="1400.0" y="117.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1600.0" y="117.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1600.0" y="340.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_02wq9f3" id="BPMNEdge_Flow_02wq9f3" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="880.0" y="560.0"></omgdi:waypoint>
+        <omgdi:waypoint x="950.0" y="560.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

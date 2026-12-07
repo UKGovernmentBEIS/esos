@@ -66,4 +66,17 @@ export const mockCreateOrganisationAccountStore = {
     const updatedState = { ...mockCreateOrganisationAccountStore.state, selectedAccount };
     mockCreateOrganisationAccountStore._state.next(updatedState);
   }),
+
+  setQualificationStatus: jest.fn((qualificationStatus) => {
+    const updatedState = { ...mockCreateOrganisationAccountStore.state, qualificationStatus };
+    mockCreateOrganisationAccountStore._state.next(updatedState);
+  }),
+
+  upsertQualificationStatusEntry: jest.fn((phase, patch) => {
+    const qualificationStatus = mockCreateOrganisationAccountStore.state.qualificationStatus.map((entry) =>
+      entry.phase === phase ? { ...entry, ...patch } : entry,
+    );
+    const updatedState = { ...mockCreateOrganisationAccountStore.state, qualificationStatus };
+    mockCreateOrganisationAccountStore._state.next(updatedState);
+  }),
 };

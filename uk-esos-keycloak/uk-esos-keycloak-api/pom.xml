@@ -13,7 +13,7 @@
 
     <properties>
         <jax-rs-version>2.0.1.Final</jax-rs-version>
-        <keycloak-version>26.1.0</keycloak-version>
+        <keycloak-version>26.8.2</keycloak-version>
         <lombok.version>1.18.32</lombok.version>
     </properties>
 

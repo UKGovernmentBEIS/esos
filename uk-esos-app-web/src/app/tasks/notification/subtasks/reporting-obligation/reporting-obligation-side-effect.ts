@@ -79,70 +79,96 @@ export class ReportingObligationSideEffect extends SideEffect {
       ].includes(category)
     ) {
       const cdr = payload.noc.reportingObligation?.reportingObligationDetails?.complianceRouteDistribution;
+      const isCompleted = payload.nocSectionsCompleted.alternativeComplianceRoutes === TaskItemStatus.COMPLETED;
 
-      if (cdr?.iso50001Pct === 0) {
-        delete payload.noc.alternativeComplianceRoutes?.assets?.iso50001;
-        delete payload.noc.alternativeComplianceRoutes?.iso50001CertificateDetails;
-      }
-
-      if (
-        cdr?.iso50001Pct > 0 &&
-        (!payload.noc.alternativeComplianceRoutes?.assets?.iso50001 ||
-          !payload.noc.alternativeComplianceRoutes?.iso50001CertificateDetails) &&
-        payload.nocSectionsCompleted.alternativeComplianceRoutes === TaskItemStatus.COMPLETED
-      ) {
-        changeStatusToInProgress = true;
-      }
-
-      if (cdr?.greenDealAssessmentPct === 0) {
-        delete payload.noc.alternativeComplianceRoutes?.assets?.gda;
-        delete payload.noc.alternativeComplianceRoutes?.gdaCertificatesDetails;
-      }
-
-      if (
-        cdr?.greenDealAssessmentPct > 0 &&
-        (!payload.noc.alternativeComplianceRoutes?.assets?.gda ||
-          !payload.noc.alternativeComplianceRoutes?.gdaCertificatesDetails) &&
-        payload.nocSectionsCompleted.alternativeComplianceRoutes === TaskItemStatus.COMPLETED
-      ) {
-        changeStatusToInProgress = true;
-      }
-
-      if (cdr?.displayEnergyCertificatePct === 0) {
-        delete payload.noc.alternativeComplianceRoutes?.assets?.dec;
-        delete payload.noc.alternativeComplianceRoutes?.decCertificatesDetails;
-      }
-
-      if (
-        cdr?.displayEnergyCertificatePct > 0 &&
-        (!payload.noc.alternativeComplianceRoutes?.assets?.dec ||
-          !payload.noc.alternativeComplianceRoutes?.decCertificatesDetails) &&
-        payload.nocSectionsCompleted.alternativeComplianceRoutes === TaskItemStatus.COMPLETED
-      ) {
-        changeStatusToInProgress = true;
-      }
+      changeStatusToInProgress = this.processCertificateDistribution(payload, cdr, isCompleted);
     }
 
     if (category === 'ISO_50001_COVERING_ENERGY_USAGE') {
-      delete payload.noc.alternativeComplianceRoutes?.energyConsumptionReduction;
-      delete payload.noc.alternativeComplianceRoutes?.energyConsumptionReductionCategories;
-      delete payload.noc.alternativeComplianceRoutes?.gdaCertificatesDetails;
-      delete payload.noc.alternativeComplianceRoutes?.assets?.gda;
-      delete payload.noc.alternativeComplianceRoutes?.decCertificatesDetails;
-      delete payload.noc.alternativeComplianceRoutes?.assets?.dec;
-
-      if (
-        (!payload.noc.alternativeComplianceRoutes?.iso50001CertificateDetails ||
-          !payload.noc.alternativeComplianceRoutes?.assets?.iso50001) &&
-        payload.nocSectionsCompleted.alternativeComplianceRoutes === TaskItemStatus.COMPLETED
-      ) {
-        changeStatusToInProgress = true;
-      }
+      changeStatusToInProgress = this.handleIso50001Category(payload);
     }
 
     if (changeStatusToInProgress) {
       payload.nocSectionsCompleted.alternativeComplianceRoutes = TaskItemStatus.IN_PROGRESS;
     }
+  }
+
+  private processCertificateDistribution(payload: NotificationTaskPayload, cdr: any, isCompleted: boolean): boolean {
+    let changeStatusToInProgress = false;
+
+    if (this.shouldDeleteCertificate(cdr?.iso50001Pct)) {
+      delete payload.noc.alternativeComplianceRoutes?.assets?.iso50001;
+      delete payload.noc.alternativeComplianceRoutes?.iso50001CertificateDetails;
+    }
+
+    if (
+      cdr?.iso50001Pct > 0 &&
+      (!payload.noc.alternativeComplianceRoutes?.assets?.iso50001 ||
+        !payload.noc.alternativeComplianceRoutes?.iso50001CertificateDetails) &&
+      isCompleted
+    ) {
+      changeStatusToInProgress = true;
+    }
+
+    if (
+      this.shouldDeleteCertificate(cdr?.greenDealAssessmentPct)
+    ) {
+      delete payload.noc.alternativeComplianceRoutes?.assets?.gda;
+      delete payload.noc.alternativeComplianceRoutes?.gdaCertificatesDetails;
+    }
+
+    if (
+      cdr?.greenDealAssessmentPct > 0 &&
+      (!payload.noc.alternativeComplianceRoutes?.assets?.gda ||
+        !payload.noc.alternativeComplianceRoutes?.gdaCertificatesDetails) &&
+      isCompleted
+    ) {
+      changeStatusToInProgress = true;
+    }
+
+    if (
+      this.shouldDeleteCertificate(
+        cdr?.displayEnergyCertificatePct
+      )
+    ) {
+      delete payload.noc.alternativeComplianceRoutes?.assets?.dec;
+      delete payload.noc.alternativeComplianceRoutes?.decCertificatesDetails;
+    }
+
+    if (
+      cdr?.displayEnergyCertificatePct > 0 &&
+      (!payload.noc.alternativeComplianceRoutes?.assets?.dec ||
+        !payload.noc.alternativeComplianceRoutes?.decCertificatesDetails) &&
+      isCompleted
+    ) {
+      changeStatusToInProgress = true;
+    }
+
+    return changeStatusToInProgress;
+  }
+
+  private shouldDeleteCertificate(pct: number): boolean {
+    return pct === 0;
+  }
+
+  private handleIso50001Category(payload: NotificationTaskPayload): boolean {
+    delete payload.noc.alternativeComplianceRoutes?.energyConsumptionReduction;
+    delete payload.noc.alternativeComplianceRoutes?.energyConsumptionReductionCategories;
+    delete payload.noc.alternativeComplianceRoutes?.gdaCertificatesDetails;
+    delete payload.noc.alternativeComplianceRoutes?.assets?.gda;
+    delete payload.noc.alternativeComplianceRoutes?.decCertificatesDetails;
+    delete payload.noc.alternativeComplianceRoutes?.assets?.dec;
+
+    const isCompleted = payload.nocSectionsCompleted.alternativeComplianceRoutes === TaskItemStatus.COMPLETED;
+    if (
+      (!payload.noc.alternativeComplianceRoutes?.iso50001CertificateDetails ||
+        !payload.noc.alternativeComplianceRoutes?.assets?.iso50001) &&
+      isCompleted
+    ) {
+      return true;
+    }
+
+    return false;
   }
 
   private handleConfirmations(payload: NotificationTaskPayload, category: ReportingObligationCategory) {

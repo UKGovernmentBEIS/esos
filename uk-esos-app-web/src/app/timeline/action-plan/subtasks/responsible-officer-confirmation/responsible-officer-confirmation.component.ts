@@ -8,7 +8,6 @@ import { actionPlanApplicationTimelineQuery } from '@timeline/action-plan/+state
 
 @Component({
   selector: 'esos-timeline-responsible-officer-confirmation',
-  standalone: true,
   imports: [PageHeadingComponent, ActionPlanResponsibleOfficerConfirmationComponent],
   templateUrl: './responsible-officer-confirmation.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

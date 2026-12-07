@@ -24,8 +24,8 @@ import { SummaryItem } from './summary-list.interface';
   @angular-eslint/component-selector
  */
 @Component({
-  selector: 'dl[govuk-summary-list]',
   standalone: true,
+  selector: 'dl[govuk-summary-list]',
   imports: [
     SummaryListRowKeyDirective,
     SummaryListRowDirective,

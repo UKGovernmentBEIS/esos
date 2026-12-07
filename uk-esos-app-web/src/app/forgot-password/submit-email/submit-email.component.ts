@@ -9,6 +9,7 @@ import { ForgotPasswordService } from 'esos-api';
 @Component({
   selector: 'esos-submit-email',
   templateUrl: './submit-email.component.html',
+  standalone: false,
 })
 export class SubmitEmailComponent {
   isSummaryDisplayed: boolean;
@@ -25,7 +26,10 @@ export class SubmitEmailComponent {
     ],
   });
 
-  constructor(private readonly forgotPasswordService: ForgotPasswordService, private readonly fb: UntypedFormBuilder) {}
+  constructor(
+    private readonly forgotPasswordService: ForgotPasswordService,
+    private readonly fb: UntypedFormBuilder,
+  ) {}
 
   onSubmit(): void {
     if (this.form.valid) {

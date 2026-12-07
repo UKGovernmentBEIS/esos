@@ -32,7 +32,6 @@ interface ViewModel {
 
 @Component({
   selector: 'esos-summary',
-  standalone: true,
   imports: [
     PageHeadingComponent,
     PendingButtonDirective,

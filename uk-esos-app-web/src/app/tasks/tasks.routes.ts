@@ -13,6 +13,8 @@ import { ACCOUNT_CLOSURE_TASK_PATH } from './account-closure/account-closure-ste
 import { PU1_ROUTE_PATH } from './progress-update-1/progress-update-1-task-content';
 import { PU2_ROUTE_PATH } from './progress-update-2/progress-update-2-task-content';
 import { tasksContent } from './tasks-content';
+import { UPDATE_ORGANISATION_ACCOUNT_ROUTE_PATH } from './update-organisation-account/update-organisation-account-task-content';
+import { UPDATE_ORGANISATION_ACCOUNT_REVIEW_ROUTE_PATH } from './update-organisation-account-review/update-organisation-account-review-task-content';
 
 const taskTypeToReturnText = (type: RequestTaskDTO['type']): string => {
   return new TaskTypeToBreadcrumbPipe().transform(type as any) ?? 'Dashboard';
@@ -70,6 +72,20 @@ export const TASKS_ROUTES: Routes = [
       {
         path: PU2_ROUTE_PATH,
         loadChildren: () => import('./progress-update-2/progress-update-2.routes').then((r) => r.PU2_ROUTES),
+      },
+      {
+        path: UPDATE_ORGANISATION_ACCOUNT_ROUTE_PATH,
+        loadChildren: () =>
+          import('./update-organisation-account/update-organisation-account.routes').then(
+            (r) => r.UPDATE_ORGANISATION_ACCOUNT_ROUTES,
+          ),
+      },
+      {
+        path: UPDATE_ORGANISATION_ACCOUNT_REVIEW_ROUTE_PATH,
+        loadChildren: () =>
+          import('./update-organisation-account-review/update-organisation-account-review.routes').then(
+            (r) => r.UPDATE_ORGANISATION_ACCOUNT_REVIEW_ROUTES,
+          ),
       },
     ],
   },

@@ -12,8 +12,8 @@ import { FormService } from '../form';
   @typescript-eslint/no-empty-function
 */
 @Component({
-  selector: 'div[govukFileUpload],govuk-file-upload',
   standalone: true,
+  selector: 'div[govukFileUpload],govuk-file-upload',
   imports: [ErrorMessageComponent, NgIf],
   templateUrl: './file-upload.component.html',
 })
@@ -36,7 +36,10 @@ export class FileUploadComponent implements ControlValueAccessor {
   isLabelHidden = true;
   currentLabel = 'Legend';
 
-  constructor(@Self() @Optional() public ngControl: NgControl, private formService: FormService) {
+  constructor(
+    @Self() @Optional() public ngControl: NgControl,
+    private formService: FormService,
+  ) {
     ngControl.valueAccessor = this;
   }
 

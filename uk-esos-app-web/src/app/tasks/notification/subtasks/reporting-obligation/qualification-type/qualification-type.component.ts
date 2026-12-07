@@ -8,7 +8,7 @@ import { WizardStepComponent } from '@shared/wizard/wizard-step.component';
 import { TASK_FORM } from '@tasks/task-form.token';
 import produce from 'immer';
 
-import { RadioComponent, RadioOptionComponent, TextInputComponent } from 'govuk-components';
+import { RadioComponent, RadioOptionComponent } from 'govuk-components';
 
 import { NotificationTaskPayload } from '../../../notification.types';
 import {
@@ -20,8 +20,7 @@ import { QualificationTypeFormModel, qualificationTypeFormProvider } from './qua
 
 @Component({
   selector: 'esos-qualification-type',
-  standalone: true,
-  imports: [ReactiveFormsModule, TextInputComponent, WizardStepComponent, RadioOptionComponent, RadioComponent],
+  imports: [ReactiveFormsModule, WizardStepComponent, RadioOptionComponent, RadioComponent],
   templateUrl: './qualification-type.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [qualificationTypeFormProvider],

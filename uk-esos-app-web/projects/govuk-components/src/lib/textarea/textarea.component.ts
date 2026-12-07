@@ -16,8 +16,8 @@ import { LabelSizeType } from './label-size.type';
   @angular-eslint/component-selector
 */
 @Component({
-  selector: 'div[govuk-textarea]',
   standalone: true,
+  selector: 'div[govuk-textarea]',
   imports: [NgIf, ReactiveFormsModule, ErrorMessageComponent],
   templateUrl: './textarea.component.html',
 })

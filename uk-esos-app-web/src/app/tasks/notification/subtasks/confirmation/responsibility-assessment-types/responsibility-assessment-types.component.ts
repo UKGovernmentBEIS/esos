@@ -15,7 +15,6 @@ import { ResponsibilityAssessmentTypesFormProvider } from './responsibility-asse
 @Component({
   selector: 'esos-responsibility-assessment-types',
   templateUrl: './responsibility-assessment-types.component.html',
-  standalone: true,
   imports: [SharedModule, WizardStepComponent],
   providers: [ResponsibilityAssessmentTypesFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -9,7 +9,6 @@ import { LinkDirective } from 'govuk-components';
 
 @Component({
   selector: 'esos-account-related-actions',
-  standalone: true,
   imports: [RouterLink, LinkDirective, NgForOf, RelatedContentComponent],
   template: `
     <esos-related-content header="Related actions">

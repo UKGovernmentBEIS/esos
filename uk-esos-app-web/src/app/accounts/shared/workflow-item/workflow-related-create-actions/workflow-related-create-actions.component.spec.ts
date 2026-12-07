@@ -22,6 +22,7 @@ describe('WorkflowRelatedCreateActionsComponent', () => {
   const requestItemsService = mockClass(RequestItemsService);
 
   @Component({
+    standalone: false,
     template: `
       <esos-workflow-related-create-actions
         [accountId$]="accountId$"

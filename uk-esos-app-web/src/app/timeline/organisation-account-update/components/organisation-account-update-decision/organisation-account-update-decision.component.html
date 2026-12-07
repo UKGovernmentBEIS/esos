@@ -1,0 +1,7 @@
+@if (decision(); as decisionDetails) {
+  <esos-organisation-account-update-decision-details [details]="decisionDetails" />
+}
+
+@if (updatedDetails(); as organisation) {
+  <esos-organisation-account-summary [organisation]="organisation" [isEditable]="false" [canChangeCA]="false" />
+}

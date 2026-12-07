@@ -1,11 +1,10 @@
-import { NgForOf, NgIf } from '@angular/common';
+import { NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Inject, signal, ViewChild, WritableSignal } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 
 import { TaskService } from '@common/forms/services/task.service';
 import { CsvWizardStepComponent } from '@shared/csv-wizard-step/csv-wizard-step.component';
-import { WizardStepComponent } from '@shared/wizard/wizard-step.component';
 import { NotificationTaskPayload } from '@tasks/notification/notification.types';
 import {
   ORGANISATION_STRUCTURE_SUB_TASK,
@@ -33,17 +32,7 @@ import {
 
 @Component({
   selector: 'esos-upload-csv',
-  standalone: true,
-  imports: [
-    ReactiveFormsModule,
-    WizardStepComponent,
-    CsvWizardStepComponent,
-    ButtonDirective,
-    NgIf,
-    LinkDirective,
-    DetailsComponent,
-    NgForOf,
-  ],
+  imports: [ReactiveFormsModule, CsvWizardStepComponent, ButtonDirective, NgIf, LinkDirective, DetailsComponent],
   templateUrl: './upload-csv.component.html',
   providers: [uploadCsvFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,

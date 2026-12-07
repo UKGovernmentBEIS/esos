@@ -14,7 +14,6 @@ interface ViewModel {
 
 @Component({
   selector: 'esos-timeline-assessment-personnel',
-  standalone: true,
   imports: [PageHeadingComponent, NgIf, PersonnelListTemplateComponent],
   templateUrl: './assessment-personnel.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

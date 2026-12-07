@@ -13,7 +13,6 @@ import uk.gov.esos.api.workflow.request.core.domain.RequestAction;
 import uk.gov.esos.api.workflow.request.core.domain.RequestActionPayload;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestActionType;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestStatus;
-import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestType;
 import uk.gov.esos.api.workflow.request.core.repository.RequestRepository;
 import uk.gov.esos.api.workflow.request.flow.common.service.RequestActionUserInfoResolver;
 

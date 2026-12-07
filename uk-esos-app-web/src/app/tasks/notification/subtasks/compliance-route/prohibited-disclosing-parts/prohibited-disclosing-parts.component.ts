@@ -14,7 +14,6 @@ import { prohibitedDisclosingPartsFormProvider } from './prohibited-disclosing-p
 
 @Component({
   selector: 'esos-prohibited-disclosing-parts',
-  standalone: true,
   imports: [SharedModule, WizardStepComponent],
   templateUrl: './prohibited-disclosing-parts.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -11,6 +11,7 @@ import { DocumentTemplateDTO, DocumentTemplatesService } from 'esos-api';
 import { DOCUMENT_TEMPLATE_FORM, DocumentTemplateFormProvider } from './document-template-form.provider';
 
 @Component({
+  standalone: false,
   selector: 'esos-document-template',
   templateUrl: './document-template.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

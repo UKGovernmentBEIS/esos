@@ -15,7 +15,6 @@ import { ReviewAssessmentDateFormProvider } from './review-assessment-date-form.
 @Component({
   selector: 'esos-review-assessment-date',
   templateUrl: './review-assessment-date.component.html',
-  standalone: true,
   imports: [SharedModule, WizardStepComponent],
   providers: [ReviewAssessmentDateFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,

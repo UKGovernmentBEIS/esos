@@ -13,7 +13,6 @@ import { RequestNoteDto, RequestNotesService } from 'esos-api';
   selector: 'esos-request-notes',
   templateUrl: './request-notes.component.html',
   styleUrls: ['./request-notes.component.scss'],
-  standalone: true,
   imports: [GovukDatePipe, MoreLessComponent, RouterLink, SharedModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -28,7 +27,10 @@ export class RequestNotesComponent {
     switchMap(([requestId, page]) => this.requestNotesService.getNotesByRequestId(requestId, page - 1, this.pageSize)),
   );
 
-  constructor(private readonly requestNotesService: RequestNotesService, private readonly route: ActivatedRoute) {}
+  constructor(
+    private readonly requestNotesService: RequestNotesService,
+    private readonly route: ActivatedRoute,
+  ) {}
 
   getDownloadUrlFiles(note: RequestNoteDto): { downloadUrl: string; fileName: string }[] {
     const files = note.payload.files || {};

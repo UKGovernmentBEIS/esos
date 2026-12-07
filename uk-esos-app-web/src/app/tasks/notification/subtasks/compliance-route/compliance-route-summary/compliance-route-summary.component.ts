@@ -1,6 +1,6 @@
 import { NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, Signal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 
 import { TaskService } from '@common/forms/services/task.service';
 import { requestTaskQuery, RequestTaskStore } from '@common/request-task/+state';
@@ -16,8 +16,7 @@ import { COMPLIANCE_ROUTE_SUB_TASK, CurrentStep, WizardStep } from '../complianc
 
 @Component({
   selector: 'esos-compliance-route-summary',
-  standalone: true,
-  imports: [GovukComponentsModule, NgIf, ComplianceRouteSummaryPageComponent, RouterLink, PageHeadingComponent],
+  imports: [GovukComponentsModule, NgIf, ComplianceRouteSummaryPageComponent, PageHeadingComponent],
   templateUrl: './compliance-route-summary.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

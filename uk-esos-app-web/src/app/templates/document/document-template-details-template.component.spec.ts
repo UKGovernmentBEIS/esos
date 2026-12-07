@@ -16,6 +16,7 @@ describe('DocumentTemplateDetailsTemplateComponent', () => {
   let page: Page;
 
   @Component({
+    standalone: false,
     template: `<esos-document-template-details-template
       [documentTemplate]="documentTemplate"
     ></esos-document-template-details-template>`,

@@ -9,5 +9,6 @@ describe('PhasesPipe', () => {
 
   it('should properly transform phases', () => {
     expect(pipe.transform('PHASE_3')).toEqual('Phase 3');
+    expect(pipe.transform('PHASE_4')).toEqual('Phase 4');
   });
 });

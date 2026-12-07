@@ -17,6 +17,7 @@ import uk.gov.esos.api.authorization.core.domain.Role;
 import uk.gov.esos.api.authorization.core.domain.RolePermission;
 import uk.gov.esos.api.authorization.core.repository.RoleRepository;
 import uk.gov.esos.api.common.domain.enumeration.RoleType;
+import uk.gov.esos.api.workflow.WorkflowEngineType;
 import uk.gov.esos.api.workflow.request.core.domain.Request;
 import uk.gov.esos.api.workflow.request.core.domain.RequestAction;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestActionType;
@@ -84,6 +85,7 @@ class LazyInitializationIT extends AbstractContainerBaseTest {
 
         Request request = Request.builder()
             .id("1")
+            .engine(WorkflowEngineType.CAMUNDA)
             .type(RequestType.ORGANISATION_ACCOUNT_OPENING)
             .status(RequestStatus.IN_PROGRESS)
             .creationDate(LocalDateTime.now())

@@ -8,7 +8,7 @@ import uk.gov.esos.api.mireport.common.progressupdate2submitteddata.ProgressUpda
 import uk.gov.esos.api.mireport.common.progressupdate2submitteddata.ProgressUpdate2SearchResults;
 import uk.gov.esos.api.mireport.common.domain.dto.ReportingSearchCriteria;
 import uk.gov.esos.api.mireport.organisation.OrganisationMiReportGeneratorHandler;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 
 @Service
 public class ProgressUpdate2ReportGeneratorHandler extends ProgressUpdate2ReportGenerator implements OrganisationMiReportGeneratorHandler<EmptyMiReportParams> {

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { TaskService } from '@common/forms/services/task.service';
@@ -22,7 +22,6 @@ import {
 
 @Component({
   selector: 'esos-pu-group-change-summary',
-  standalone: true,
   imports: [
     PageHeadingComponent,
     PendingButtonDirective,
@@ -33,7 +32,7 @@ import {
   templateUrl: './summary.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SummaryComponent {
+export class SummaryComponent implements OnInit {
   readonly puCommonQuery = inject(PROGRESS_UPDATE_COMMON_QUERY);
   readonly isEditable = this.store.select(requestTaskQuery.selectIsEditable)();
   readonly data = this.store.select(this.puCommonQuery.selectGroupChange)();
@@ -47,7 +46,9 @@ export class SummaryComponent {
     private readonly store: RequestTaskStore,
     private readonly activatedRoute: ActivatedRoute,
     private readonly router: Router,
-  ) {
+  ) {}
+
+  ngOnInit(): void {
     if (this.activatedRoute.snapshot.queryParams?.['change'] === 'true') {
       this.router.navigate([], { queryParams: { change: null }, queryParamsHandling: 'merge', replaceUrl: true });
     }

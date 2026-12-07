@@ -15,7 +15,6 @@ import { NoEnergyResponsibilityAssessmentTypesFormProvider } from './no-energy-r
 @Component({
   selector: 'esos-no-energy-responsibility-assessment-types',
   templateUrl: './no-energy-responsibility-assessment-types.component.html',
-  standalone: true,
   imports: [SharedModule, WizardStepComponent],
   providers: [NoEnergyResponsibilityAssessmentTypesFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,

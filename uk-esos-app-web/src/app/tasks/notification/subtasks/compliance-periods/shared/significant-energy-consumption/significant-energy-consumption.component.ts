@@ -24,8 +24,6 @@ import { significantEnergyConsumptionFormProvider } from '@tasks/notification/su
 import { TASK_FORM } from '@tasks/task-form.token';
 import produce from 'immer';
 
-import { DetailsComponent, RadioComponent, RadioOptionComponent } from 'govuk-components';
-
 import { EnergyConsumption, SignificantEnergyConsumption } from 'esos-api';
 
 import { notificationQuery } from '../../../../+state/notification.selectors';
@@ -34,18 +32,8 @@ import { COMPLIANCE_PERIOD_SUB_TASK, CompliancePeriod, CompliancePeriodSubtask }
 @Component({
   selector: 'esos-significant-energy-consumption',
   templateUrl: './significant-energy-consumption.component.html',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    ReactiveFormsModule,
-    RadioOptionComponent,
-    WizardStepComponent,
-    RadioComponent,
-    EnergyConsumptionInputComponent,
-    DetailsComponent,
-    NgIf,
-    NoDataEnteredPipe,
-  ],
+  imports: [ReactiveFormsModule, WizardStepComponent, EnergyConsumptionInputComponent, NgIf, NoDataEnteredPipe],
   providers: [significantEnergyConsumptionFormProvider],
 })
 export class SignificantEnergyConsumptionComponent implements OnInit {

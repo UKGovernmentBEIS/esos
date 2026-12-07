@@ -2,9 +2,12 @@ package uk.gov.esos.api.workflow.request.core.repository;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.RandomStringUtils;
 import org.junit.jupiter.api.Test;
@@ -18,8 +21,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import jakarta.persistence.EntityManager;
 import uk.gov.esos.api.AbstractContainerBaseTest;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.common.domain.dto.PagingRequest;
 import uk.gov.esos.api.competentauthority.CompetentAuthorityEnum;
+import uk.gov.esos.api.workflow.WorkflowEngineType;
 import uk.gov.esos.api.workflow.request.core.domain.Request;
 import uk.gov.esos.api.workflow.request.core.domain.RequestMetadata;
 import uk.gov.esos.api.workflow.request.core.domain.dto.RequestDetailsDTO;
@@ -28,6 +33,7 @@ import uk.gov.esos.api.workflow.request.core.domain.dto.RequestSearchCriteria;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestHistoryCategory;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestStatus;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestType;
+import uk.gov.esos.api.workflow.request.flow.common.domain.ReportingRequestMetadata;
 
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 @Testcontainers
@@ -64,6 +70,80 @@ class RequestDetailsRepositoryIT extends AbstractContainerBaseTest {
         assertThat(results).isNotNull();
         assertThat(results.getTotal()).isEqualTo(1L);
         assertThat(results.getRequestDetails()).isEqualTo(List.of(expectedWorkflowResult1));
+    }
+    
+    @Test
+    void findReportingRequestDetailsBySearchCriteria() {
+        Long accountId = 1L;
+
+        // Existing request for a qualified phase.
+        Request existingP3Request = createRequest(
+                accountId,
+                RequestType.ACTION_PLAN_P3,
+                RequestStatus.COMPLETED,
+                CompetentAuthorityEnum.ENGLAND);
+
+        // Existing request for an unqualified phase should still be returned.
+        Request existingP4Request = createRequest(
+                accountId,
+                RequestType.ACTION_PLAN_P4,
+                RequestStatus.IN_PROGRESS,
+                CompetentAuthorityEnum.ENGLAND);
+
+        // Request belonging to another account should not be included.
+        createRequest(
+                2L,
+                RequestType.NOTIFICATION_OF_COMPLIANCE_P3,
+                RequestStatus.COMPLETED,
+                CompetentAuthorityEnum.ENGLAND);
+
+        flushAndClear();
+
+        Set<Phase> qualifiedPhases = Set.of(Phase.PHASE_3);
+
+        RequestDetailsSearchResults results =
+                repo.findReportingRequestDetailsBySearchCriteria(
+                        accountId,
+                        CompetentAuthorityEnum.ENGLAND,
+                        qualifiedPhases);
+
+        List<RequestType> expectedTypes = Arrays.stream(RequestType.values())
+                .filter(type -> type.getCategory() == RequestHistoryCategory.REPORTING)
+                .filter(type -> type.getPhase() == Phase.PHASE_3
+                        || type == RequestType.ACTION_PLAN_P4)
+                .collect(Collectors.toList());
+
+        Collections.reverse(expectedTypes);
+
+        assertThat(results).isNotNull();
+        assertThat(results.getTotal()).isEqualTo(expectedTypes.size());
+        assertThat(results.getRequestDetails())
+                .extracting(RequestDetailsDTO::getRequestType)
+                .containsExactlyElementsOf(expectedTypes);
+
+        for (RequestDetailsDTO actual : results.getRequestDetails()) {
+            RequestType type = actual.getRequestType();
+
+            if (type == RequestType.ACTION_PLAN_P3) {
+                assertThat(actual.getId()).isEqualTo(existingP3Request.getId());
+                assertThat(actual.getRequestStatus()).isEqualTo(RequestStatus.COMPLETED);
+            } else if (type == RequestType.ACTION_PLAN_P4) {
+                assertThat(actual.getId()).isEqualTo(existingP4Request.getId());
+                assertThat(actual.getRequestStatus()).isEqualTo(RequestStatus.IN_PROGRESS);
+            } else {
+                // Missing request for a qualified phase.
+                assertThat(type.getPhase()).isEqualTo(Phase.PHASE_3);
+                assertThat(actual.getId()).isNull();
+                assertThat(actual.getRequestStatus()).isEqualTo(RequestStatus.NOT_STARTED);
+                assertThat(actual.getCreationDate()).isNull();
+
+                assertThat(actual.getRequestMetadata())
+                        .isInstanceOf(ReportingRequestMetadata.class);
+
+                assertThat(((ReportingRequestMetadata) actual.getRequestMetadata()).getPhase())
+                        .isEqualTo(type.getPhase());
+            }
+        }
     }
 
     @Test
@@ -129,6 +209,7 @@ class RequestDetailsRepositoryIT extends AbstractContainerBaseTest {
         Request request =
             Request.builder()
                     .id(RandomStringUtils.random(5))
+                    .engine(WorkflowEngineType.CAMUNDA)
                     .competentAuthority(ca)
                     .type(type)
                     .status(status)

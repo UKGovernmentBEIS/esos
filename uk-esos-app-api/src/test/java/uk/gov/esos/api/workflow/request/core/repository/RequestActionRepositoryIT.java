@@ -15,6 +15,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.annotation.DirtiesContext;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import uk.gov.esos.api.AbstractContainerBaseTest;
+import uk.gov.esos.api.workflow.WorkflowEngineType;
 import uk.gov.esos.api.workflow.request.core.domain.Request;
 import uk.gov.esos.api.workflow.request.core.domain.RequestAction;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestActionType;
@@ -35,6 +36,7 @@ class RequestActionRepositoryIT extends AbstractContainerBaseTest {
     void findAllByRequestId() {
         Request request1 = Request.builder()
             .id("1")
+            .engine(WorkflowEngineType.CAMUNDA)
             .type(ORGANISATION_ACCOUNT_OPENING)
             .status(IN_PROGRESS)
             .creationDate(LocalDateTime.now())
@@ -53,6 +55,7 @@ class RequestActionRepositoryIT extends AbstractContainerBaseTest {
 
         Request request2 = Request.builder()
             .id("2")
+            .engine(WorkflowEngineType.CAMUNDA)
             .type(ORGANISATION_ACCOUNT_OPENING)
             .status(IN_PROGRESS)
             .creationDate(LocalDateTime.now())

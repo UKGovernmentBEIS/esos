@@ -13,8 +13,7 @@
     [attr.name]="identifier"
     [formControl]="control"
     [id]="identifier"
-    [ngClass]="widthClass"
-    class="govuk-select"
+    [class]="'govuk-select ' + widthClass"
     govukFormError
   >
     <ng-content></ng-content>

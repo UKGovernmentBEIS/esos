@@ -16,7 +16,6 @@ import produce from 'immer';
 
 @Component({
   selector: 'esos-highest-parent',
-  standalone: true,
   imports: [SharedModule, WizardStepComponent],
   templateUrl: './highest-parent.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

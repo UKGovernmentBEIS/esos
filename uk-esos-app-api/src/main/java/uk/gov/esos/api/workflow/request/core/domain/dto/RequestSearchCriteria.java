@@ -25,6 +25,10 @@ import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestType;
 @Builder
 @SpELExpression(expression = "{#competentAuthority != null || #accountId != null}",
 	message = "requestsearchcriteria.notvalid")
+@SpELExpression(
+		expression = "{#category != 'REPORTING' || (#accountId != null && #requestTypes.isEmpty() && #requestStatuses.isEmpty())}",
+	    message = "requestsearchcriteria.notvalid"
+	)
 public class RequestSearchCriteria {
     
 	private CompetentAuthorityEnum competentAuthority;
@@ -44,6 +48,5 @@ public class RequestSearchCriteria {
     @NotNull
     @JsonUnwrapped
     private PagingRequest paging;
-    
     
 }

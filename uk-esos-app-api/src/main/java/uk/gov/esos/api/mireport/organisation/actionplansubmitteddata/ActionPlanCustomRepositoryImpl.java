@@ -13,6 +13,7 @@ import uk.gov.esos.api.mireport.common.actionplansubmitteddata.ActionPlanSearchR
 import uk.gov.esos.api.reporting.actionplan.common.domain.QActionPlanEntity;
 import uk.gov.esos.api.reporting.noc.common.domain.QNocEntity;
 import uk.gov.esos.api.workflow.request.core.domain.QRequest;
+import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestStatus;
 
 @Service
 public class ActionPlanCustomRepositoryImpl implements ActionPlanCustomRepository {
@@ -46,7 +47,8 @@ public class ActionPlanCustomRepositoryImpl implements ActionPlanCustomRepositor
                 .leftJoin(requestAliasForNoc).on(requestAliasForNoc.id.eq(nocEntity.id))
                 .innerJoin(requestAliasForAP).on(requestAliasForAP.id.eq(actionPlanEntity.id))
                 .where(actionPlanEntity.phase.eq(searchCriteria.getPhase())
-                        .and(account.accountType.eq(searchCriteria.getAccountType())))
+                        .and(account.accountType.eq(searchCriteria.getAccountType()))
+                        .and(requestAliasForAP.status.eq(RequestStatus.COMPLETED)))
                 .orderBy(actionPlanEntity.id.asc());
 
         return ActionPlanSearchResults.builder()

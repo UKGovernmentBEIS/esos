@@ -24,8 +24,8 @@ import { TabBaseDirective } from './tab/tab-base.directive';
 import { TabLazyDirective } from './tab/tab-lazy.directive';
 
 @Component({
-  selector: 'govuk-tabs',
   standalone: true,
+  selector: 'govuk-tabs',
   imports: [NgForOf, AsyncPipe, NgTemplateOutlet, RouterLink, NgIf],
   templateUrl: './tabs.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

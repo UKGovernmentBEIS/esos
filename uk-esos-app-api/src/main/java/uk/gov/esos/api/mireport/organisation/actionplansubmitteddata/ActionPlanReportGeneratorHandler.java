@@ -8,7 +8,7 @@ import uk.gov.esos.api.mireport.common.domain.dto.ReportingSearchCriteria;
 import uk.gov.esos.api.mireport.common.actionplansubmitteddata.ActionPlanSearchResults;
 import uk.gov.esos.api.mireport.common.domain.dto.EmptyMiReportParams;
 import uk.gov.esos.api.mireport.organisation.OrganisationMiReportGeneratorHandler;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 
 @Service
 public class ActionPlanReportGeneratorHandler extends ActionPlanReportGenerator

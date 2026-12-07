@@ -18,7 +18,6 @@ import { DateInputComponent, TextInputComponent } from 'govuk-components';
 
 @Component({
   selector: 'esos-iso-50001-certificate-details',
-  standalone: true,
   imports: [WizardStepComponent, TextInputComponent, ReactiveFormsModule, DateInputComponent],
   templateUrl: './iso-50001-certificate-details.component.html',
   providers: [iso50001CertificateDetailsFormProvider],

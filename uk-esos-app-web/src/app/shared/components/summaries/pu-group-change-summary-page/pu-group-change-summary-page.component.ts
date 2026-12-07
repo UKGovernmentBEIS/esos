@@ -10,7 +10,6 @@ import { GroupChange } from 'esos-api';
 
 @Component({
   selector: 'esos-pu-group-change-summary-page',
-  standalone: true,
   imports: [GovukComponentsModule, RouterLink],
   templateUrl: './pu-group-change-summary-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

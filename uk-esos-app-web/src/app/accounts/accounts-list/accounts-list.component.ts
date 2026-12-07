@@ -6,6 +6,7 @@ import { AccountSearchResult } from '@accounts/index';
   selector: 'esos-accounts-list',
   templateUrl: './accounts-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class AccountsListComponent {
   @Input() accounts: AccountSearchResult[];

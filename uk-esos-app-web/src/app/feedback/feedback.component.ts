@@ -18,7 +18,6 @@ type RateWithoutNotApplicable = Exclude<Rate, 'NOT_APPLICABLE_NOT_USED_YET'>;
 
 @Component({
   selector: 'esos-feedback',
-  standalone: true,
   templateUrl: './feedback.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DestroySubject],

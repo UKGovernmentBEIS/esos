@@ -1,10 +1,10 @@
-#!/bin/bash
+#!/bin/sh
 
 rm -f /etc/nginx/conf.d/default.conf
 
-if [[ $ORCHESTRATOR == 'ecs' ]]; then
-	sed -i '/listen/i \ \ \ \ resolver\ 169\.254\.169\.253\ valid\=10s\;' /etc/nginx/conf.d/esos.net.conf
-elif [[ $ORCHESTRATOR == 'swarm' ]]; then
+if [ "$ORCHESTRATOR" = "ecs" ]; then
+        sed -i '/listen/i \ \ \ \ resolver\ 169\.254\.169\.253\ valid\=10s\;' /etc/nginx/conf.d/esos.net.conf
+elif [ "$ORCHESTRATOR" = "swarm" ]; then
         sed -i '/listen/i \ \ \ \ resolver\ 127\.0\.0\.11\ valid\=10s\;' /etc/nginx/conf.d/esos.net.conf
 fi
 

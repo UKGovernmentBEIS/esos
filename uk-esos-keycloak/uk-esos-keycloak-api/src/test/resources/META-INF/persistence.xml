@@ -45,6 +45,15 @@
     <class>org.keycloak.models.jpa.entities.UserRequiredActionEntity</class>
     <class>org.keycloak.models.jpa.entities.UserRoleMappingEntity</class>
     <class>org.keycloak.models.jpa.entities.RealmLocalizationTextsEntity</class>
+    <class>org.keycloak.models.jpa.entities.OrganizationEntity</class>
+    <class>org.keycloak.models.jpa.entities.OrganizationDomainEntity</class>
+    <class>org.keycloak.models.jpa.entities.OrganizationIdentityProviderEntity</class>
+    <class>org.keycloak.models.jpa.entities.OrganizationInvitationEntity</class>
+    <class>org.keycloak.models.jpa.entities.CompositeRoleEntity</class>
+    <class>org.keycloak.models.jpa.entities.IssuedVerifiableCredentialEntity</class>
+    <class>org.keycloak.models.jpa.entities.OutboxEntryEntity</class>
+    <class>org.keycloak.models.jpa.entities.RevokedTokenEntity</class>
+    <class>org.keycloak.models.jpa.entities.UserVerifiableCredentialEntity</class>
     
     <!-- Custom entities -->
     <class>gov.uk.esos.keycloak.user.api.model.jpa.UserDetails</class>
@@ -56,6 +65,9 @@
       <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
       <property name="jakarta.persistence.jdbc.user" value="inmemory" />
       <property name="jakarta.persistence.jdbc.password" value="inmemory" />
+
+      <!-- Bean validation is not needed here and Keycloak 26.8 brings Hibernate Validator without an EL implementation -->
+      <property name="jakarta.persistence.validation.mode" value="none"/>
 
       <!-- Hibernate properties -->
       <property name="hibernate.hbm2ddl.auto" value="create" />

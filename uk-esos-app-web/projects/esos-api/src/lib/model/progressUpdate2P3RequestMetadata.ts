@@ -12,5 +12,5 @@
 import { RequestMetadata } from './requestMetadata';
 
 export interface ProgressUpdate2P3RequestMetadata extends RequestMetadata {
-  phase?: 'PHASE_3';
+  phase?: 'PHASE_3' | 'PHASE_4';
 }

@@ -9,7 +9,7 @@ import { WizardStepComponent } from '@shared/wizard/wizard-step.component';
 import { TASK_FORM } from '@tasks/task-form.token';
 import produce from 'immer';
 
-import { DetailsComponent, LabelDirective, LinkDirective, TextInputComponent } from 'govuk-components';
+import { DetailsComponent, LinkDirective, TextInputComponent } from 'govuk-components';
 
 import { NotificationTaskPayload } from '../../../notification.types';
 import {
@@ -24,15 +24,7 @@ import {
 
 @Component({
   selector: 'esos-compliance-route-distribution',
-  standalone: true,
-  imports: [
-    WizardStepComponent,
-    TextInputComponent,
-    ReactiveFormsModule,
-    DetailsComponent,
-    LabelDirective,
-    LinkDirective,
-  ],
+  imports: [WizardStepComponent, TextInputComponent, ReactiveFormsModule, DetailsComponent, LinkDirective],
   templateUrl: './compliance-route-distribution.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [complianceRouteDistributionFormProvider],

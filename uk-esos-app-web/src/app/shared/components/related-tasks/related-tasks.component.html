@@ -14,7 +14,7 @@
         }
       </div>
       <a
-        [routerLink]="item | itemLink: this.router.url.includes('workflows')"
+        [routerLink]="item | itemLink: router.url.includes('workflows')"
         [state]="{ isWorkflow: true }"
         class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0"
       >

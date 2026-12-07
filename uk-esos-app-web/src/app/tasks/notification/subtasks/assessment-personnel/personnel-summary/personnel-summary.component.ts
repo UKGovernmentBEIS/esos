@@ -36,7 +36,6 @@ interface ViewModel {
 @Component({
   selector: 'esos-personnel-summary',
   templateUrl: './personnel-summary.component.html',
-  standalone: true,
   imports: [
     GovukComponentsModule,
     RouterLink,

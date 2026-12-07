@@ -5,7 +5,6 @@ import { ActivatedRoute } from '@angular/router';
 
 import { TaskService } from '@common/forms/services/task.service';
 import { RequestTaskStore } from '@common/request-task/+state';
-import { EnergyConsumptionInputComponent } from '@shared/components/energy-consumption-input/energy-consumption-input.component';
 import { alternativeComplianceRoutesMap } from '@shared/subtask-list-maps/subtask-list-maps';
 import { WizardStepComponent } from '@shared/wizard/wizard-step.component';
 import { notificationQuery } from '@tasks/notification/+state/notification.selectors';
@@ -25,8 +24,7 @@ import { TextareaComponent } from 'govuk-components';
 
 @Component({
   selector: 'esos-assets',
-  standalone: true,
-  imports: [EnergyConsumptionInputComponent, WizardStepComponent, ReactiveFormsModule, TextareaComponent, NgIf],
+  imports: [WizardStepComponent, ReactiveFormsModule, TextareaComponent, NgIf],
   templateUrl: './assets.component.html',
   providers: [assetsFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,

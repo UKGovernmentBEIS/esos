@@ -1,6 +1,9 @@
 package uk.gov.esos.api.account.organisation.domain;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -19,6 +22,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
@@ -26,6 +30,7 @@ import lombok.experimental.SuperBuilder;
 import uk.gov.esos.api.account.domain.Account;
 import uk.gov.esos.api.account.organisation.domain.dto.OrganisationAccountSearchResultsInfoDTO;
 import uk.gov.esos.api.common.domain.CountyAddress;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.competentauthority.CompetentAuthorityEnum;
 
 @Data
@@ -78,4 +83,20 @@ public class OrganisationAccount extends Account {
     @Column(name = "location")
     @NotNull
     private CompetentAuthorityEnum location;
+
+    @Builder.Default
+    @OneToMany(mappedBy = "account", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<QualificationStatus> qualificationStatuses = new ArrayList<>();
+    
+    public boolean isQualifiedForPhase(final Phase phase) {
+        return qualificationStatuses.stream().anyMatch(qs -> qs.getPhase() == phase 
+        		&& Boolean.TRUE.equals(qs.getQualified()));
+    }
+    
+    public Set<Phase> getQualifiedPhases() {
+        return qualificationStatuses.stream()
+                .filter(qs -> Boolean.TRUE.equals(qs.getQualified()))
+                .map(QualificationStatus::getPhase)
+                .collect(Collectors.toSet());
+    }
 }

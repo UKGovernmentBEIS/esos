@@ -1,4 +1,4 @@
-import { NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
+import { NgIf, NgSwitch, NgSwitchCase } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { Params, RouterLink } from '@angular/router';
 
@@ -8,8 +8,7 @@ import { OrganisationUndertakingDetails } from 'esos-api';
 
 @Component({
   selector: 'esos-organisations-undertaking-table',
-  standalone: true,
-  imports: [LinkDirective, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault, RouterLink, TableComponent, ButtonDirective],
+  imports: [LinkDirective, NgIf, NgSwitch, NgSwitchCase, RouterLink, TableComponent, ButtonDirective],
   templateUrl: './organisations-undertaking-table.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

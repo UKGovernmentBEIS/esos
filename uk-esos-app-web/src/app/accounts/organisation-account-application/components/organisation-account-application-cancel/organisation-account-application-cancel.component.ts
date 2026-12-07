@@ -20,7 +20,6 @@ import { OrganisationAccountStore } from '../../+state';
       <a govukLink routerLink="..">Cancel</a>
     </div>
   `,
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [PageHeadingComponent, SharedModule, RouterLink],
 })

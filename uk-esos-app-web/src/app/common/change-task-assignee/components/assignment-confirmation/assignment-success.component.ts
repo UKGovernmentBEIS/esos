@@ -1,4 +1,4 @@
-import { AsyncPipe, NgIf } from '@angular/common';
+import { NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import { requestTaskQuery, RequestTaskStore } from '@common/request-task/+state';
@@ -8,7 +8,6 @@ import { GovukComponentsModule } from 'govuk-components';
 
 @Component({
   selector: 'esos-assignment-success',
-  standalone: true,
   template: `
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
@@ -25,7 +24,7 @@ import { GovukComponentsModule } from 'govuk-components';
       </div>
     </div>
   `,
-  imports: [GovukComponentsModule, NgIf, AsyncPipe],
+  imports: [GovukComponentsModule, NgIf],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AssignmentSuccessComponent extends BaseSuccessComponent {

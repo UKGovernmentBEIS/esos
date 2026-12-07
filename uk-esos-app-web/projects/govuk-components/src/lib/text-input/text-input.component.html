@@ -35,9 +35,8 @@
     [disabled]="disabled"
     [id]="identifier"
     [name]="identifier"
-    [ngClass]="widthClass"
     [spellcheck]="spellCheck"
     [type]="inputType === 'number' ? 'text' : inputType"
-    class="govuk-input"
+    class="govuk-input {{ widthClass }}"
   />
 </ng-template>

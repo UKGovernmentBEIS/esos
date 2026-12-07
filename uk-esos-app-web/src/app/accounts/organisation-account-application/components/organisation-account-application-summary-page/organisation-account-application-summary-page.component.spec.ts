@@ -36,6 +36,10 @@ describe('OrganisationAccountApplicationSummaryPageComponent', () => {
     type: 'OTHER',
     otherTypeName: 'some classification name',
     codes: ['CodeA', 'CodeB', 'CodeC'],
+    qualificationStatus: [
+      { phase: 'PHASE_3', qualified: true, reason: null },
+      { phase: 'PHASE_4', qualified: false, reason: 'Did not meet the turnover threshold' },
+    ],
   };
   const applicationPayload: OrganisationAccountOpeningSubmitApplicationCreateActionPayload = {
     payloadType: 'ORGANISATION_ACCOUNT_OPENING_SUBMIT_APPLICATION_PAYLOAD',
@@ -50,6 +54,10 @@ describe('OrganisationAccountApplicationSummaryPageComponent', () => {
     type: 'OTHER',
     otherTypeName: 'some classification name',
     codes: ['CodeA', 'CodeB', 'CodeC'],
+    qualificationStatuses: [
+      { phase: 'PHASE_3', qualified: true },
+      { phase: 'PHASE_4', qualified: false, reason: 'Did not meet the turnover threshold' },
+    ],
   };
 
   beforeEach(async () => {

@@ -11,4 +11,4 @@
  */
 import { RequestTaskActionPayload } from './requestTaskActionPayload';
 
-export type RequestTaskActionEmptyPayload = RequestTaskActionPayload;
+export interface RequestTaskActionEmptyPayload extends RequestTaskActionPayload {}

@@ -11,33 +11,14 @@
         <maven.checkstyle.plugin.version>3.2.0</maven.checkstyle.plugin.version>
         <maven.checkstyle.plugin.configLocation>checkstyle-ukesos.xml</maven.checkstyle.plugin.configLocation>
         <maven.checkstyle.plugin.suppressionsLocation>checkstyle-ukesos-suppressed-checks.xml</maven.checkstyle.plugin.suppressionsLocation>
-        <maven.jacoco.plugin>0.8.12</maven.jacoco.plugin>
         <git.commit.id.plugin.version>5.0.0</git.commit.id.plugin.version>
-        <apt-maven-plugin.version>1.1.3</apt-maven-plugin.version>
         <keycloak-admin-client.version>26.0.4</keycloak-admin-client.version>
         <keycloak.version>26.1.0</keycloak.version>
-        <liquibase.version>4.23.0</liquibase.version>
-        <lombok.version>1.18.32</lombok.version>
-        <mapstruct.version>1.4.2.Final</mapstruct.version>
-        <libphonenumber.version>8.13.17</libphonenumber.version>
-        <commons.beanutils.version>1.9.4</commons.beanutils.version>
-        <querydsl.version>5.0.0</querydsl.version>
-        <swagger.version>2.1.0</swagger.version>
-        <java.jwt.version>4.3.0</java.jwt.version>
-        <zxcvbn.version>1.8.0</zxcvbn.version>
         <maven.dependency.check.suppressionsLocation>dependency-check-ukesos-suppressed.xml</maven.dependency.check.suppressionsLocation>
         <maven.dependency.check.hints>dependency-check-ukesos-hints.xml</maven.dependency.check.hints>
-        <camunda.spring-boot.version>7.21.0</camunda.spring-boot.version>
         <spring-retry.version>2.0.5</spring-retry.version>
-        <commonmark.version>0.21.0</commonmark.version>
-        <mockito.version>5.2.0</mockito.version>
         <xyz.capybara.version>2.1.2</xyz.capybara.version>
-        <hypersistence-utils.version>3.7.5</hypersistence-utils.version>
-        <apache.tika.version>2.8.0</apache.tika.version>
-        <xdocreport.version>2.0.4</xdocreport.version>
-        <docx4j.version>11.4.9</docx4j.version>
-        <freemarker-java8.version>2.1.0</freemarker-java8.version>
-        <testcontainers.version>1.15.3</testcontainers.version>
+        <testcontainers.version>1.21.3</testcontainers.version>
         <sonar.coverage.jacoco.xmlReportPaths>${project.build.directory}/site/jacoco-merged/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
         <guava.version>32.1.1-jre</guava.version>
         <commons-csv.version>1.10.0</commons-csv.version>
@@ -49,9 +30,9 @@
     <packaging>jar</packaging>
 
     <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.2.5</version>
+        <groupId>uk.gov.netz</groupId>
+        <artifactId>uk-netz-app-api-parent</artifactId>
+        <version>1.12.0</version>
         <relativePath/>
     </parent>
 
@@ -119,22 +100,18 @@
         <dependency>
             <groupId>org.camunda.bpm.springboot</groupId>
             <artifactId>camunda-bpm-spring-boot-starter</artifactId>
-            <version>${camunda.spring-boot.version}</version>
         </dependency>
         <dependency>
             <groupId>org.camunda.bpm.springboot</groupId>
             <artifactId>camunda-bpm-spring-boot-starter-rest</artifactId>
-            <version>${camunda.spring-boot.version}</version>
         </dependency>
         <dependency>
             <groupId>org.camunda.bpm.springboot</groupId>
             <artifactId>camunda-bpm-spring-boot-starter-webapp</artifactId>
-            <version>${camunda.spring-boot.version}</version>
         </dependency>
         <dependency>
             <groupId>org.camunda.bpm.extension</groupId>
             <artifactId>camunda-platform-7-keycloak</artifactId>
-            <version>7.21.1</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.retry</groupId>
@@ -144,7 +121,6 @@
         <dependency>
             <groupId>io.hypersistence</groupId>
             <artifactId>hypersistence-utils-hibernate-63</artifactId>
-            <version>${hypersistence-utils.version}</version>
         </dependency>
         <dependency>
             <groupId>org.springdoc</groupId>
@@ -174,7 +150,6 @@
         <dependency>
             <groupId>org.mapstruct</groupId>
             <artifactId>mapstruct</artifactId>
-            <version>${mapstruct.version}</version>
         </dependency>
         <dependency>
             <groupId>com.auth0</groupId>
@@ -241,7 +216,6 @@
 		<dependency>
 			<groupId>org.apache.tika</groupId>
 			<artifactId>tika-core</artifactId>
-			<version>${apache.tika.version}</version>
 		</dependency>
         <dependency>
             <groupId>com.google.guava</groupId>
@@ -254,37 +228,30 @@
         <dependency>
             <groupId>fr.opensagres.xdocreport</groupId>
             <artifactId>fr.opensagres.xdocreport.document.docx</artifactId>
-            <version>${xdocreport.version}</version>
         </dependency>
         <dependency>
             <groupId>fr.opensagres.xdocreport</groupId>
             <artifactId>fr.opensagres.xdocreport.template.freemarker</artifactId>
-            <version>${xdocreport.version}</version>
         </dependency>
         <dependency>
             <groupId>org.docx4j</groupId>
             <artifactId>docx4j-export-fo</artifactId>
-            <version>${docx4j.version}</version>
         </dependency>
         <dependency>
             <groupId>org.docx4j</groupId>
             <artifactId>docx4j-JAXB-ReferenceImpl</artifactId>
-            <version>${docx4j.version}</version>
         </dependency>
         <dependency>
             <groupId>jakarta.xml.bind</groupId>
             <artifactId>jakarta.xml.bind-api</artifactId>
-            <version>4.0.0</version>
         </dependency>
         <dependency>
             <groupId>org.glassfish.jaxb</groupId>
             <artifactId>jaxb-runtime</artifactId>
-            <version>4.0.2</version>
         </dependency>
         <dependency>
             <groupId>jakarta.activation</groupId>
             <artifactId>jakarta.activation-api</artifactId>
-            <version>2.1.0</version>
         </dependency>
         <dependency>
             <groupId>io.micrometer</groupId>
@@ -304,12 +271,6 @@
             </exclusions>
         </dependency>
         <dependency>
-            <groupId>org.mockito</groupId>
-            <artifactId>mockito-inline</artifactId>
-            <version>${mockito.version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
             <groupId>org.testcontainers</groupId>
             <artifactId>postgresql</artifactId>
             <scope>test</scope>
@@ -322,14 +283,17 @@
         <dependency>
             <groupId>com.tngtech.archunit</groupId>
             <artifactId>archunit-junit5</artifactId>
-            <version>1.3.0</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.apache.pdfbox</groupId>
             <artifactId>pdfbox</artifactId>
-            <version>2.0.27</version>
+            <version>3.0.7</version>
             <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.flowable</groupId>
+            <artifactId>flowable-spring-boot-starter-process</artifactId>
         </dependency>
 
     </dependencies>
@@ -363,13 +327,6 @@
                 </configuration>
             </plugin>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-failsafe-plugin</artifactId>
-                <configuration>
-                    <argLine>${failsafe.jacoco.args}</argLine>
-                </configuration>
-            </plugin>
-            <plugin>
             <groupId>uk.gov.esos</groupId>
             <artifactId>swagger-coverage-maven-plugin</artifactId>
             <version>1.0.0</version>
@@ -380,13 +337,6 @@
                     </goals>
                 </execution>
             </executions>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <configuration>
-                    <argLine>${surefire.jacoco.args}</argLine>
-                </configuration>
             </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
@@ -401,101 +351,6 @@
                 </executions>
             </plugin>
             <plugin>
-                <groupId>org.jacoco</groupId>
-                <artifactId>jacoco-maven-plugin</artifactId>
-                <version>${maven.jacoco.plugin}</version>
-                <executions>
-                    <execution>
-                        <id>pre-unit-test</id>
-                        <goals>
-                            <goal>prepare-agent</goal>
-                        </goals>
-                        <configuration>
-                            <destFile>${project.build.directory}/coverage-reports/jacoco-ut.exec</destFile>
-                            <propertyName>surefire.jacoco.args</propertyName>
-                        </configuration>
-                    </execution>
-                    <execution>
-                        <id>post-unit-test</id>
-                        <phase>test</phase>
-                        <goals>
-                            <goal>report</goal>
-                        </goals>
-                        <configuration>
-                            <dataFile>${project.build.directory}/coverage-reports/jacoco-ut.exec</dataFile>
-                            <outputDirectory>${project.build.directory}/site/jacoco-ut</outputDirectory>
-                        </configuration>
-                    </execution>
-
-                    <execution>
-                        <id>pre-integration-test</id>
-                        <phase>pre-integration-test</phase>
-                        <goals>
-                            <goal>prepare-agent</goal>
-                        </goals>
-                        <configuration>
-                            <destFile>${project.build.directory}/coverage-reports/jacoco-it.exec</destFile>
-                            <propertyName>failsafe.jacoco.args</propertyName>
-                        </configuration>
-                    </execution>
-                    <execution>
-                        <id>post-integration-test</id>
-                        <phase>post-integration-test</phase>
-                        <goals>
-                            <goal>report</goal>
-                        </goals>
-                        <configuration>
-                            <dataFile>${project.build.directory}/coverage-reports/jacoco-it.exec</dataFile>
-                            <outputDirectory>${project.build.directory}/site/jacoco-it</outputDirectory>
-                        </configuration>
-                    </execution>
-                    <execution>
-                        <id>merge-unit-and-integration</id>
-                        <phase>post-integration-test</phase>
-                        <goals>
-                            <goal>merge</goal>
-                        </goals>
-                        <configuration>
-                            <fileSets>
-                                <fileSet>
-                                    <directory>${project.build.directory}/coverage-reports/</directory>
-                                    <includes>
-                                        <include>*.exec</include>
-                                    </includes>
-                                </fileSet>
-                            </fileSets>
-                            <destFile>${project.build.directory}/coverage-reports/merged.exec</destFile>
-                        </configuration>
-                    </execution>
-                    <execution>
-                        <id>create-merged-report</id>
-                        <phase>post-integration-test</phase>
-                        <goals>
-                            <goal>report</goal>
-                        </goals>
-                        <configuration>
-                            <dataFile>${project.build.directory}/coverage-reports/merged.exec</dataFile>
-                            <outputDirectory>${project.build.directory}/site/jacoco-merged</outputDirectory>
-                        </configuration>
-                    </execution>
-                    <execution>
-                        <goals>
-                            <goal>prepare-agent</goal>
-                        </goals>
-                    </execution>
-                    <execution>
-                        <id>report</id>
-                        <phase>prepare-package</phase>
-                        <goals>
-                            <goal>report</goal>
-                        </goals>
-                        <configuration>
-                            <outputDirectory>${project.build.directory}/site/jacoco-merged</outputDirectory>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-            <plugin>
                 <groupId>org.liquibase</groupId>
                 <artifactId>liquibase-maven-plugin</artifactId>
                 <version>${liquibase.version}</version>
@@ -504,32 +359,8 @@
                 </configuration>
             </plugin>
             <plugin>
-                <groupId>com.mysema.maven</groupId>
-                <artifactId>apt-maven-plugin</artifactId>
-                <version>${apt-maven-plugin.version}</version>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>process</goal>
-                        </goals>
-                        <configuration>
-                            <outputDirectory>target/generated-sources/java</outputDirectory>
-                            <processor>com.querydsl.apt.jpa.JPAAnnotationProcessor</processor>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-            <plugin>
                 <groupId>org.hibernate.orm.tooling</groupId>
                 <artifactId>hibernate-enhance-maven-plugin</artifactId>
-                <version>${hibernate.version}</version>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>enhance</goal>
-                        </goals>
-                    </execution>
-                </executions>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

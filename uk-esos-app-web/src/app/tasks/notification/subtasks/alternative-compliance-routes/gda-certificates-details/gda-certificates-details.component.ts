@@ -20,7 +20,6 @@ import { ButtonDirective, DateInputComponent, LinkDirective, TextInputComponent 
 
 @Component({
   selector: 'esos-gda-certificates-details',
-  standalone: true,
   imports: [
     ButtonDirective,
     WizardStepComponent,

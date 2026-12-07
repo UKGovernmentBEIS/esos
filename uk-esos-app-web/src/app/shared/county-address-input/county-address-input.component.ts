@@ -12,6 +12,7 @@ import { existingControlContainer } from '../providers/control-container.factory
   selector: 'esos-county-address-input',
   templateUrl: './county-address-input.component.html',
   viewProviders: [existingControlContainer],
+  standalone: false,
 })
 export class CountyAddressInputComponent implements OnInit {
   form: UntypedFormGroup;

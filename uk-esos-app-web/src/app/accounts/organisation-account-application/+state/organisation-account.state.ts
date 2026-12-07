@@ -1,4 +1,8 @@
+import { QualificationPhase, QualificationStatus } from '@shared/interfaces';
+
 import { CountyAddressDTO, OrganisationAccountDTO } from 'esos-api';
+
+import { QUALIFICATION_STATUS_CONTENT_MAP } from '../qualification-status-content-map';
 
 export interface OrganisationAccountOpeningApplicationState {
   registrationStatus: boolean;
@@ -9,6 +13,7 @@ export interface OrganisationAccountOpeningApplicationState {
   type: OrganisationAccountDTO['type'];
   otherTypeName?: OrganisationAccountDTO['otherTypeName'];
   codes: OrganisationAccountDTO['codes'];
+  qualificationStatus: QualificationStatus;
 }
 
 export const initialState: OrganisationAccountOpeningApplicationState = {
@@ -26,4 +31,9 @@ export const initialState: OrganisationAccountOpeningApplicationState = {
   type: null,
   otherTypeName: null,
   codes: [],
+  qualificationStatus: (Object.keys(QUALIFICATION_STATUS_CONTENT_MAP) as QualificationPhase[]).map((phase) => ({
+    phase,
+    qualified: null,
+    reason: null,
+  })),
 };

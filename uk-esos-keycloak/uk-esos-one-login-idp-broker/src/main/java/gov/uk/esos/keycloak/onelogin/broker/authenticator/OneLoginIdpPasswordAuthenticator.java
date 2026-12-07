@@ -8,6 +8,7 @@ import org.keycloak.authentication.AuthenticationFlowContext;
 import org.keycloak.authentication.AuthenticationFlowError;
 import org.keycloak.authentication.authenticators.browser.PasswordForm;
 import org.keycloak.models.FederatedIdentityModel;
+import org.keycloak.models.KeycloakSession;
 import org.keycloak.models.UserModel;
 import org.keycloak.protocol.oidc.OIDCLoginProtocol;
 import org.keycloak.services.managers.AuthenticationManager;
@@ -15,6 +16,10 @@ import org.keycloak.services.managers.AuthenticationManager;
 import java.util.Map;
 
 public class OneLoginIdpPasswordAuthenticator extends PasswordForm {
+
+    public OneLoginIdpPasswordAuthenticator(KeycloakSession session) {
+        super(session);
+    }
 
     @Override
     public void authenticate(AuthenticationFlowContext context) {

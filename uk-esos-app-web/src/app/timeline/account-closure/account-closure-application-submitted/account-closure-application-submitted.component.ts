@@ -15,7 +15,6 @@ import { accountClosureApplicationTimelineQuery } from '../+state/account-closur
 
 @Component({
   selector: 'esos-account-closure-application-submitted',
-  standalone: true,
   imports: [
     GovukDatePipe,
     SummaryHeaderComponent,

@@ -20,6 +20,7 @@ import { savePartiallyNotFoundRegulatorError } from './errors/business-error';
   templateUrl: './regulators.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DestroySubject],
+  standalone: false,
 })
 export class RegulatorsComponent implements OnInit {
   regulators$: Observable<RegulatorUserAuthorityInfoDTO[]>;

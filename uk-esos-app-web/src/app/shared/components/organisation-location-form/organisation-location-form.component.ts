@@ -14,13 +14,14 @@ import { organisationLocationFormProvider } from './organisation-location-form.p
 @Component({
   selector: 'esos-organisation-location-form',
   templateUrl: './organisation-location-form.component.html',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [WizardStepComponent, SharedModule, NgForOf],
   providers: [organisationLocationFormProvider],
 })
 export class OrganisationLocationFormComponent {
   @Input() showCancelLink: boolean = true;
+  @Input() headerCaption: string = 'Organisation details';
+  @Input() showReturnLink = false;
   readonly originalOrder = originalOrder;
   options = regulatorSchemeMap;
   formGroup: UntypedFormGroup;

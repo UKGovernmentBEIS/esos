@@ -22,7 +22,6 @@ import {
 
 @Component({
   selector: 'esos-pu1-energy-efficiency-measures-summary',
-  standalone: true,
   imports: [
     PageHeadingComponent,
     PendingButtonDirective,

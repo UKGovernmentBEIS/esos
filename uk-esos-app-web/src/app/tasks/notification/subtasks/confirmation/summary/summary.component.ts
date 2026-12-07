@@ -26,7 +26,6 @@ interface ViewModel {
 
 @Component({
   selector: 'esos-summary',
-  standalone: true,
   imports: [PageHeadingComponent, ConfirmationSummaryPageComponent, PendingButtonDirective, ButtonDirective, NgIf],
   templateUrl: './summary.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

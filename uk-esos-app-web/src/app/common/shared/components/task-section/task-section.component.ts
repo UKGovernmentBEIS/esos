@@ -12,7 +12,6 @@ import { TaskItemListComponent } from '../task-item-list';
     <ul *ngIf="tasks" esos-task-item-list [taskItems]="tasks"></ul>
     <ng-content></ng-content>
   `,
-  standalone: true,
   imports: [NgIf, TaskItemListComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

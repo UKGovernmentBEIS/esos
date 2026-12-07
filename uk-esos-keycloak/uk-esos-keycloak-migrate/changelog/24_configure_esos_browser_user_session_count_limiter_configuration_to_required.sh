@@ -17,24 +17,29 @@ GET_ESOS_BROWSER_EXECUTIONS=$(curl -s -L -X GET "$UPDATE_REALM_URL$UK_ESOS_REALM
 -H 'Content-Type: application/json' \
 -H "Authorization: Bearer $KEYCLOAK_ADMIN_ACCESS_TOKEN")
 
-USER_SESSION_LIMITS_ID=$(echo "$GET_ESOS_BROWSER_EXECUTIONS" | jq -r '.[] | select(.providerId=="user-session-limits").id')
+USER_SESSION_LIMITS=$(echo "$GET_ESOS_BROWSER_EXECUTIONS" | jq -c 'first(.[] | select(.providerId=="user-session-limits")) // empty')
 
-#Update user session limits execution
+if [ -z "$USER_SESSION_LIMITS" ]
+then
+	#In case of error, print the error and exit in order to avoid successfully logging the script execution
+	echo " Realm $UK_ESOS_REALM_NAME updated failed. User session count limiter not found in $ESOS_BROWSER flow"
+	exit;
+fi
+
+#Update user session limits execution. The current priority is sent, because Keycloak resets a missing priority to 0
+#and moves the execution first. Keycloak returns an empty body on success.
 CONFIGURE_SESSION_LIMITS_EXECUTION=$(curl -s -L -X PUT "$UPDATE_REALM_URL$UK_ESOS_REALM_NAME"/authentication/flows/"$ESOS_BROWSER"/executions \
 -H 'Content-Type: application/json' \
 -H "Authorization: Bearer $KEYCLOAK_ADMIN_ACCESS_TOKEN" \
---data-raw '{
-    "id": "'"$USER_SESSION_LIMITS_ID"'",
-    "requirement": "REQUIRED"
-}')
+--data-raw "$(echo "$USER_SESSION_LIMITS" | jq -c '{id, requirement: "REQUIRED", priority}')")
 
 if [ -z "$CONFIGURE_SESSION_LIMITS_EXECUTION" ]
 then
-	#In case of error during realm creation, print the error and exit in order to avoid successfully loging the script execution
-	echo " Realm $UK_ESOS_REALM_NAME updated failed"
-	exit;
-else
 	echo " Realm $UK_ESOS_REALM_NAME updated successfully"
+else
+	#In case of error, print the error and exit in order to avoid successfully logging the script execution
+	echo " Realm $UK_ESOS_REALM_NAME updated failed. Reason: $CONFIGURE_SESSION_LIMITS_EXECUTION"
+	exit;
 fi
 
 #Add script name as user to changelog realm for tracking purposes

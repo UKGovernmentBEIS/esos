@@ -25,6 +25,7 @@ import { OperatorUsersInvitationService } from 'esos-api';
   selector: 'esos-add',
   templateUrl: './add.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class AddComponent {
   accountId$ = this.route.paramMap.pipe(map((paramMap) => Number(paramMap.get('accountId'))));

@@ -4,7 +4,7 @@
   [userInfo]="userInfo$ | async"
   [userEmail]="userEmail$ | async"
   [canChangeEmail]="false"
-  [changeLink]="'../contact-details'"
+  changeLink="../contact-details"
 ></esos-user-input-summary-template>
 
 <button (click)="registerUser()" [disabled]="isSubmitDisabled" govukButton type="button">Submit</button>

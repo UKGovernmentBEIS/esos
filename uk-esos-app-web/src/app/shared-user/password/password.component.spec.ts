@@ -24,6 +24,7 @@ describe('PasswordComponent', () => {
   let passwordService: PasswordService;
 
   @Component({
+    standalone: false,
     template: `
       <form [formGroup]="form">
         <esos-password></esos-password>

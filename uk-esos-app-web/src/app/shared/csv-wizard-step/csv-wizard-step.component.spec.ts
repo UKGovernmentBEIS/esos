@@ -15,6 +15,7 @@ describe('CsvWizardStepComponent', () => {
   let element: HTMLElement;
 
   @Component({
+    standalone: false,
     template: `
       <esos-csv-wizard-step
         [formGroup]="formGroup"

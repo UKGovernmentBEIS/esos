@@ -175,7 +175,7 @@ describe('ContactDetailsComponent', () => {
     }
   }
 
-  @Component({ template: '' })
+  @Component({ standalone: false, template: '' })
   class NoopComponent {}
 
   const mockContactDetails: OperatorUserRegistrationDTO = {

@@ -25,7 +25,7 @@ public class RequestDetailsDTO {
         this.id = id;
         this.requestType = requestType;
         this.requestStatus = requestStatus;
-        this.creationDate = creationDate.toLocalDate();
+        this.creationDate = creationDate != null ? creationDate.toLocalDate() : null;
         this.requestMetadata = requestMetadata;
     }
 }

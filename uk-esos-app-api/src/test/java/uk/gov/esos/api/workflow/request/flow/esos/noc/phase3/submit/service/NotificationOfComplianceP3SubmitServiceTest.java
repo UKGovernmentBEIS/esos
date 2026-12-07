@@ -9,7 +9,7 @@ import uk.gov.esos.api.common.domain.ClassificationCodes;
 import uk.gov.esos.api.common.domain.ClassificationType;
 import uk.gov.esos.api.common.domain.dto.CountyAddressDTO;
 import uk.gov.esos.api.common.domain.dto.PhoneNumberDTO;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.reporting.noc.common.domain.NocSubmitParams;
 import uk.gov.esos.api.reporting.noc.common.service.NocService;
 import uk.gov.esos.api.reporting.noc.phase3.domain.ContactPerson;

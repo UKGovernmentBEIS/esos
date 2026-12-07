@@ -1,7 +1,7 @@
 @if (measuresForUpdate?.length) {
   <h2 class="govuk-heading-m govuk-!-margin-bottom-7">Update for action plan and progress update 1 measures</h2>
 }
-@for (measure of measuresForUpdate; track measureIndex; let measureIndex = $index) {
+@for (measure of measuresForUpdate; track $index) {
   <div class="govuk-summary-card govuk-summary-card--update">
     <div class="govuk-summary-card__title-wrapper">
       <h2 class="govuk-summary-card__title">
@@ -41,7 +41,7 @@
       <esos-pu2-update-for-measure-summary-template
         [updateForMeasure]="measure.progressUpdate2P3EnergyEfficiencyMeasure"
         [isEditable]="isEditable"
-        [measureIndex]="measureIndex"
+        [measureIndex]="$index"
       />
     </div>
   </div>
@@ -63,17 +63,14 @@
   }
 </div>
 
-@for (measure of addedMeasures; track measureIndex; let measureIndex = $index) {
+@for (measure of addedMeasures; track $index) {
   <div class="govuk-summary-card govuk-summary-card--added">
     <div class="govuk-summary-card__title-wrapper">
       <h2 class="govuk-summary-card__title">{{ measure.measureName }}</h2>
       @if (isEditable) {
         <ul class="govuk-summary-card__actions">
           <li class="govuk-summary-card__action">
-            <a
-              govukLink
-              class="govuk-link--no-visited-state"
-              [routerLink]="[measureIndex + '/' + stepUrls.EDIT_NEW_MEASURE]"
+            <a govukLink class="govuk-link--no-visited-state" [routerLink]="[$index + '/' + stepUrls.EDIT_NEW_MEASURE]"
               >Edit</a
             >
           </li>
@@ -81,7 +78,7 @@
             <a
               govukLink
               class="govuk-link--no-visited-state"
-              [routerLink]="[measureIndex + '/' + stepUrls.REMOVE_NEW_MEASURE]"
+              [routerLink]="[$index + '/' + stepUrls.REMOVE_NEW_MEASURE]"
               >Remove</a
             >
           </li>

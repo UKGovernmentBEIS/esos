@@ -20,6 +20,8 @@ public enum NotificationTemplateName {
     ACCOUNT_APPLICATION_APPROVED("AccountApplicationApproved"),
     ACCOUNT_APPLICATION_REJECTED("AccountApplicationRejected"),
     ORGANISATION_ACCOUNT_CREATED("OrganisationAccountCreated"),
+    ORGANISATION_ACCOUNT_UPDATE_APPROVED("OrganisationAccountUpdateApproved"),
+    ORGANISATION_ACCOUNT_UPDATE_REJECTED("OrganisationAccountUpdateRejected"),
     INVITATION_TO_OPERATOR_ACCOUNT("InvitationToOperatorAccount"),
     INVITATION_TO_REGULATOR_ACCOUNT("InvitationToRegulatorAccount"),
     INVITATION_TO_VERIFIER_ACCOUNT("InvitationToVerifierAccount"),

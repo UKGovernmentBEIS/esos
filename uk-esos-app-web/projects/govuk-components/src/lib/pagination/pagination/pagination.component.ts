@@ -13,9 +13,9 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { distinctUntilChanged, map, tap } from 'rxjs';
 
 @Component({
+  standalone: true,
   selector: 'govuk-pagination',
   templateUrl: './pagination.component.html',
-  standalone: true,
   imports: [AsyncPipe, NgFor, NgIf, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

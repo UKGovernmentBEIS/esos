@@ -18,10 +18,10 @@
   <p class="govuk-body">If you are unsure if this information is in the evidence pack, speak to your lead assessor.</p>
 
   <div formControlName="areEstimationMethodsRecorded" govuk-radio>
-    <govuk-radio-option [value]="'YES'" [label]="'YES' | skipQuestion"></govuk-radio-option>
-    <govuk-radio-option [value]="'NO'" [label]="'NO' | skipQuestion"></govuk-radio-option>
+    <govuk-radio-option value="YES" [label]="'YES' | skipQuestion"></govuk-radio-option>
+    <govuk-radio-option value="NO" [label]="'NO' | skipQuestion"></govuk-radio-option>
     <govuk-radio-option
-      [value]="'SKIP_QUESTION'"
+      value="SKIP_QUESTION"
       [label]="'SKIP_QUESTION' | skipQuestion"
       [divider]="true"
     ></govuk-radio-option>

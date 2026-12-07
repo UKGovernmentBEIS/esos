@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { TaskService } from '@common/forms/services/task.service';
@@ -22,7 +22,6 @@ import { ButtonDirective } from 'govuk-components';
 
 @Component({
   selector: 'esos-pu-responsible-officer-confirmation-summary',
-  standalone: true,
   imports: [
     PageHeadingComponent,
     PendingButtonDirective,
@@ -33,7 +32,7 @@ import { ButtonDirective } from 'govuk-components';
   templateUrl: './summary.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SummaryComponent {
+export class SummaryComponent implements OnInit {
   readonly puCommonQuery = inject(PROGRESS_UPDATE_COMMON_QUERY);
   data = this.store.select(this.puCommonQuery.selectResponsibleOfficerConfirmation)();
   isEditable = this.store.select(requestTaskQuery.selectIsEditable)();
@@ -49,7 +48,9 @@ export class SummaryComponent {
     private readonly store: RequestTaskStore,
     private readonly route: ActivatedRoute,
     private readonly router: Router,
-  ) {
+  ) {}
+
+  ngOnInit(): void {
     if (this.route.snapshot.queryParams?.['change'] === 'true') {
       this.router.navigate([], { queryParams: { change: null }, queryParamsHandling: 'merge', replaceUrl: true });
     }

@@ -1,5 +1,4 @@
-import { NgForOf, NgIf } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, input, OnInit } from '@angular/core';
 import {
   ControlContainer,
   FormArray,
@@ -25,13 +24,13 @@ import { OrganisationAccountDTO } from 'esos-api';
 /* eslint-disable @angular-eslint/prefer-on-push-component-change-detection */
 @Component({
   selector: 'esos-activity-codes-input',
-  standalone: true,
-  imports: [ButtonDirective, ReactiveFormsModule, SelectComponent, NgIf, TextInputComponent, LinkDirective, NgForOf],
+  imports: [ButtonDirective, ReactiveFormsModule, SelectComponent, TextInputComponent, LinkDirective],
   templateUrl: './activity-codes-input.component.html',
   viewProviders: [existingControlContainer],
 })
 export class ActivityCodesInputComponent implements OnInit {
-  @Input() disabled = false;
+  readonly disabled = input(false);
+  readonly allowOtherType = input(false);
 
   form: FormGroup;
   codeFormArray: FormArray;

@@ -9,7 +9,6 @@ import { TextInputComponent } from 'govuk-components';
 /* eslint-disable @angular-eslint/prefer-on-push-component-change-detection */
 @Component({
   selector: 'esos-fieldset-reduction-energy-consumption',
-  standalone: true,
   templateUrl: './fieldset-reduction-energy-consumption.component.html',
   imports: [ReactiveFormsModule, TextInputComponent],
   viewProviders: [existingControlContainer],

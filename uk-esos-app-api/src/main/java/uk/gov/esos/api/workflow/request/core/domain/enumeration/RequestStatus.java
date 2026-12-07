@@ -4,6 +4,7 @@ package uk.gov.esos.api.workflow.request.core.domain.enumeration;
  * Request Statuses
  */
 public enum RequestStatus {
+	NOT_STARTED,
     IN_PROGRESS,
     COMPLETED,
     CANCELLED,
@@ -11,8 +12,8 @@ public enum RequestStatus {
     APPROVED,
     REJECTED,
     CLOSED,
-
     EXEMPT,
-
-    TERMINATED
+    TERMINATED,
+    DISCONTINUED,
+    COMPLETED_WITH_FAILURES
 }

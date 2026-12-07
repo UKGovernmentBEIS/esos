@@ -9,7 +9,22 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { RequestActionPayload } from './requestActionPayload';
+import { AccountClosureApplicationRequestActionPayload } from './accountClosureApplicationRequestActionPayload';
+import { ActionPlanP3ApplicationRequestActionPayload } from './actionPlanP3ApplicationRequestActionPayload';
+import { NotificationOfComplianceP3ApplicationRequestActionPayload } from './notificationOfComplianceP3ApplicationRequestActionPayload';
+import { OrganisationAccountOpeningApplicationSubmittedRequestActionPayload } from './organisationAccountOpeningApplicationSubmittedRequestActionPayload';
+import { OrganisationAccountOpeningDecisionSubmittedRequestActionPayload } from './organisationAccountOpeningDecisionSubmittedRequestActionPayload';
+import { OrganisationAccountUpdateApplicationSubmittedRequestActionPayload } from './organisationAccountUpdateApplicationSubmittedRequestActionPayload';
+import { OrganisationAccountUpdateDecisionSubmittedRequestActionPayload } from './organisationAccountUpdateDecisionSubmittedRequestActionPayload';
+import { PaymentCancelledRequestActionPayload } from './paymentCancelledRequestActionPayload';
+import { PaymentProcessedRequestActionPayload } from './paymentProcessedRequestActionPayload';
+import { ProgressUpdate1P3ApplicationRequestActionPayload } from './progressUpdate1P3ApplicationRequestActionPayload';
+import { ProgressUpdate2P3ApplicationRequestActionPayload } from './progressUpdate2P3ApplicationRequestActionPayload';
+import { RdeDecisionForcedRequestActionPayload } from './rdeDecisionForcedRequestActionPayload';
+import { RdeRejectedRequestActionPayload } from './rdeRejectedRequestActionPayload';
+import { RdeSubmittedRequestActionPayload } from './rdeSubmittedRequestActionPayload';
+import { RfiResponseSubmittedRequestActionPayload } from './rfiResponseSubmittedRequestActionPayload';
+import { RfiSubmittedRequestActionPayload } from './rfiSubmittedRequestActionPayload';
 
 export interface RequestActionDTO {
   id?: number;
@@ -39,6 +54,10 @@ export interface RequestActionDTO {
     | 'PAYMENT_CANCELLED'
     | 'REQUEST_TERMINATED'
     | 'VERIFICATION_STATEMENT_CANCELLED'
+    | 'REQUEST_DISCONTINUED'
+    | 'REQUEST_WITHDRAWN'
+    | 'REQUEST_WITHDRAWN_REVERTED'
+    | 'REQUEST_CLOSED'
     | 'ACTION_PLAN_P3_APPLICATION_SUBMITTED'
     | 'ACTION_PLAN_P3_APPLICATION_RE_INITIATED'
     | 'ACTION_PLAN_APPLICATION_CANCELLED'
@@ -49,8 +68,29 @@ export interface RequestActionDTO {
     | 'PROGRESS_UPDATE_1_P3_APPLICATION_RE_INITIATED'
     | 'PROGRESS_UPDATE_2_P3_APPLICATION_SUBMITTED'
     | 'PROGRESS_UPDATE_2_APPLICATION_CANCELLED'
-    | 'PROGRESS_UPDATE_2_P3_APPLICATION_RE_INITIATED';
-  payload?: RequestActionPayload;
+    | 'PROGRESS_UPDATE_2_P3_APPLICATION_RE_INITIATED'
+    | 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_CANCELLED'
+    | 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_SUBMITTED'
+    | 'ORGANISATION_ACCOUNT_UPDATE_APPROVED'
+    | 'ORGANISATION_ACCOUNT_UPDATE_REJECTED'
+    | 'PHASE_3_WORKFLOWS_CLOSURE';
+  payload?:
+    | AccountClosureApplicationRequestActionPayload
+    | ActionPlanP3ApplicationRequestActionPayload
+    | NotificationOfComplianceP3ApplicationRequestActionPayload
+    | OrganisationAccountOpeningApplicationSubmittedRequestActionPayload
+    | OrganisationAccountOpeningDecisionSubmittedRequestActionPayload
+    | OrganisationAccountUpdateApplicationSubmittedRequestActionPayload
+    | OrganisationAccountUpdateDecisionSubmittedRequestActionPayload
+    | PaymentCancelledRequestActionPayload
+    | PaymentProcessedRequestActionPayload
+    | ProgressUpdate1P3ApplicationRequestActionPayload
+    | ProgressUpdate2P3ApplicationRequestActionPayload
+    | RdeDecisionForcedRequestActionPayload
+    | RdeRejectedRequestActionPayload
+    | RdeSubmittedRequestActionPayload
+    | RfiResponseSubmittedRequestActionPayload
+    | RfiSubmittedRequestActionPayload;
   requestId?: string;
   requestType?:
     | 'ORGANISATION_ACCOUNT_OPENING'
@@ -58,7 +98,14 @@ export interface RequestActionDTO {
     | 'ACTION_PLAN_P3'
     | 'ACCOUNT_CLOSURE'
     | 'PROGRESS_UPDATE_1_P3'
-    | 'PROGRESS_UPDATE_2_P3';
+    | 'PROGRESS_UPDATE_2_P3'
+    | 'NOTIFICATION_OF_COMPLIANCE_P4'
+    | 'ACTION_PLAN_P4'
+    | 'PROGRESS_UPDATE_1_P4'
+    | 'PROGRESS_UPDATE_2_P4'
+    | 'ORGANISATION_ACCOUNT_UPDATE'
+    | 'PHASE_WORKFLOWS_CLOSURE'
+    | 'PHASE_WORKFLOWS_CLOSURE_ACCOUNT_PROCESSING';
   requestAccountId?: number;
   competentAuthority?: 'ENGLAND' | 'NORTHERN_IRELAND' | 'OPRED' | 'SCOTLAND' | 'WALES';
   submitter?: string;

@@ -13,6 +13,8 @@ import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestActionPay
 import uk.gov.esos.api.workflow.request.flow.esos.accountclosure.domain.AccountClosureApplicationRequestActionPayload;
 import uk.gov.esos.api.workflow.request.flow.esos.accountorganisationopening.review.domain.OrganisationAccountOpeningDecisionSubmittedRequestActionPayload;
 import uk.gov.esos.api.workflow.request.flow.esos.accountorganisationopening.submit.domain.OrganisationAccountOpeningApplicationSubmittedRequestActionPayload;
+import uk.gov.esos.api.workflow.request.flow.esos.accountorganisationupdate.common.domain.OrganisationAccountUpdateApplicationSubmittedRequestActionPayload;
+import uk.gov.esos.api.workflow.request.flow.esos.accountorganisationupdate.review.domain.OrganisationAccountUpdateDecisionSubmittedRequestActionPayload;
 import uk.gov.esos.api.workflow.request.flow.esos.actionplan.phase3.common.domain.ActionPlanP3ApplicationRequestActionPayload;
 import uk.gov.esos.api.workflow.request.flow.esos.noc.phase3.common.domain.NotificationOfComplianceP3ApplicationRequestActionPayload;
 import uk.gov.esos.api.workflow.request.flow.esos.progressupdate1.phase3.common.domain.ProgressUpdate1P3ApplicationRequestActionPayload;
@@ -54,6 +56,8 @@ import java.util.UUID;
                 @DiscriminatorMapping(schema = AccountClosureApplicationRequestActionPayload.class, value = "ACCOUNT_CLOSURE_APPLICATION_SUBMITTED_PAYLOAD"),
                 @DiscriminatorMapping(schema = ProgressUpdate1P3ApplicationRequestActionPayload.class, value = "PROGRESS_UPDATE_1_P3_APPLICATION_SUBMITTED_PAYLOAD"),
                 @DiscriminatorMapping(schema = ProgressUpdate2P3ApplicationRequestActionPayload.class, value = "PROGRESS_UPDATE_2_P3_APPLICATION_SUBMITTED_PAYLOAD"),
+                @DiscriminatorMapping(schema = OrganisationAccountUpdateApplicationSubmittedRequestActionPayload.class, value = "ORGANISATION_ACCOUNT_UPDATE_APPLICATION_SUBMITTED_PAYLOAD"),
+                @DiscriminatorMapping(schema = OrganisationAccountUpdateDecisionSubmittedRequestActionPayload.class, value = "ORGANISATION_ACCOUNT_UPDATE_DECISION_SUBMITTED_PAYLOAD"),
 
 
         },
@@ -86,6 +90,8 @@ import java.util.UUID;
         @JsonSubTypes.Type(value = AccountClosureApplicationRequestActionPayload.class, name = "ACCOUNT_CLOSURE_APPLICATION_SUBMITTED_PAYLOAD"),
         @JsonSubTypes.Type(value = ProgressUpdate1P3ApplicationRequestActionPayload.class, name = "PROGRESS_UPDATE_1_P3_APPLICATION_SUBMITTED_PAYLOAD"),
         @JsonSubTypes.Type(value = ProgressUpdate2P3ApplicationRequestActionPayload.class, name = "PROGRESS_UPDATE_2_P3_APPLICATION_SUBMITTED_PAYLOAD"),
+        @JsonSubTypes.Type(value = OrganisationAccountUpdateApplicationSubmittedRequestActionPayload.class, name = "ORGANISATION_ACCOUNT_UPDATE_APPLICATION_SUBMITTED_PAYLOAD"),
+        @JsonSubTypes.Type(value = OrganisationAccountUpdateDecisionSubmittedRequestActionPayload.class, name = "ORGANISATION_ACCOUNT_UPDATE_DECISION_SUBMITTED_PAYLOAD"),
 
 
 })

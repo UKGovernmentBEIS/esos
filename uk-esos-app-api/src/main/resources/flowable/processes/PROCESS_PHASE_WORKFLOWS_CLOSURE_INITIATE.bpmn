@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:flowable="http://flowable.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:design="http://flowable.org/design" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Flowable Design" exporterVersion="2025.1.03" design:palette="flowable-work-process-palette">
+  <process id="PROCESS_PHASE_WORKFLOWS_CLOSURE_INITIATE" name="Initiate a Phase Workflow Closure on a specified date" isExecutable="true">
+    <extensionElements>
+      <design:stencilid>BPMNDiagram</design:stencilid>
+      <design:creationdate>2026-01-20T08:35:37.330Z</design:creationdate>
+      <design:modificationdate>2026-01-20T10:33:53.709Z</design:modificationdate>
+    </extensionElements>
+    <serviceTask id="Activity_08agzh7" name="verify execution date" flowable:delegateExpression="#{phaseWorkflowsClosureInitiateHandlerFlowable}">
+      <extensionElements>
+        <design:stencilid>ServiceTask</design:stencilid>
+        <design:stencilsuperid>Task</design:stencilsuperid>
+      </extensionElements>
+    </serviceTask>
+    <serviceTask id="Activity_0t7or05" name="create phase workflows closure process" flowable:delegateExpression="#{phaseWorkflowsClosureInitiateCreateHandlerFlowable}">
+      <extensionElements>
+        <design:stencilid>ServiceTask</design:stencilid>
+        <design:stencilsuperid>Task</design:stencilsuperid>
+      </extensionElements>
+    </serviceTask>
+    <exclusiveGateway id="Gateway_0pywbfn" name="check if current date" default="Flow_0gc3thr">
+      <extensionElements>
+        <design:stencilid>Exclusive_Databased_Gateway</design:stencilid>
+        <design:display_ref_in_diagram>true</design:display_ref_in_diagram>
+      </extensionElements>
+    </exclusiveGateway>
+    <startEvent id="initiate" flowable:initiator="initiator" isInterrupting="false">
+      <extensionElements>
+        <flowable:work-form-field-validation>false</flowable:work-form-field-validation>
+        <design:stencilid>StartTimerEvent</design:stencilid>
+      </extensionElements>
+      <timerEventDefinition>
+        <timeCycle>0 30 00 1/1 * ? *</timeCycle>
+      </timerEventDefinition>
+    </startEvent>
+    <endEvent id="Event_1xbvtyg">
+      <extensionElements>
+        <design:stencilid>EndNoneEvent</design:stencilid>
+      </extensionElements>
+    </endEvent>
+    <sequenceFlow id="Flow_15hjera" sourceRef="Activity_08agzh7" targetRef="Gateway_0pywbfn">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_1occees" sourceRef="Activity_0t7or05" targetRef="Event_1xbvtyg">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_1heawl6" sourceRef="Gateway_0pywbfn" targetRef="Activity_0t7or05">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+      <conditionExpression xsi:type="tFormalExpression">${phaseWorkflowsClosureInitiateFlag}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_0gc3thr" sourceRef="Gateway_0pywbfn" targetRef="Event_1xbvtyg">
+      <extensionElements>
+        <flowable:is-default-flow>true</flowable:is-default-flow>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_0dxofed" sourceRef="initiate" targetRef="Activity_08agzh7">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_PROCESS_PHASE_WORKFLOWS_CLOSURE_INITIATE">
+    <bpmndi:BPMNPlane bpmnElement="PROCESS_PHASE_WORKFLOWS_CLOSURE_INITIATE" id="BPMNPlane_PROCESS_PHASE_WORKFLOWS_CLOSURE_INITIATE">
+      <bpmndi:BPMNShape bpmnElement="Activity_08agzh7" id="BPMNShape_Activity_08agzh7">
+        <omgdc:Bounds height="80.0" width="100.0" x="220.0" y="90.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Activity_0t7or05" id="BPMNShape_Activity_0t7or05">
+        <omgdc:Bounds height="80.0" width="100.0" x="530.0" y="90.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Gateway_0pywbfn" id="BPMNShape_Gateway_0pywbfn">
+        <omgdc:Bounds height="40.0" width="40.0" x="410.0" y="110.0"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="18.0" width="108.0" x="377.0" y="164.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="initiate" id="BPMNShape_initiate">
+        <omgdc:Bounds height="30.0" width="30.0" x="134.0" y="115.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Event_1xbvtyg" id="BPMNShape_Event_1xbvtyg">
+        <omgdc:Bounds height="28.0" width="28.0" x="716.0" y="116.0"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="Flow_1heawl6" id="BPMNEdge_Flow_1heawl6">
+        <omgdi:waypoint x="450.0" y="130.0"/>
+        <omgdi:waypoint x="530.0" y="130.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_1occees" id="BPMNEdge_Flow_1occees">
+        <omgdi:waypoint x="630.0" y="130.0"/>
+        <omgdi:waypoint x="716.0" y="130.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_0gc3thr" id="BPMNEdge_Flow_0gc3thr">
+        <omgdi:waypoint x="430.0" y="110.0"/>
+        <omgdi:waypoint x="430.0" y="40.0"/>
+        <omgdi:waypoint x="730.0" y="40.0"/>
+        <omgdi:waypoint x="730.0" y="116.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_0dxofed" id="BPMNEdge_Flow_0dxofed">
+        <omgdi:waypoint x="164.0" y="130.0"/>
+        <omgdi:waypoint x="220.0" y="130.0"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_15hjera" id="BPMNEdge_Flow_15hjera">
+        <omgdi:waypoint x="320.0" y="130.0"/>
+        <omgdi:waypoint x="410.0" y="130.0"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

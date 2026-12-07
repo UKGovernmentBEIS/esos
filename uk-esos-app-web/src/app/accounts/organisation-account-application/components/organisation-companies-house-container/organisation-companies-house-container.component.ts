@@ -17,7 +17,6 @@ import { OrganisationAccountStore } from '../../+state';
   selector: 'esos-organisation-companies-house-container',
   templateUrl: './organisation-companies-house-container.component.html',
   imports: [ReactiveFormsModule, WizardStepComponent, OrganisationCompaniesHouseFormComponent],
-  standalone: true,
   providers: [organisationCompaniesHouseFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

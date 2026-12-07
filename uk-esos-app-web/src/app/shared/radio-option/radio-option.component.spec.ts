@@ -12,6 +12,7 @@ describe('RadioOptionComponent', () => {
   let fixture: ComponentFixture<TestComponent>;
 
   @Component({
+    standalone: false,
     template: `
       <form [formGroup]="testFormGroup">
         <div esos-radio-option index="0" value="pinball" formControlName="testControl" [isDisabled]="disable1">

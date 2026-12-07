@@ -8,7 +8,6 @@ import { progressUpdate2ApplicationTimelineQuery } from '@timeline/progress-upda
 
 @Component({
   selector: 'esos-pu2-group-change',
-  standalone: true,
   imports: [PageHeadingComponent, ProgressUpdateGroupChangeSummaryPageComponent],
   templateUrl: './pu2-group-change.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

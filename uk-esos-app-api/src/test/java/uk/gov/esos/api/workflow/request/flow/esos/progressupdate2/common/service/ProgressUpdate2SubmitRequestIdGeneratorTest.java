@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.junit.jupiter.MockitoExtension;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestMetadataType;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestType;
 import uk.gov.esos.api.workflow.request.flow.common.domain.dto.RequestParams;
@@ -35,7 +35,8 @@ class ProgressUpdate2SubmitRequestIdGeneratorTest {
 
     @Test
     void getTypes() {
-        assertThat(generator.getTypes()).containsExactly(RequestType.PROGRESS_UPDATE_2_P3);
+        assertThat(generator.getTypes()).containsExactlyInAnyOrder(
+        		RequestType.PROGRESS_UPDATE_2_P3, RequestType.PROGRESS_UPDATE_2_P4);
     }
 
     @Test

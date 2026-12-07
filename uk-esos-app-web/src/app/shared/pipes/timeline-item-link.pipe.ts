@@ -74,6 +74,17 @@ export class TimelineItemLinkPipe implements PipeTransform {
       case 'PROGRESS_UPDATE_2_APPLICATION_CANCELLED':
       case 'PROGRESS_UPDATE_2_P3_APPLICATION_RE_INITIATED':
         return null;
+      case 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_SUBMITTED':
+      case 'ORGANISATION_ACCOUNT_UPDATE_APPROVED':
+      case 'ORGANISATION_ACCOUNT_UPDATE_REJECTED':
+        return [routerLooks + 'timeline', value.id];
+      case 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_CANCELLED':
+      case 'PHASE_3_WORKFLOWS_CLOSURE':
+      case 'REQUEST_DISCONTINUED':
+      case 'REQUEST_WITHDRAWN':
+      case 'REQUEST_WITHDRAWN_REVERTED':
+      case 'REQUEST_CLOSED':
+        return null;
 
       default:
         throw new Error('Provide an action url');

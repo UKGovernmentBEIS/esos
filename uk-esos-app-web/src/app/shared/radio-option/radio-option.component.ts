@@ -11,6 +11,7 @@ import { FormService } from 'govuk-components';
 @Component({
   selector: 'div[esos-radio-option]',
   templateUrl: './radio-option.component.html',
+  standalone: false,
 })
 export class RadioOptionComponent implements ControlValueAccessor {
   @Input() index: string;
@@ -20,7 +21,10 @@ export class RadioOptionComponent implements ControlValueAccessor {
 
   @HostBinding('class.govuk-radios__item') readonly govukRadiosItem = true;
 
-  constructor(@Self() @Optional() readonly ngControl: NgControl, private readonly formService: FormService) {
+  constructor(
+    @Self() @Optional() readonly ngControl: NgControl,
+    private readonly formService: FormService,
+  ) {
     ngControl.valueAccessor = this;
   }
 

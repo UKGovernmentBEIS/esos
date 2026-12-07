@@ -13,7 +13,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import uk.gov.esos.api.workflow.bpmn.CamundaWorkflowService;
+import uk.gov.esos.api.workflow.bpmn.camunda.CamundaWorkflowService;
 
 @ExtendWith(MockitoExtension.class)
 class CamundaWorkflowServiceTest {

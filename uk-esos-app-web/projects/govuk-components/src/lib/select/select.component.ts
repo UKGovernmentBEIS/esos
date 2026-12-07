@@ -1,8 +1,6 @@
-import { NgClass, NgForOf, NgIf } from '@angular/common';
 import { Component, Input, Optional, Self } from '@angular/core';
 import { ControlContainer, ControlValueAccessor, NgControl, ReactiveFormsModule } from '@angular/forms';
 
-import { FormErrorDirective } from '../directives';
 import { ErrorMessageComponent } from '../error-message';
 import { FormService } from '../form';
 import { FormInput } from '../form/form-input';
@@ -17,9 +15,8 @@ import { GovukTextWidthClass } from './select.type';
 */
 @Component({
   selector: 'div[govuk-select]',
-  standalone: true,
   templateUrl: './select.component.html',
-  imports: [ReactiveFormsModule, NgClass, FormErrorDirective, NgForOf, ErrorMessageComponent, NgIf],
+  imports: [ReactiveFormsModule, ErrorMessageComponent],
 })
 export class SelectComponent extends FormInput implements ControlValueAccessor {
   @Input() options: GovukSelectOption[];

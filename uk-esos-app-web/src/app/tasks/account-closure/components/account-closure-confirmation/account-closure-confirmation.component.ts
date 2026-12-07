@@ -8,7 +8,6 @@ import { LinkDirective, PanelComponent } from 'govuk-components';
 
 @Component({
   selector: 'esos-account-closure-confirmation',
-  standalone: true,
   imports: [LinkDirective, PanelComponent, RouterLink],
   template: `
     <div class="govuk-grid-row">

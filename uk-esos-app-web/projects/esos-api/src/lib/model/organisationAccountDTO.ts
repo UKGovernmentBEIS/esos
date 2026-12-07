@@ -9,12 +9,13 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { QualificationStatusDTO } from './qualificationStatusDTO';
 
 export interface OrganisationAccountDTO {
   id?: number;
   registrationNumber?: string;
   name: string;
-  type: 'SIC' | 'OTHER';
+  type: 'SIC' | 'OTHER' | 'INV_SIC';
   otherTypeName?: string;
   codes: Array<string>;
   line1: string;
@@ -26,4 +27,5 @@ export interface OrganisationAccountDTO {
   organisationId?: string;
   status?: 'AWAITING_APPROVAL' | 'LIVE' | 'DENIED' | 'CLOSED';
   editable?: boolean;
+  qualificationStatuses: Array<QualificationStatusDTO>;
 }

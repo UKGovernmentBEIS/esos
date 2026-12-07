@@ -11,7 +11,6 @@ import { ProgressUpdate1ErrorService } from './progress-update-1-errors.service'
 
 @Component({
   selector: 'esos-progress-update-1-error',
-  standalone: true,
   imports: [ProgressUpdate1SubmitActionComponent, RouterLink],
   templateUrl: './progress-update-1-errors.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

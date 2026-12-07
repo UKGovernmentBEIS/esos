@@ -9,7 +9,6 @@ import { ItemDTO } from 'esos-api';
 
 @Component({
   selector: 'esos-related-tasks',
-  standalone: true,
   templateUrl: './related-tasks.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, DaysRemainingPipe, ItemNamePipe, ItemLinkPipe],

@@ -11,13 +11,15 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import uk.gov.esos.api.AbstractContainerBaseTest;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccount;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccountStatus;
+import uk.gov.esos.api.common.domain.Phase;
+import uk.gov.esos.api.account.organisation.domain.QualificationStatus;
 import uk.gov.esos.api.common.domain.CountyAddress;
 import uk.gov.esos.api.common.domain.dto.PagingRequest;
 import uk.gov.esos.api.common.domain.enumeration.AccountType;
 import uk.gov.esos.api.competentauthority.CompetentAuthorityEnum;
-import uk.gov.esos.api.reporting.common.domain.Phase;
 import uk.gov.esos.api.reporting.noc.common.domain.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -112,8 +114,12 @@ class NocQueryOrganisationCustomRepositoryIT extends AbstractContainerBaseTest {
                         .build())
                 .location(CompetentAuthorityEnum.ENGLAND)
                 .organisationId("ORG00000" + accountId)
-
                 .build();
+
+        organisationAccount.setQualificationStatuses(new ArrayList<>(List.of(
+                QualificationStatus.builder().account(organisationAccount).phase(Phase.PHASE_3).qualified(true).build(),
+                QualificationStatus.builder().account(organisationAccount).phase(Phase.PHASE_4).qualified(true).build())));
+
         NocEntity entity = NocEntity.builder()
                 .id("NOC000" + accountId)
                 .accountId(accountId)

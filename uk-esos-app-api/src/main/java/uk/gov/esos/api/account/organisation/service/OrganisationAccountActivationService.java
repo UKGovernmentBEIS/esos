@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccount;
+import uk.gov.esos.api.account.organisation.domain.transform.ClassificationCodesMapper;
 import uk.gov.esos.api.account.service.AccountContactUpdateService;
 import uk.gov.esos.api.authorization.operator.service.OperatorAuthorityService;
 
@@ -25,6 +26,7 @@ public class OrganisationAccountActivationService {
     public void activateAccount(Long accountId, String user) {
         OrganisationAccount account = organisationAccountQueryService.getAccountById(accountId);
         organisationAccountValidationService.validateActiveAccountRegistrationNumberExistenceForUpdate(account.getRegistrationNumber());
+        organisationAccountValidationService.validateSicCodes(ClassificationCodesMapper.toClassificationCodes(account.getClassificationCodes()));
 
         account.setAcceptedDate(LocalDateTime.now());
 

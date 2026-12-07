@@ -1,9 +1,14 @@
 import { AuthService } from '@core/services/auth.service';
-import { KeycloakService } from 'keycloak-angular';
+import { KeycloakEvent, KeycloakEventType } from 'keycloak-angular';
+import Keycloak from 'keycloak-js';
 import Mock = jest.Mock;
+import { signal } from '@angular/core';
+
 import { AuthoritiesService, TermsAndConditionsService, UsersService } from 'esos-api';
 
-export const mockKeycloakService: Record<keyof KeycloakService, Mock> = {
+export const mockKeycloakEventSignal = signal<KeycloakEvent>({ type: KeycloakEventType.KeycloakAngularInit });
+
+export const mockKeycloak: Partial<Keycloak> = {
   login: jest.fn(),
   logout: jest.fn(),
   isLoggedIn: jest.fn(),

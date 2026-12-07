@@ -24,7 +24,6 @@ import { energySavingsAchievedRecommendationsFormProvider } from './energy-savin
 @Component({
   selector: 'esos-energy-savings-achieved-recommendations',
   templateUrl: './energy-savings-achieved-recommendations.component.html',
-  standalone: true,
   imports: [GovukComponentsModule, NoDataEnteredPipe, ReactiveFormsModule, WizardStepComponent],
   providers: [energySavingsAchievedRecommendationsFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -8,9 +8,25 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 
+import java.util.Collections;
+import java.util.Map;
+
 @Configuration
 public class ReportDatasourceConfig {
     private static final  String PACKAGE = "uk.gov.esos.api";
+
+    /**
+     * On startup, Hibernate normally checks that every {@code @Entity} it knows about has
+     * a matching table (or view). {@code PACKAGE} below scans the whole app, so it finds
+     * ALL ~41 entities — but each regulator's reporting schema (e.g. sch_report_ea) only
+     * has views for the ~17 entities actually meant to be reported (see
+     * changelog_mi_reports_views.xml). Entities like AccountIdentifier were never given a
+     * view there on purpose, so without this, Hibernate fails to start looking for a view
+     * that isn't supposed to exist. This setting just turns that check off for these 5
+     * read-only datasources.
+     */
+    private static final Map<String, String> NO_SCHEMA_VALIDATION =
+            Collections.singletonMap("hibernate.hbm2ddl.auto", "none");
 
     @Bean
     @ConfigurationProperties(prefix="report-datasource-ea")
@@ -30,6 +46,7 @@ public class ReportDatasourceConfig {
                 .dataSource(reportEaDataSource())
                 .persistenceUnit("reportEa")
                 .packages(PACKAGE)
+                .properties(NO_SCHEMA_VALIDATION)
                 .build();
     }
 
@@ -51,6 +68,7 @@ public class ReportDatasourceConfig {
                 .dataSource(reportSepaDataSource())
                 .persistenceUnit("reportSepa")
                 .packages(PACKAGE)
+                .properties(NO_SCHEMA_VALIDATION)
                 .build();
     }
 
@@ -72,6 +90,7 @@ public class ReportDatasourceConfig {
                 .dataSource(reportNieaDataSource())
                 .persistenceUnit("reportNiea")
                 .packages(PACKAGE)
+                .properties(NO_SCHEMA_VALIDATION)
                 .build();
     }
 
@@ -93,6 +112,7 @@ public class ReportDatasourceConfig {
                 .dataSource(reportOpredDataSource())
                 .persistenceUnit("reportOpred")
                 .packages(PACKAGE)
+                .properties(NO_SCHEMA_VALIDATION)
                 .build();
     }
 
@@ -114,6 +134,7 @@ public class ReportDatasourceConfig {
                 .dataSource(reportNrwDataSource())
                 .persistenceUnit("reportNrw")
                 .packages(PACKAGE)
+                .properties(NO_SCHEMA_VALIDATION)
                 .build();
     }
 }

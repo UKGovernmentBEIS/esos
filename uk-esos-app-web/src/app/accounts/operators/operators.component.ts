@@ -45,6 +45,7 @@ import {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DestroySubject],
+  standalone: false,
 })
 export class OperatorsComponent implements OnInit {
   isAccountEditable$: Observable<boolean>;

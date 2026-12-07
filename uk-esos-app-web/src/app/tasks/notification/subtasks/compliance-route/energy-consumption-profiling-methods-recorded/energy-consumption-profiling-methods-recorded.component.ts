@@ -15,7 +15,6 @@ import { energyConsumptionProfilingMethodsRecordedFormProvider } from './energy-
 
 @Component({
   selector: 'esos-energy-consumption-profiling-methods-recorded',
-  standalone: true,
   imports: [SharedModule, WizardStepComponent, SkipQuestionPipe],
   templateUrl: './energy-consumption-profiling-methods-recorded.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

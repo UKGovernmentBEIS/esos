@@ -1,5 +1,5 @@
-@import 'base';
+@use 'govuk-frontend/dist/govuk/base' as govuk;
 
 .total-energy-savings-group--error-invalid-total.govuk-form-group--error ::ng-deep .govuk-input {
-  border-color: $govuk-error-colour;
+  border-color: govuk.$govuk-error-colour;
 }

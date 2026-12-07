@@ -15,7 +15,6 @@ import { addEnergyAuditFormProvider } from './add-energy-audit-form.provider';
 
 @Component({
   selector: 'esos-add-energy-audit',
-  standalone: true,
   imports: [SharedModule, WizardStepComponent],
   providers: [addEnergyAuditFormProvider],
   templateUrl: './add-energy-audit.component.html',

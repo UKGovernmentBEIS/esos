@@ -25,8 +25,8 @@ import { DateInputValidators } from './date-input.validators';
   @angular-eslint/component-selector
  */
 @Component({
-  selector: 'div[govuk-date-input]',
   standalone: true,
+  selector: 'div[govuk-date-input]',
   imports: [
     ErrorMessageComponent,
     NgIf,
@@ -187,10 +187,10 @@ export class DateInputComponent extends FormInput implements ControlValueAccesso
     const errorMessage = validationResults?.isEmpty
       ? 'Enter a date'
       : validationResults?.isIncomplete
-      ? 'Enter a full date'
-      : validationResults?.isUnrealDate
-      ? 'Enter a real date'
-      : '';
+        ? 'Enter a full date'
+        : validationResults?.isUnrealDate
+          ? 'Enter a real date'
+          : '';
     return {
       ...GovukValidators.builder(
         errorMessage,
@@ -205,8 +205,8 @@ export class DateInputComponent extends FormInput implements ControlValueAccesso
       DateInputValidators.buildDate(this.formGroup.value) < this.min
         ? `This date must be the same as or after ${this.datePipe.transform(this.min, 'd MMMM y')}`
         : DateInputValidators.buildDate(this.formGroup.value) > this.max
-        ? `This date must be the same as or before ${this.datePipe.transform(this.max, 'd MMMM y')}`
-        : '';
+          ? `This date must be the same as or before ${this.datePipe.transform(this.max, 'd MMMM y')}`
+          : '';
     return {
       ...GovukValidators.builder(
         errorMessage,

@@ -25,7 +25,6 @@ import { OrganisationDetails, OrganisationStructure } from 'esos-api';
 
 @Component({
   selector: 'esos-organisation-structure-summary-page',
-  standalone: true,
   imports: [
     LinkDirective,
     SummaryListComponent,

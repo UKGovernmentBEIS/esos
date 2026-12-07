@@ -8,7 +8,7 @@ RUN mkdir -p /mnt/rootfs
 RUN ulimit -n 1024 && dnf install --installroot /mnt/rootfs curl dos2unix findutils python3 python3-requests --releasever 9 --setopt install_weak_deps=false --nodocs -y
 RUN curl -L https://github.com/stedolan/jq/releases/download/jq-1.6/jq-linux64 -o /bin/jq
 
-FROM quay.io/keycloak/keycloak:26.1.0
+FROM quay.io/keycloak/keycloak:26.8.2
 COPY --from=ubi-micro-build /mnt/rootfs /
 COPY --from=ubi-micro-build --chown=1000:0 /bin/jq /bin/jq
 

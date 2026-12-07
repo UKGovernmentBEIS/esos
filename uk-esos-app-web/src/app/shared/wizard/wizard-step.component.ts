@@ -13,7 +13,6 @@ import { ButtonDirective, ErrorSummaryComponent, LinkDirective } from 'govuk-com
 
 @Component({
   selector: 'esos-wizard-step',
-  standalone: true,
   templateUrl: './wizard-step.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [

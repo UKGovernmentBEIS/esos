@@ -41,6 +41,7 @@ import { NOTIFY_OPERATOR_FORM, notifyOperatorFormFactory } from './notify-operat
   templateUrl: './notify-operator.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [notifyOperatorFormFactory, UserFullNamePipe],
+  standalone: false,
 })
 export class NotifyOperatorComponent implements PendingRequest, OnInit {
   @Input() taskId: number;

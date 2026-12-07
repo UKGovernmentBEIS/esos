@@ -5,9 +5,9 @@ import { RouterLink } from '@angular/router';
 import { GovukPaginationBlock } from './pagination-block.interface';
 
 @Component({
+  standalone: true,
   selector: 'govuk-pagination-block',
   templateUrl: './pagination-block.component.html',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, NgIf],
 })

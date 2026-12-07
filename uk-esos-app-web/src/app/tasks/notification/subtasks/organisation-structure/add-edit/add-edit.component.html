@@ -41,7 +41,7 @@
 
   <p class="govuk-body">or</p>
   <p class="govuk-body">Enter the organisation's activity codes</p>
-  <esos-activity-codes-input [disabled]="isChecked()"></esos-activity-codes-input>
+  <esos-activity-codes-input [disabled]="isChecked()" [allowOtherType]="true"></esos-activity-codes-input>
 
   <esos-activity-codes-guidance-template></esos-activity-codes-guidance-template>
 
@@ -55,7 +55,10 @@
   <esos-organisation-structure-help-content field="isPartOfArrangement"></esos-organisation-structure-help-content>
 
   <div class="govuk-body">
-    <p>Has this organisation ceased to be part of the highest parent group or participant since the qualification date but agreed to comply as if it were still a member?</p>
+    <p>
+      Has this organisation ceased to be part of the highest parent group or participant since the qualification date
+      but agreed to comply as if it were still a member?
+    </p>
   </div>
   <esos-boolean-radio-group controlName="hasCeasedToBePartOfGroup"></esos-boolean-radio-group>
 

@@ -16,6 +16,7 @@ describe('BooleanRadioGroupComponent', () => {
   let page: Page;
 
   @Component({
+    standalone: false,
     template: `
       <form [formGroup]="form">
         <esos-boolean-radio-group controlName="flag">

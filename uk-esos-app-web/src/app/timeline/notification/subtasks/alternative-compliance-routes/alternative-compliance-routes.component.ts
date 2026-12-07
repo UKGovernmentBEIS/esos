@@ -17,7 +17,6 @@ interface ViewModel {
 
 @Component({
   selector: 'esos-timeline-alternative-compliance-routes',
-  standalone: true,
   imports: [PageHeadingComponent, NgIf, AlternativeComplianceRoutesSummaryPageComponent],
   templateUrl: './alternative-compliance-routes.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

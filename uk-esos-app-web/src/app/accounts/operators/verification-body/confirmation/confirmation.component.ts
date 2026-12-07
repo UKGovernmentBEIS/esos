@@ -7,6 +7,7 @@ import { map } from 'rxjs';
   selector: 'esos-confirmation',
   templateUrl: './confirmation.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class ConfirmationComponent {
   @Input() verificationAccount: string;

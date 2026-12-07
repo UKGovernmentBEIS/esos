@@ -14,7 +14,6 @@ interface ViewModel {
 
 @Component({
   selector: 'esos-timeline-energy-consumption',
-  standalone: true,
   imports: [PageHeadingComponent, NgIf, EnergyConsumptionSummaryPageComponent],
   templateUrl: './energy-consumption.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

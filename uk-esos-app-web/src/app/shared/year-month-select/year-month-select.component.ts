@@ -24,7 +24,6 @@ export const DEFAULT_DATE_STRING_FORMAT = 'y-MM-dd';
   selector: 'div[esos-year-month-select]',
   templateUrl: './year-month-select.component.html',
   styleUrl: './year-month-select.component.scss',
-  standalone: true,
   imports: [ReactiveFormsModule, GovukComponentsModule],
   providers: [DestroySubject],
 })

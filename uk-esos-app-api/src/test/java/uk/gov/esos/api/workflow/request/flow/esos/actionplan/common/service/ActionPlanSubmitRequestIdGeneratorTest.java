@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.junit.jupiter.MockitoExtension;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestMetadataType;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestType;
 import uk.gov.esos.api.workflow.request.flow.common.domain.dto.RequestParams;
@@ -13,7 +13,7 @@ import uk.gov.esos.api.workflow.request.flow.esos.actionplan.phase3.common.domai
 import static org.assertj.core.api.Assertions.assertThat;
 
 @ExtendWith(MockitoExtension.class)
-public class ActionPlanSubmitRequestIdGeneratorTest {
+class ActionPlanSubmitRequestIdGeneratorTest {
 
     @InjectMocks
     private ActionPlanSubmitRequestIdGenerator generator;
@@ -36,7 +36,8 @@ public class ActionPlanSubmitRequestIdGeneratorTest {
 
     @Test
     void getTypes() {
-        assertThat(generator.getTypes()).containsExactly(RequestType.ACTION_PLAN_P3);
+        assertThat(generator.getTypes()).containsExactlyInAnyOrder(
+        		RequestType.ACTION_PLAN_P3, RequestType.ACTION_PLAN_P4);
     }
 
     @Test

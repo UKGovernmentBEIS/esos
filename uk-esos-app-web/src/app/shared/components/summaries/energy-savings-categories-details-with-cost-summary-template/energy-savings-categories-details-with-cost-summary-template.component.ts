@@ -19,7 +19,6 @@ interface DataViewModel {
 @Component({
   selector: 'esos-energy-savings-categories-details-with-cost-summary-template',
   templateUrl: './energy-savings-categories-details-with-cost-summary-template.component.html',
-  standalone: true,
   imports: [
     NgIf,
     RouterLink,

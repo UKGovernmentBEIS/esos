@@ -1,3 +1,4 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -48,5 +49,41 @@ describe('NotificationErrorComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should return the submission not allowed error for NOC1002', () => {
+    component.data = signal({
+      code: 'NOC1002',
+      message: 'Submission not allowed',
+      data: [],
+    } as NotificationErrorData);
+
+    expect(component.errorList()).toEqual([
+      {
+        data: [['Submission not allowed.']],
+        subtask: null,
+        link: null,
+      },
+    ]);
+  });
+
+  it('should return the Phase 3 Qualification Flag error for NOC1003', () => {
+    component.data = signal({
+      code: 'NOC1003',
+      message: 'Invalid Phase 3 Qualification Flag',
+      data: [],
+    } as NotificationErrorData);
+
+    expect(component.errorList()).toEqual([
+      {
+        data: [
+          [
+            'The value of the Phase 3 Qualification Flag set at Organisation Account, does not match the one under section Reporting Obligation. Please update one of them so that they match.',
+          ],
+        ],
+        subtask: null,
+        link: null,
+      },
+    ]);
   });
 });

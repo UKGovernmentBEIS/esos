@@ -7,6 +7,7 @@ import { FileUploadEvent } from '../file-input/file-upload-event';
   templateUrl: './file-upload-list.component.html',
   styleUrls: ['../multiple-file-input/multiple-file-input.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class FileUploadListComponent {
   @Input() headerSize: 'm' | 's' = 'm';

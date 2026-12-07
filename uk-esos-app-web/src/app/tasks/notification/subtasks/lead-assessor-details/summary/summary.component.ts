@@ -15,7 +15,11 @@ import { ButtonDirective } from 'govuk-components';
 
 import { LeadAssessor } from 'esos-api';
 
-import { LEAD_ASSESSOR_DETAILS_SUB_TASK, LeadAssessorDetailsCurrentStep, LeadAssessorDetailsWizardStep } from '../lead-assessor-details.helper';
+import {
+  LEAD_ASSESSOR_DETAILS_SUB_TASK,
+  LeadAssessorDetailsCurrentStep,
+  LeadAssessorDetailsWizardStep,
+} from '../lead-assessor-details.helper';
 
 interface ViewModel {
   subtaskName: string;
@@ -26,7 +30,6 @@ interface ViewModel {
 
 @Component({
   selector: 'esos-summary',
-  standalone: true,
   imports: [
     PageHeadingComponent,
     LeadAssessorDetailsSummaryPageComponent,
@@ -45,7 +48,8 @@ export default class SummaryComponent {
     data: this.store.select(notificationQuery.selectLeadAssessor)(),
     isEditable: this.store.select(requestTaskQuery.selectIsEditable)(),
     isSubTaskCompleted:
-      this.store.select(notificationQuery.selectNocSectionsCompleted)()[LEAD_ASSESSOR_DETAILS_SUB_TASK] === TaskItemStatus.COMPLETED,
+      this.store.select(notificationQuery.selectNocSectionsCompleted)()[LEAD_ASSESSOR_DETAILS_SUB_TASK] ===
+      TaskItemStatus.COMPLETED,
   }));
 
   constructor(

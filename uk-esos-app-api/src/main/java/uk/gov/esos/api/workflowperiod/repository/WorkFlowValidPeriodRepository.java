@@ -6,7 +6,9 @@ import org.springframework.transaction.annotation.Transactional;
 import uk.gov.esos.api.workflowperiod.domain.WorkFlowValidPeriod;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestType;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 @Repository
 public interface WorkFlowValidPeriodRepository  extends JpaRepository<WorkFlowValidPeriod, String> {
@@ -17,5 +19,6 @@ public interface WorkFlowValidPeriodRepository  extends JpaRepository<WorkFlowVa
     @Transactional(readOnly = true)
     Optional<WorkFlowValidPeriod> findWorkFlowValidPeriodByType(RequestType type);
 
+    List<WorkFlowValidPeriod> findByTypeIn(Set<RequestType> types);
 
 }

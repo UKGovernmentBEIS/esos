@@ -32,7 +32,11 @@ describe('DeleteNoteComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [DeleteAccountNoteComponent],
-      imports: [PageHeadingComponent, RouterTestingModule, SharedModule],
+      imports: [
+        PageHeadingComponent,
+        RouterTestingModule.withRoutes([{ path: '**', component: DeleteAccountNoteComponent }]),
+        SharedModule,
+      ],
       providers: [
         DestroySubject,
         { provide: AccountNotesService, useValue: accountNotesService },

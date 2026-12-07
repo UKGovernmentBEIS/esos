@@ -1,4 +1,3 @@
-import { I18nSelectPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, HostBinding, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
@@ -23,8 +22,7 @@ import { StatusTagColorPipe, StatusTagTextPipe } from '../../../request-task/pip
     }
     <ng-content></ng-content>
   `,
-  standalone: true,
-  imports: [GovukComponentsModule, RouterLink, StatusTagColorPipe, I18nSelectPipe, StatusTagTextPipe],
+  imports: [GovukComponentsModule, RouterLink, StatusTagColorPipe, StatusTagTextPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaskItemComponent {

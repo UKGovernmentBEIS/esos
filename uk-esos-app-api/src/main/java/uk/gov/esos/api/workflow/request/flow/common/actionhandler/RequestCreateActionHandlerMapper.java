@@ -16,10 +16,10 @@ import uk.gov.esos.api.workflow.request.core.validation.EnabledWorkflowValidator
 @AllArgsConstructor
 public class RequestCreateActionHandlerMapper {
 
-    private final List<RequestCreateActionHandler<? extends RequestCreateActionPayload>> handlers;
+    private final List<RequestAccountCreateActionHandler<? extends RequestCreateActionPayload>> handlers;
     private final EnabledWorkflowValidator enabledWorkflowValidator;
 
-    public RequestCreateActionHandler get(final RequestCreateActionType requestCreateActionType) {
+    public RequestAccountCreateActionHandler get(final RequestCreateActionType requestCreateActionType) {
 
         return handlers.stream()
             .filter(handler -> enabledWorkflowValidator.isWorkflowEnabled(requestCreateActionType.getType()))

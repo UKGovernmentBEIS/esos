@@ -11,7 +11,6 @@ import { EnergyAuditListViewModel } from './energy-audit-list.types';
 
 @Component({
   selector: 'esos-energy-audit-list',
-  standalone: true,
   imports: [SharedModule, RouterLink],
   templateUrl: './energy-audit-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -9,8 +9,11 @@ import uk.gov.esos.api.account.client.service.CompanyInformationService;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccount;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccountStatus;
 import uk.gov.esos.api.account.organisation.repository.OrganisationAccountRepository;
+import uk.gov.esos.api.common.domain.ClassificationCodes;
+import uk.gov.esos.api.common.domain.ClassificationType;
 import uk.gov.esos.api.common.exception.BusinessException;
 import uk.gov.esos.api.common.exception.ErrorCode;
+import uk.gov.esos.api.referencedata.service.SicCodeService;
 
 import java.util.List;
 
@@ -37,6 +40,9 @@ class OrganisationAccountValidationServiceTest {
 
     @Mock
     private CompanyInformationService companyInformationService;
+
+    @Mock
+    private SicCodeService sicCodeService;
 
     @Test
     void isExistingActiveAccountRegistrationNumber() {
@@ -184,5 +190,83 @@ class OrganisationAccountValidationServiceTest {
 
         verify(companyInformationService, times(1)).getCompanyProfile(registrationNbr);
         verifyNoInteractions(repository);
+    }
+
+    @Test
+    void validateSicCodes() {
+        ClassificationCodes classificationCodes = ClassificationCodes.builder()
+            .type(ClassificationType.SIC).codes(List.of("01110")).build();
+
+        service.validateSicCodes(classificationCodes);
+
+        verify(sicCodeService, times(1)).validateSicCodes(classificationCodes);
+    }
+
+    @Test
+    void validateSicCodes_invalid() {
+        ClassificationCodes classificationCodes = ClassificationCodes.builder()
+            .type(ClassificationType.SIC).codes(List.of("12345")).build();
+
+        doThrow(new BusinessException(ErrorCode.INVALID_SIC_CODES, "12345"))
+            .when(sicCodeService).validateSicCodes(classificationCodes);
+
+        BusinessException ex = assertThrows(BusinessException.class, () -> service.validateSicCodes(classificationCodes));
+
+        assertEquals(ErrorCode.INVALID_SIC_CODES, ex.getErrorCode());
+    }
+
+    @Test
+    void validateSicCodes_duplicates_throws() {
+        ClassificationCodes classificationCodes = ClassificationCodes.builder()
+            .type(ClassificationType.SIC).codes(List.of("01110", "01120", "01110", "01110")).build();
+
+        BusinessException ex = assertThrows(BusinessException.class, () -> service.validateSicCodes(classificationCodes));
+
+        assertEquals(ErrorCode.DUPLICATE_SIC_CODES, ex.getErrorCode());
+        assertThat(ex.getData()).isEqualTo(new Object[]{"01110"});
+        verifyNoInteractions(sicCodeService);
+    }
+
+    @Test
+    void validateSicCodes_unique_codes() {
+        ClassificationCodes classificationCodes = ClassificationCodes.builder()
+            .type(ClassificationType.SIC).codes(List.of("01110", "01120")).build();
+
+        service.validateSicCodes(classificationCodes);
+
+        verify(sicCodeService, times(1)).validateSicCodes(classificationCodes);
+    }
+
+    @Test
+    void validateSicCodes_null_throws() {
+        BusinessException ex = assertThrows(BusinessException.class, () -> service.validateSicCodes(null));
+
+        assertEquals(ErrorCode.INVALID_SIC_CODES, ex.getErrorCode());
+        assertThat(ex.getData()).isEqualTo(new Object[0]);
+        verifyNoInteractions(sicCodeService);
+    }
+
+    @Test
+    void validateSicCodes_otherType_throws() {
+        ClassificationCodes classificationCodes = ClassificationCodes.builder()
+            .type(ClassificationType.OTHER).otherTypeName("otherName").codes(List.of("code1", "code2")).build();
+
+        BusinessException ex = assertThrows(BusinessException.class, () -> service.validateSicCodes(classificationCodes));
+
+        assertEquals(ErrorCode.INVALID_SIC_CODES, ex.getErrorCode());
+        assertThat(ex.getData()).isEqualTo(new Object[]{"code1", "code2"});
+        verifyNoInteractions(sicCodeService);
+    }
+
+    @Test
+    void validateSicCodes_invalidSicType_throws() {
+        ClassificationCodes classificationCodes = ClassificationCodes.builder()
+            .type(ClassificationType.INV_SIC).codes(List.of("12345")).build();
+
+        BusinessException ex = assertThrows(BusinessException.class, () -> service.validateSicCodes(classificationCodes));
+
+        assertEquals(ErrorCode.INVALID_SIC_CODES, ex.getErrorCode());
+        assertThat(ex.getData()).isEqualTo(new Object[]{"12345"});
+        verifyNoInteractions(sicCodeService);
     }
 }

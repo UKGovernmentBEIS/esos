@@ -1,4 +1,4 @@
-import { CurrencyPipe, NgIf } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, Inject, Signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule, UntypedFormGroup } from '@angular/forms';
@@ -23,22 +23,17 @@ import {
 import { TASK_FORM } from '@tasks/task-form.token';
 import produce from 'immer';
 
-import { SummaryListColumnValueDirective } from 'govuk-components';
-
 import { EnergyConsumptionPotentialReduction } from 'esos-api';
 
 import { energyConsumptionReductionFormProvider } from './energy-consumption-reduction-form.provider';
 
 @Component({
   selector: 'esos-energy-consumption-reduction',
-  standalone: true,
   imports: [
     WizardStepComponent,
     EnergyConsumptionInputWithCostComponent,
     ReactiveFormsModule,
     CurrencyPipe,
-    NgIf,
-    SummaryListColumnValueDirective,
     NoDataEnteredPipe,
     NoDataEnteredForCostPipe,
   ],

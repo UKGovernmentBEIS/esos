@@ -51,7 +51,6 @@ type ViewModel = {
   selector: 'esos-request-task-page',
   templateUrl: './request-task-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
   encapsulation: ViewEncapsulation.None,
   imports: [
     PageHeadingComponent,
@@ -77,8 +76,15 @@ export class RequestTaskPageComponent {
     const timeline = this.store.select(requestTaskQuery.selectTimeline)();
     const isAssignable = this.store.select(requestTaskQuery.selectUserAssignCapable)();
     const relatedActions = this.store.select(requestTaskQuery.selectRelatedActions)();
-    const { header, warningMessage, sections, contentComponent, preContentComponent, postContentComponent } =
-      this.contentFactoryMap[requestTask.type](this.injector);
+    const {
+      header,
+      warningMessage,
+      sections,
+      contentComponent,
+      preContentComponent,
+      postContentComponent,
+      hideTimeline,
+    } = this.contentFactoryMap[requestTask.type](this.injector);
 
     return {
       requestTask,
@@ -93,7 +99,7 @@ export class RequestTaskPageComponent {
       relatedActions,
       isAssignable,
       hasRelatedTasks: relatedTasks?.length > 0,
-      hasTimeline: timeline?.length > 0,
+      hasTimeline: !hideTimeline && timeline?.length > 0,
       hasRelatedActions: relatedActions?.length > 0 || isAssignable,
     };
   });

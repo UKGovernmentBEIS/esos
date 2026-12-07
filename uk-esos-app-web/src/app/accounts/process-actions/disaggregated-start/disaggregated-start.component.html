@@ -14,7 +14,7 @@
   esosPendingButton
   govukButton
   type="button"
-  [disabled]="accountId === undefined || !this.requestType"
+  [disabled]="accountId === undefined || !requestType"
 >
   Start {{ getRequestTypeString(requestType) }}
 </button>

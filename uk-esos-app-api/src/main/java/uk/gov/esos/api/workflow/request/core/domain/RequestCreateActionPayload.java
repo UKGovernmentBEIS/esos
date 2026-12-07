@@ -7,11 +7,11 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestCreateActionPayloadType;
-import uk.gov.esos.api.workflow.request.flow.esos.progressupdate1.phase3.common.domain.ProgressUpdate1RequestCreateActionPayload;
 import uk.gov.esos.api.workflow.request.flow.common.domain.ReportRelatedRequestCreateActionPayload;
 import uk.gov.esos.api.workflow.request.flow.common.domain.RequestCreateActionEmptyPayload;
 import uk.gov.esos.api.workflow.request.flow.esos.accountorganisationopening.submit.domain.OrganisationAccountOpeningSubmitApplicationCreateActionPayload;
-import uk.gov.esos.api.workflow.request.flow.esos.progressupdate2.phase3.common.domain.ProgressUpdate2RequestCreateActionPayload;
+import uk.gov.esos.api.workflow.request.flow.esos.progressupdate1.common.domain.ProgressUpdate1RequestCreateActionPayload;
+import uk.gov.esos.api.workflow.request.flow.esos.progressupdate2.common.domain.ProgressUpdate2RequestCreateActionPayload;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME , include = JsonTypeInfo.As.EXISTING_PROPERTY, property = "payloadType", visible = true)
 @JsonSubTypes({

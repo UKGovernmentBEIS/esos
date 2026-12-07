@@ -22,6 +22,7 @@ import { GovukTableColumn, GovukValidators } from 'govuk-components';
 import { DocumentTemplatesService, NotificationTemplatesService, TemplateSearchResults } from 'esos-api';
 
 @Component({
+  standalone: false,
   selector: 'esos-templates',
   templateUrl: './templates.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

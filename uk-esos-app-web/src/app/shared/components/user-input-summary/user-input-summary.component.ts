@@ -12,7 +12,6 @@ import { ContactPersonWithoutEmailDTO } from '../summaries';
 
 @Component({
   selector: 'esos-user-input-summary-template',
-  standalone: true,
   imports: [GovukComponentsModule, NgIf, PipesModule, RouterLink],
   templateUrl: './user-input-summary.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

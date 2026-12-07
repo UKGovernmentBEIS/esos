@@ -16,7 +16,6 @@ import { RequestsService } from 'esos-api';
 
 @Component({
   selector: 'esos-reinitiate-task',
-  standalone: true,
   imports: [
     PageHeadingComponent,
     RouterLink,

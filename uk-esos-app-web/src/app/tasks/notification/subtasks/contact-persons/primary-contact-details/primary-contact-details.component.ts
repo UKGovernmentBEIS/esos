@@ -15,7 +15,6 @@ import { primaryContactDetailsFormProvider } from './primary-contact-details-for
 
 @Component({
   selector: 'esos-contact-persons-primary-details',
-  standalone: true,
   imports: [SharedModule, WizardStepComponent],
   templateUrl: './primary-contact-details.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

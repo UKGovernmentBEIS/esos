@@ -1,12 +1,15 @@
-import { DOCUMENT } from '@angular/common';
-import { Directive, HostListener, Inject } from '@angular/core';
+import { Directive, DOCUMENT, HostListener, Inject } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Directive({
   selector: 'router-outlet[esosSkipLinkFocus]',
+  standalone: false,
 })
 export class SkipLinkFocusDirective {
-  constructor(@Inject(DOCUMENT) private readonly document, private readonly router: Router) {}
+  constructor(
+    @Inject(DOCUMENT) private readonly document,
+    private readonly router: Router,
+  ) {}
 
   @HostListener('activate')
   onRouteActivation(): void {

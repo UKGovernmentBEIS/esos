@@ -17,7 +17,6 @@ import { energySavingsAchievedCategoriesExistFormProvider } from './energy-savin
 @Component({
   selector: 'esos-energy-savings-achieved-categories-exist',
   templateUrl: './energy-savings-achieved-categories-exist.component.html',
-  standalone: true,
   imports: [GovukComponentsModule, ReactiveFormsModule, SkipQuestionPipe, WizardStepComponent],
   providers: [energySavingsAchievedCategoriesExistFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,

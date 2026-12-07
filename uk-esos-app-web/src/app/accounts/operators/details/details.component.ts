@@ -20,6 +20,7 @@ import { saveNotFoundOperatorError } from '../errors/business-error';
   selector: 'esos-details',
   templateUrl: './details.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class DetailsComponent {
   userFullName: string;
@@ -51,9 +52,7 @@ export class DetailsComponent {
         ],
         jobTitle: [
           user.jobTitle,
-          [
-            GovukValidators.maxLength(255, 'Your job title should not be larger than 255 characters'),
-          ],
+          [GovukValidators.maxLength(255, 'Your job title should not be larger than 255 characters')],
         ],
         phoneNumber: [user.phoneNumber, [GovukValidators.empty('Enter your phone number'), ...phoneInputValidators]],
         mobileNumber: [user.mobileNumber, phoneInputValidators],

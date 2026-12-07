@@ -28,7 +28,6 @@ import { complianceRouteCalculationTypeMap } from './compliance-route.map';
 
 @Component({
   selector: 'esos-compliance-route-summary-page',
-  standalone: true,
   imports: [
     NgIf,
     EnergyAuditListComponent,

@@ -17,7 +17,6 @@ interface ViewModel {
 
 @Component({
   selector: 'esos-timeline-energy-savings-opportunities',
-  standalone: true,
   imports: [PageHeadingComponent, NgIf, EnergySavingsOpportunitiesSummaryPageComponent],
   templateUrl: './energy-savings-opportunities.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

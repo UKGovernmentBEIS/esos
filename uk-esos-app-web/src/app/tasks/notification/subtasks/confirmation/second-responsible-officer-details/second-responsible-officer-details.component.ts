@@ -15,7 +15,6 @@ import { SecondResponsibleOfficerDetailsFormProvider } from './second-responsibl
 @Component({
   selector: 'esos-second-responsible-officer-details',
   templateUrl: './second-responsible-officer-details.component.html',
-  standalone: true,
   imports: [SharedModule, WizardStepComponent],
   providers: [SecondResponsibleOfficerDetailsFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,

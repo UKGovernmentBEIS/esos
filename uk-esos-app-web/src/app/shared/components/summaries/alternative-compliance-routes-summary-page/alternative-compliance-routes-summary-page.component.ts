@@ -19,7 +19,6 @@ import { EnergySavingsCategoriesDetailsWithCostSummaryTemplateComponent } from '
 
 @Component({
   selector: 'esos-alternative-compliance-routes-summary-page',
-  standalone: true,
   imports: [
     NgIf,
     AssetsSummaryTemplateComponent,

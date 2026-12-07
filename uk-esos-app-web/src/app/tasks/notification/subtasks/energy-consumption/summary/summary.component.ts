@@ -28,7 +28,6 @@ interface ViewModel {
 
 @Component({
   selector: 'esos-energy-consumption-summary',
-  standalone: true,
   imports: [GovukComponentsModule, NgIf, PageHeadingComponent, EnergyConsumptionSummaryPageComponent],
   templateUrl: './summary.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -9,8 +9,11 @@ import uk.gov.esos.api.account.domain.dto.AccountSearchCriteria;
 import uk.gov.esos.api.account.organisation.domain.ClassificationCode;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccount;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccountStatus;
+import uk.gov.esos.api.common.domain.Phase;
+import uk.gov.esos.api.account.organisation.domain.QualificationStatus;
 import uk.gov.esos.api.account.organisation.domain.dto.AccountSearchResults;
 import uk.gov.esos.api.account.organisation.domain.dto.OrganisationAccountDTO;
+import uk.gov.esos.api.account.organisation.domain.dto.QualificationStatusDTO;
 import uk.gov.esos.api.account.organisation.repository.OrganisationAccountRepository;
 import uk.gov.esos.api.account.service.VerifierAccountAccessByAccountTypeService;
 import uk.gov.esos.api.authorization.core.domain.AppUser;
@@ -136,6 +139,8 @@ class OrganisationAccountQueryServiceTest {
                 .status(OrganisationAccountStatus.LIVE)
                 .classificationCodes(List.of(ClassificationCode.builder().type(ClassificationType.SIC).code("sicCode").build()))
                 .location(CompetentAuthorityEnum.WALES)
+                .qualificationStatuses(List.of(
+                        QualificationStatus.builder().phase(Phase.PHASE_3).qualified(true).build()))
                 .build();
         final OrganisationAccountDTO expected = OrganisationAccountDTO.builder()
                 .id(accountId)
@@ -152,6 +157,8 @@ class OrganisationAccountQueryServiceTest {
                 .organisationId(String.valueOf(accountId))
                 .status(OrganisationAccountStatus.LIVE)
                 .codes(ClassificationCodes.builder().type(ClassificationType.SIC).codes(List.of("sicCode")).build())
+                .qualificationStatuses(List.of(
+                        QualificationStatusDTO.builder().phase(Phase.PHASE_3).qualified(true).build()))
                 .build();
 
         when(repository.findById(accountId)).thenReturn(Optional.of(account));
@@ -200,6 +207,7 @@ class OrganisationAccountQueryServiceTest {
                 .organisationId(String.valueOf(accountId))
                 .status(OrganisationAccountStatus.LIVE)
                 .codes(ClassificationCodes.builder().type(ClassificationType.SIC).codes(List.of("sicCode")).build())
+                .qualificationStatuses(List.of())
                 .editable(false)
                 .build();
 
@@ -250,6 +258,7 @@ class OrganisationAccountQueryServiceTest {
                 .organisationId(String.valueOf(accountId))
                 .status(OrganisationAccountStatus.CLOSED)
                 .codes(ClassificationCodes.builder().type(ClassificationType.SIC).codes(List.of("sicCode")).build())
+                .qualificationStatuses(List.of())
                 .editable(false) // Assuming the user has scope and the account is not CLOSED
                 .build();
 
@@ -278,6 +287,9 @@ class OrganisationAccountQueryServiceTest {
             .registrationNumber("registrationNbr")
             .status(OrganisationAccountStatus.LIVE)
             .location(CompetentAuthorityEnum.WALES)
+            .qualificationStatuses(List.of(
+                QualificationStatus.builder().phase(Phase.PHASE_3).qualified(true).build()
+            ))
             .build();
 
         when(repository.findAllByIdIn(accountIds)).thenReturn(List.of(organisationAccount));

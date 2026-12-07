@@ -11,6 +11,7 @@ import { UsersSecuritySetupService } from 'esos-api';
   selector: 'esos-reset-two-fa',
   templateUrl: './reset-two-fa.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class ResetTwoFaComponent {
   isSummaryDisplayed$ = new BehaviorSubject<boolean>(false);

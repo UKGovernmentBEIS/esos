@@ -43,4 +43,21 @@ describe('DetailsComponent', () => {
 
     expect(element.querySelector('.govuk-details__summary-text').textContent).toEqual(testComponent.summary);
   });
+
+  it('should be closed by default', () => {
+    const details: HTMLDetailsElement = fixture.nativeElement.querySelector('details');
+
+    expect(component.open).toBe(false);
+    expect(details.open).toBe(false);
+  });
+
+  it('should be open when open input is true', () => {
+    const detailsFixture = TestBed.createComponent(DetailsComponent);
+    detailsFixture.componentRef.setInput('open', true);
+    detailsFixture.detectChanges();
+
+    const details: HTMLDetailsElement = detailsFixture.nativeElement.querySelector('details');
+
+    expect(details.open).toBe(true);
+  });
 });

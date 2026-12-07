@@ -29,6 +29,7 @@ import { workflowTypesDomainMap } from './workflowTypesMap';
   selector: 'esos-workflows',
   templateUrl: './workflows.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class WorkflowsComponent implements OnInit {
   readonly workflowStatusesTagMap = statusesTagMap;
@@ -42,7 +43,10 @@ export class WorkflowsComponent implements OnInit {
   private searchTypes$ = new BehaviorSubject<RequestDetailsDTO['requestType'][]>([]);
   private searchStatuses$ = new BehaviorSubject<RequestSearchByAccountCriteria['requestStatuses'][]>([]);
 
-  constructor(private readonly accountsStore: AccountsStore, private readonly requestsService: RequestsService) {}
+  constructor(
+    private readonly accountsStore: AccountsStore,
+    private readonly requestsService: RequestsService,
+  ) {}
 
   ngOnInit(): void {
     this.accountId$ = this.accountsStore.pipe(

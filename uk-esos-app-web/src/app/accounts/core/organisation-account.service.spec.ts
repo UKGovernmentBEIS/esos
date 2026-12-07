@@ -61,6 +61,10 @@ describe('OrganisationAccountService', () => {
         type: 'OTHER',
         otherTypeName: 'some classification name',
         codes: ['CodeA', 'CodeB', 'CodeC'],
+        qualificationStatus: [
+          { phase: 'PHASE_3', qualified: true, reason: null },
+          { phase: 'PHASE_4', qualified: false, reason: 'Did not meet the turnover threshold' },
+        ],
       };
 
       const result = service['mapApplication'](state, 'ORGANISATION_ACCOUNT_CREATION_REQUEST_CREATE_ACTION_PAYLOAD');
@@ -77,6 +81,10 @@ describe('OrganisationAccountService', () => {
         type: 'OTHER',
         otherTypeName: 'some classification name',
         codes: ['CodeA', 'CodeB', 'CodeC'],
+        qualificationStatuses: [
+          { phase: 'PHASE_3', qualified: true, reason: undefined },
+          { phase: 'PHASE_4', qualified: false, reason: 'Did not meet the turnover threshold' },
+        ],
       });
     });
   });

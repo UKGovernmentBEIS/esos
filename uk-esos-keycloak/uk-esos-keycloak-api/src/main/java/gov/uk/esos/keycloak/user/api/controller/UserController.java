@@ -16,7 +16,9 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
 import java.util.List;
+import org.keycloak.representations.idm.OAuth2ErrorRepresentation;
 
 public class UserController {
 
@@ -64,8 +66,15 @@ public class UserController {
     @Path("/otp/validation")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
-    public void validateUserOtp(UserOtpValidationDTO userOtpValidationDTO) {
-        userOtpService.validateUserOtp(userOtpValidationDTO);
+    public Response validateUserOtp(UserOtpValidationDTO userOtpValidationDTO) {
+        if (userOtpService.validateUserOtp(userOtpValidationDTO)) {
+            return Response.noContent().build();
+        }
+        // Same response as Keycloak's error handler gives for BadRequestException("Invalid OTP"),
+        // but returned rather than thrown so that the brute force failure count is committed
+        OAuth2ErrorRepresentation error = new OAuth2ErrorRepresentation();
+        error.setError("Invalid OTP");
+        return Response.status(Response.Status.BAD_REQUEST).type(MediaType.APPLICATION_JSON_TYPE).entity(error).build();
     }
 
 }

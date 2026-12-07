@@ -22,7 +22,6 @@ import { energySavingsAchievedCategoriesFormProvider } from './energy-savings-ac
 @Component({
   selector: 'esos-energy-savings-achieved-categories',
   templateUrl: './energy-savings-achieved-categories.component.html',
-  standalone: true,
   imports: [
     GovukComponentsModule,
     ReactiveFormsModule,

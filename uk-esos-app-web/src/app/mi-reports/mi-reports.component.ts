@@ -13,6 +13,7 @@ import { createTablePage, miReportTypeDescriptionMap, miReportTypeLinkMap } from
   selector: 'esos-mi-reports',
   templateUrl: './mi-reports.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class MiReportsComponent {
   private data$: Observable<MiReportSearchResult[]> = this.route.data.pipe(map((data) => data.miReports));

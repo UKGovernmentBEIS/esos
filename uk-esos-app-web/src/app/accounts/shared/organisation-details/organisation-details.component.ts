@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, viewChild } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 
 import { ActivityCodesGuidanceTemplateComponent } from '@shared/components/activity-codes-guidance-template/activity-codes-guidance-template.component';
@@ -13,14 +13,22 @@ import { WizardStepComponent } from '@shared/wizard/wizard-step.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SharedModule, WizardStepComponent, ActivityCodesInputComponent, ActivityCodesGuidanceTemplateComponent],
   providers: [organisationDetailsFormProvider],
-  standalone: true,
 })
 export class OrganisationDetailsComponent {
   @Input() headerCaption: string;
   @Input() form: UntypedFormGroup;
+  @Input() showCancelLink: boolean = true;
+  @Input() showReturnLink = false;
   @Output() readonly submitForm = new EventEmitter<UntypedFormGroup>();
+
+  private readonly wizardStep = viewChild(WizardStepComponent);
 
   submit(): void {
     this.submitForm.emit(this.form);
+  }
+
+  showErrorSummary(): void {
+    this.form.markAllAsTouched();
+    this.wizardStep()?.isSummaryDisplayedSubject.next(true);
   }
 }

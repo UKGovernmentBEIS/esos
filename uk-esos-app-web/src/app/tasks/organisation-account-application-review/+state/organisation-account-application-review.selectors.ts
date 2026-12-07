@@ -1,5 +1,6 @@
 import { requestTaskQuery, RequestTaskState } from '@common/request-task/+state';
 import { createDescendingSelector, createSelector, StateSelector } from '@common/store';
+import { QualificationStatus } from '@shared/interfaces';
 
 import { CountyAddressDTO, OrganisationAccountDTO } from 'esos-api';
 
@@ -55,6 +56,16 @@ const selectCodes: StateSelector<RequestTaskState, OrganisationAccountDTO['codes
 
 const selectIsEditable: StateSelector<RequestTaskState, boolean> = createSelector((state) => state?.isEditable);
 
+const selectQualificationStatus: StateSelector<RequestTaskState, QualificationStatus> = createDescendingSelector(
+  selectPayload,
+  (payload) =>
+    (payload.account.qualificationStatuses ?? []).map((entry) => ({
+      phase: entry.phase,
+      qualified: entry.qualified,
+      reason: entry.reason ?? null,
+    })),
+);
+
 export const organisationAccountReviewQuery = {
   selectPayload,
   selectName,
@@ -66,4 +77,5 @@ export const organisationAccountReviewQuery = {
   selectOtherTypeName,
   selectCodes,
   selectIsEditable,
+  selectQualificationStatus,
 };

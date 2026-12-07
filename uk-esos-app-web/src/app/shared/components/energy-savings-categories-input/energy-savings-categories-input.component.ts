@@ -9,7 +9,6 @@ import { TextInputComponent } from 'govuk-components';
 @Component({
   selector: 'esos-energy-savings-categories-input',
   templateUrl: './energy-savings-categories-input.component.html',
-  standalone: true,
   imports: [ReactiveFormsModule, TextInputComponent],
   viewProviders: [existingControlContainer],
 })

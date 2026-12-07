@@ -43,6 +43,9 @@ public class OrganisationAccountOpeningAmendApplicationActionHandler implements
                 (OrganisationAccountOpeningApplicationRequestTaskPayload) requestTask.getPayload();
         OrganisationAccountDTO updatedAccountDTO = ORGANISATION_ACCOUNT_OPENING_REVIEW_MAPPER.toAccountOrganisationDTO(
                 updatedAccountPayload, taskPayload.getAccount().getRegistrationNumber(), taskPayload.getAccount().getCompetentAuthority());
+        // OrganisationAccountAmendPayload doesn't carry qualification status (not editable in this flow) -
+        // carry the existing value forward so it isn't wiped out by the mapping above.
+        updatedAccountDTO.setQualificationStatuses(taskPayload.getAccount().getQualificationStatuses());
 
         // Amend existing account
         organisationAccountAmendService.amendAccount(request.getAccountId(), updatedAccountDTO);

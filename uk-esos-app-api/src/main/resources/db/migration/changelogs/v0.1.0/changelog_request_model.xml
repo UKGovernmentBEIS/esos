@@ -291,5 +291,49 @@
             </sql>
         </rollback>
     </changeSet>
-    
+
+    <changeSet id="0_1_0_add_engine_column_in_request_table" author="P35066">
+        <addColumn tableName="request">
+            <column name="engine" type="varchar(255)" remarks="The engine type (e.g. camunda, flowable)">
+            </column>
+        </addColumn>
+        <update tableName="request">
+            <column name="engine" value="CAMUNDA"/>
+        </update>
+        <addNotNullConstraint tableName="request" columnName="engine" />
+        <rollback>
+            <sql>
+                alter table request
+                drop column if exists engine;
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_1_0_rename_request_action_ORGANISATION_ACCOUNT_UPDATE_APPLICATION_COMPLETED_to_SUBMITTED" author="stylianos.ntouvos@keyes.eu">
+        <comment>
+            Migrate existing ORGANISATION_ACCOUNT_UPDATE_APPLICATION_COMPLETED timeline events (type and payloadType)
+            to ORGANISATION_ACCOUNT_UPDATE_APPLICATION_SUBMITTED. The view rules are renamed in changelog_authorization_rules_esos.xml.
+        </comment>
+        <sql>
+            update request_action
+            set type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_SUBMITTED'
+            where type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_COMPLETED';
+
+            update request_action
+            set payload = jsonb_set(payload, '{payloadType}', '"ORGANISATION_ACCOUNT_UPDATE_APPLICATION_SUBMITTED_PAYLOAD"')
+            where payload ->> 'payloadType' = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_COMPLETED_PAYLOAD';
+        </sql>
+        <rollback>
+            <sql>
+                update request_action
+                set payload = jsonb_set(payload, '{payloadType}', '"ORGANISATION_ACCOUNT_UPDATE_APPLICATION_COMPLETED_PAYLOAD"')
+                where payload ->> 'payloadType' = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_SUBMITTED_PAYLOAD';
+
+                update request_action
+                set type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_COMPLETED'
+                where type = 'ORGANISATION_ACCOUNT_UPDATE_APPLICATION_SUBMITTED';
+            </sql>
+        </rollback>
+    </changeSet>
+
 </databaseChangeLog>

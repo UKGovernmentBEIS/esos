@@ -45,18 +45,14 @@ describe('ShowCodesComponent', () => {
   });
 
   it('should show the content', () => {
-    expect(element.querySelector('.govuk-accordion-nav__chevron--down')).toBeTruthy;
-    expect(element.querySelector('.govuk-accordion__show-all-text').textContent.trim()).toEqual(
-      'Show activity codes',
-    );
+    expect(element.querySelector('.govuk-accordion-nav__chevron--down')).toBeTruthy();
+    expect(element.querySelector('.govuk-accordion__show-all-text').textContent.trim()).toEqual('Show activity codes');
 
     element.querySelector('button').click();
     fixture.detectChanges();
 
-    expect(element.querySelector('.govuk-accordion-nav__chevron--down')).toBeFalsy;
-    expect(element.querySelector('.govuk-accordion__show-all-text').textContent.trim()).toEqual(
-      'Hide activity codes',
-    );
+    expect(element.querySelector('.govuk-accordion-nav__chevron--down')).toBeFalsy();
+    expect(element.querySelector('.govuk-accordion__show-all-text').textContent.trim()).toEqual('Hide activity codes');
 
     expect(element.querySelector('.govuk-accordion__section-content').textContent.trim()).toEqual('SIC:  111111');
 

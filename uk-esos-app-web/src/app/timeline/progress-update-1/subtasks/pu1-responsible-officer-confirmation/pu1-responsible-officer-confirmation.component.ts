@@ -8,7 +8,6 @@ import { progressUpdate1ApplicationTimelineQuery } from '@timeline/progress-upda
 
 @Component({
   selector: 'esos-pu1-responsible-officer-confirmation',
-  standalone: true,
   imports: [PageHeadingComponent, ProgressUpdateResponsibleOfficerConfirmationComponent],
   templateUrl: './pu1-responsible-officer-confirmation.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

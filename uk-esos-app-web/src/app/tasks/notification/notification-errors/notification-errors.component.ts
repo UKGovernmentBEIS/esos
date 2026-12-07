@@ -10,7 +10,6 @@ import { NotificationErrorService } from './notification-errors.service';
 
 @Component({
   selector: 'esos-notification-error',
-  standalone: true,
   imports: [NgIf, NgFor, NotificationSubmitActionComponent, RouterLink],
   templateUrl: './notification-errors.component.html',
   styles: [
@@ -38,6 +37,20 @@ export class NotificationErrorComponent implements OnDestroy {
 
     if (errorData?.code === 'NOC1002') {
       return [{ data: [['Submission not allowed.']], subtask: null, link: null }];
+    }
+
+    if (errorData?.code === 'NOC1003') {
+      return [
+        {
+          data: [
+            [
+              'The value of the Phase 3 Qualification Flag set at Organisation Account, does not match the one under section Reporting Obligation. Please update one of them so that they match.',
+            ],
+          ],
+          subtask: null,
+          link: null,
+        },
+      ];
     }
 
     const list = [];

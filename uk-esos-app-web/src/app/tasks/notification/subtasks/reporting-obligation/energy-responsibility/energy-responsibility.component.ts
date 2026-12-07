@@ -20,7 +20,6 @@ import { EnergyResponsibilityFormModel, energyResponsibilityFormProvider } from 
 
 @Component({
   selector: 'esos-energy-responsibility',
-  standalone: true,
   imports: [WizardStepComponent, FormsModule, RadioComponent, RadioOptionComponent, ReactiveFormsModule],
   templateUrl: './energy-responsibility.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

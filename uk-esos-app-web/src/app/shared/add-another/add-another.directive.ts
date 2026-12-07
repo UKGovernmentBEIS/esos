@@ -9,7 +9,10 @@ import {
   SimpleChanges,
 } from '@angular/core';
 
-@Directive({ selector: '[esosAddAnother]' })
+@Directive({
+  selector: '[esosAddAnother]',
+  standalone: false,
+})
 export class AddAnotherDirective implements AfterViewInit, OnChanges {
   @Input() heading: HTMLElement;
 

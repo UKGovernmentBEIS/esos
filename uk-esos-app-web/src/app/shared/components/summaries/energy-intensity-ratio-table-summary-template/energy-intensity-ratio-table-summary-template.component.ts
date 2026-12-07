@@ -19,7 +19,6 @@ import { EnergyIntensityRatioDetails } from 'esos-api';
 @Component({
   selector: 'esos-energy-intensity-ratio-table-summary-template',
   templateUrl: './energy-intensity-ratio-table-summary-template.component.html',
-  standalone: true,
   styles: [
     `
       .additional-info-bottom-margin {

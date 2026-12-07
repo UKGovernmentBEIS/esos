@@ -5,14 +5,14 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import uk.gov.esos.api.authorization.core.domain.AppUser;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 import uk.gov.esos.api.workflow.request.StartProcessRequestService;
 import uk.gov.esos.api.workflow.request.core.domain.Request;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestCreateActionType;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestMetadataType;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestPayloadType;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestType;
-import uk.gov.esos.api.workflow.request.flow.common.actionhandler.RequestCreateActionHandler;
+import uk.gov.esos.api.workflow.request.flow.common.actionhandler.RequestAccountCreateActionHandler;
 import uk.gov.esos.api.workflow.request.flow.common.domain.RequestCreateActionEmptyPayload;
 import uk.gov.esos.api.workflow.request.flow.common.domain.dto.RequestParams;
 import uk.gov.esos.api.workflow.request.flow.esos.noc.phase3.common.domain.NotificationOfComplianceP3RequestMetadata;
@@ -21,7 +21,7 @@ import uk.gov.esos.api.workflow.request.flow.esos.noc.phase3.common.domain.Notif
 @Component
 @RequiredArgsConstructor
 public class NotificationOfComplianceP3SubmitApplicationCreateActionHandler
-        implements RequestCreateActionHandler<RequestCreateActionEmptyPayload> {
+        implements RequestAccountCreateActionHandler<RequestCreateActionEmptyPayload> {
 
     private final StartProcessRequestService startProcessRequestService;
 

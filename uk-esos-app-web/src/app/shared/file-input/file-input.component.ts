@@ -26,6 +26,7 @@ import { FileUpload, FileUploadEvent } from './file-upload-event';
   templateUrl: './file-input.component.html',
   styleUrls: ['../multiple-file-input/multiple-file-input.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class FileInputComponent implements OnInit, ControlValueAccessor {
   @Input() listTitle: string;

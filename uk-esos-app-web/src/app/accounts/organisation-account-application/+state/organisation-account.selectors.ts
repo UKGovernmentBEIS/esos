@@ -1,4 +1,5 @@
 import { createSelector, StateSelector } from '@common/store';
+import { QualificationStatus } from '@shared/interfaces';
 
 import { CountyAddressDTO, OrganisationAccountDTO } from 'esos-api';
 
@@ -25,10 +26,14 @@ const selectCompetentAuthority: StateSelector<
   OrganisationAccountDTO['competentAuthority']
 > = createSelector((state) => state.competentAuthority);
 
+const selectQualificationStatus: StateSelector<OrganisationAccountOpeningApplicationState, QualificationStatus> =
+  createSelector((state) => state.qualificationStatus);
+
 export const organisationAccountQuery = {
   selectRegistrationStatus,
   selectRegistrationNumber,
   selectName,
   selectAddress,
   selectCompetentAuthority,
+  selectQualificationStatus,
 };

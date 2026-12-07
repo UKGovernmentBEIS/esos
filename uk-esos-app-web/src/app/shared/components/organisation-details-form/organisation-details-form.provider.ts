@@ -3,9 +3,8 @@ import { UntypedFormBuilder } from '@angular/forms';
 import { ORGANISATION_ACCOUNT_FORM } from '@accounts/core/organisation-account-form.token';
 import { addCodeFormControl } from '@shared/components/activity-codes-input/activity-codes-input';
 import {
-  otherTypeNameRequiredConditionallyValidator,
-  otherTypeNameValidators,
   typeValidators,
+  uniqueCodesValidator,
 } from '@shared/components/activity-codes-input/activity-codes-input.validators';
 import {
   ORGANISATION_ACCOUNT_STATE_PROVIDER,
@@ -19,7 +18,7 @@ export const organisationDetailsFormProvider = {
   deps: [UntypedFormBuilder, ORGANISATION_ACCOUNT_STATE_PROVIDER],
   useFactory: (fb: UntypedFormBuilder, stateProvider: OrganisationAccountStateProvider) => {
     const address = stateProvider.address;
-    const codes = stateProvider.codes;
+    const codes = stateProvider.type === 'OTHER' ? [] : stateProvider.codes;
 
     /**
      * Map existing Codes[] to FormArray.
@@ -37,9 +36,8 @@ export const organisationDetailsFormProvider = {
             GovukValidators.maxLength(255, 'The registered name should not be more than 255 characters'),
           ],
         ],
-        type: [stateProvider.type, typeValidators],
-        otherTypeName: [stateProvider.otherTypeName, otherTypeNameValidators],
-        codes: fb.array(codeFormControls),
+        type: ['SIC', typeValidators],
+        codes: fb.array(codeFormControls, { validators: [uniqueCodesValidator()] }),
         addressDetails: fb.group({
           line1: [
             address?.line1 ?? null,
@@ -69,7 +67,7 @@ export const organisationDetailsFormProvider = {
           ],
         }),
       },
-      { updateOn: 'change', validators: [otherTypeNameRequiredConditionallyValidator()] },
+      { updateOn: 'change' },
     );
   },
 };

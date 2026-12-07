@@ -104,10 +104,26 @@ describe('ProcessActionsComponent', () => {
       );
     }
 
+    get availableTaskGroupHeadings(): string[] {
+      return this.queryAll<HTMLHeadingElement>('.govuk-grid-column-two-thirds > h2.govuk-heading-l').map((item) =>
+        item.textContent.trim(),
+      );
+    }
+
     get errorListContents(): string[] {
       return this.queryAll<HTMLLIElement>('.govuk-grid-column-full > .govuk-list > li').map((item) =>
         item.textContent.trim(),
       );
+    }
+
+    get disaggregatedTriggerPointContents(): string[] {
+      return this.queryAll<HTMLAnchorElement>('.govuk-grid-column-full a.govuk-body').map((item) =>
+        item.textContent.trim(),
+      );
+    }
+
+    get relatedActionsContents(): string[] {
+      return this.queryAll<HTMLAnchorElement>('.govuk-grid-column-one-third a').map((item) => item.textContent.trim());
     }
   }
 
@@ -121,6 +137,12 @@ describe('ProcessActionsComponent', () => {
       expect(component).toBeTruthy();
     });
 
+    it('should display related actions', async () => {
+      await createModule('OPERATOR');
+
+      expect(page.relatedActionsContents).toEqual(['Guidance about the tasks']);
+    });
+
     it('should retrieve available workflows and display them as expected', async () => {
       await createModule('OPERATOR', {
         ACTION_PLAN_P3: { valid: true },
@@ -128,13 +150,33 @@ describe('ProcessActionsComponent', () => {
         PROGRESS_UPDATE_1_P3: { valid: true },
       });
 
-      expect(page.availableTaskTitles).toEqual([
-        'Phase 3 Notification',
-        'Phase 3 Action Plan',
-        'Phase 3 Progress Update 1',
+      expect(page.availableTaskTitles).toEqual(['Notification of Compliance', 'Action Plan', 'Progress Update 1']);
+      expect(page.buttonContents).toEqual([
+        'Start notification of compliance',
+        'Start action plan',
+        'Start progress update 1',
       ]);
-      expect(page.buttonContents).toEqual(['Start', 'Start', 'Start']);
       expect(page.errorListContents).toEqual([]);
+    });
+
+    it('should group available workflows by phase and display Phase 4 before Phase 3', async () => {
+      await createModule('OPERATOR', {
+        NOTIFICATION_OF_COMPLIANCE_P3: { valid: true },
+        ACTION_PLAN_P4: { valid: true },
+        NOTIFICATION_OF_COMPLIANCE_P4: { valid: true },
+      });
+
+      expect(page.availableTaskGroupHeadings).toEqual(['Phase 4', 'Phase 3']);
+      expect(page.availableTaskTitles).toEqual([
+        'Notification of Compliance',
+        'Action Plan',
+        'Notification of Compliance',
+      ]);
+      expect(page.buttonContents).toEqual([
+        'Start notification of compliance',
+        'Start action plan',
+        'Start notification of compliance',
+      ]);
     });
 
     it('should retrieve available workflows and display error that the workflow cannot be started', async () => {
@@ -154,17 +196,48 @@ describe('ProcessActionsComponent', () => {
 
     it('should retrieve available workflows and display error when another process is in progress', async () => {
       await createModule('OPERATOR', {
-        ACTION_PLAN_P3: { valid: false, requests: ['ACTION_PLAN_P3'] },
-        NOTIFICATION_OF_COMPLIANCE_P3: { valid: false, requests: ['ACTION_PLAN_P3'] },
-        PROGRESS_UPDATE_1_P3: { valid: false, requests: ['ACTION_PLAN_P3'] },
+        ACTION_PLAN_P3: { valid: false, blockingRequests: ['ACTION_PLAN_P3'] },
+        NOTIFICATION_OF_COMPLIANCE_P3: { valid: false, blockingRequests: ['ACTION_PLAN_P3'] },
+        PROGRESS_UPDATE_1_P3: { valid: false, blockingRequests: ['ACTION_PLAN_P3'] },
       });
 
       expect(page.buttonContents).toEqual([]);
       expect(page.errorListContents).toEqual([
-        "You cannot start the Notification of Compliance if you haven't submitted the Action Plan.",
-        'You cannot start the Action Plan process as it is already in progress or has been completed.',
+        'You cannot start the Notification of Compliance as there is a Action Plan already in progress or completed.',
+        'You cannot start the Action Plan as it is already in progress or has been completed.',
+        'You cannot start the Progress Update 1 as there is a Action Plan already in progress or completed.',
+      ]);
+    });
+
+    it('should show prerequisite errors and the disaggregated trigger point for a valid progress update', async () => {
+      await createModule('OPERATOR', {
+        PROGRESS_UPDATE_1_P3: {
+          valid: true,
+          prerequisiteRequests: ['ACTION_PLAN_P3'],
+        },
+      });
+
+      expect(page.buttonContents).toEqual([]);
+      expect(page.errorListContents).toEqual([
         "You cannot start the Progress Update 1 if you haven't submitted the Action Plan.",
       ]);
+      expect(page.disaggregatedTriggerPointContents).toEqual([
+        'I want to start Progress Update 1 as disaggregated undertaking',
+      ]);
+    });
+
+    it('should display the blocking prerequisite message for an invalid progress update', async () => {
+      await createModule('OPERATOR', {
+        PROGRESS_UPDATE_1_P3: {
+          valid: false,
+          prerequisiteRequests: ['ACTION_PLAN_P3'],
+        },
+      });
+
+      expect(page.errorListContents).toEqual([
+        "You cannot start the Progress Update 1 if you haven't submitted the Action Plan.",
+      ]);
+      expect(page.disaggregatedTriggerPointContents).toEqual([]);
     });
 
     it('should retrieve available workflows and display message when no tasks are available', async () => {
@@ -213,6 +286,12 @@ describe('ProcessActionsComponent', () => {
       expect(component).toBeTruthy();
     });
 
+    it('should not display related actions', async () => {
+      await createModule('REGULATOR');
+
+      expect(page.relatedActionsContents).toEqual([]);
+    });
+
     it('should retrieve available workflows and display them as expected', async () => {
       await createModule('REGULATOR', { ACCOUNT_CLOSURE: { valid: true } });
 
@@ -225,13 +304,13 @@ describe('ProcessActionsComponent', () => {
       await createModule('REGULATOR', {
         ACCOUNT_CLOSURE: {
           valid: false,
-          requests: ['ACCOUNT_CLOSURE'],
+          blockingRequests: ['ACCOUNT_CLOSURE'],
         },
       });
 
       expect(page.buttonContents).toEqual([]);
       expect(page.errorListContents).toEqual([
-        'You cannot start the Account closure process as it is already in progress or has been completed.',
+        'You cannot start the Account closure as it is already in progress or has been completed.',
       ]);
     });
 

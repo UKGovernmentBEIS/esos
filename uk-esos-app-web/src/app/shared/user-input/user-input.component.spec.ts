@@ -82,6 +82,7 @@ describe('UserInputComponent', () => {
   }
 
   @Component({
+    standalone: false,
     template: `
       <form id="national-group" [formGroup]="nationalForm">
         <esos-user-input phoneType="national"></esos-user-input>

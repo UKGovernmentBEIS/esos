@@ -11,10 +11,6 @@ import {
   SummaryListColumnDirective,
   SummaryListColumnValueDirective,
   SummaryListComponent,
-  SummaryListRowActionsDirective,
-  SummaryListRowDirective,
-  SummaryListRowKeyDirective,
-  SummaryListRowValueDirective,
 } from 'govuk-components';
 
 import { ContactPerson, ContactPersons, CountyAddressDTO, PhoneNumberDTO } from 'esos-api';
@@ -30,14 +26,9 @@ export interface ContactPersonWithoutEmailDTO {
 
 @Component({
   selector: 'esos-contact-persons-summary-page',
-  standalone: true,
   imports: [
     LinkDirective,
     SummaryListComponent,
-    SummaryListRowDirective,
-    SummaryListRowKeyDirective,
-    SummaryListRowValueDirective,
-    SummaryListRowActionsDirective,
     SummaryListColumnDirective,
     SummaryListColumnValueDirective,
     SummaryListColumnActionsDirective,

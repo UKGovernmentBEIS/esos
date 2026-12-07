@@ -13,8 +13,8 @@ import {
 import { GovukTableColumn, SortEvent } from './table.interface';
 
 @Component({
-  selector: 'govuk-table',
   standalone: true,
+  selector: 'govuk-table',
   imports: [NgForOf, NgIf, NgTemplateOutlet],
   templateUrl: './table.component.html',
   styleUrls: ['./table.component.scss'],

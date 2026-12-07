@@ -9,7 +9,6 @@ import uk.gov.esos.api.workflow.request.core.domain.RequestTask;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestActionType;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestStatus;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestTaskActionType;
-import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestType;
 import uk.gov.esos.api.workflow.request.core.service.RequestQueryService;
 import uk.gov.esos.api.workflow.request.core.service.RequestService;
 import uk.gov.esos.api.workflow.request.core.service.RequestTaskService;
@@ -57,7 +56,7 @@ public class AccountClosureApplicationSubmitActionHandler implements RequestTask
     }
 
     private void handleRelatedOpenWorkFlows(Long accountId){
-        List<Request> activeRequests = requestQueryService.findInProgressRequestsByAccount(accountId);
+        List<Request> activeRequests = requestQueryService.findRequestsByAccountAndStatus(accountId, RequestStatus.IN_PROGRESS);
 
         activeRequests
                 .forEach(request -> {

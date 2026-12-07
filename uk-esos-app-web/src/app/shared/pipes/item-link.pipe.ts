@@ -20,6 +20,7 @@ export class ItemLinkPipe implements PipeTransform {
       case 'ACCOUNT_CLOSURE':
       case 'PROGRESS_UPDATE_1_P3':
       case 'PROGRESS_UPDATE_2_P3':
+      case 'ORGANISATION_ACCOUNT_UPDATE':
         return [routerLooks + 'tasks', value.taskId];
 
       default:

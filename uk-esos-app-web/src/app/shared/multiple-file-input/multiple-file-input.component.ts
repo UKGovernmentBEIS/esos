@@ -33,10 +33,12 @@ import { FileUpload, FileUploadEvent } from '../file-input/file-upload-event';
   @typescript-eslint/no-empty-function
  */
 @Component({
+  // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'esos-multiple-file-input[baseDownloadUrl]',
   templateUrl: './multiple-file-input.component.html',
   styleUrls: ['./multiple-file-input.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class MultipleFileInputComponent implements ControlValueAccessor, OnInit {
   @Input() headerSize: 'm' | 's' = 'm';
@@ -187,6 +189,6 @@ export class MultipleFileInputComponent implements ControlValueAccessor, OnInit 
 
     return rowErrors.length === 0
       ? null
-      : rowErrors.reduce((acc, [key, value]) => ({ ...(acc ? acc : {}), [key]: value } as any), null);
+      : rowErrors.reduce((acc, [key, value]) => ({ ...(acc ? acc : {}), [key]: value }) as any, null);
   }
 }

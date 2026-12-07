@@ -16,6 +16,7 @@ import { CookiesService } from './cookies.service';
     </govuk-cookies-pop-up>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class CookiesContainerComponent {
   constructor(

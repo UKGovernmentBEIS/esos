@@ -72,5 +72,4 @@ public class OrganisationAccountController {
         @RequestParam("reg_nbr") @Parameter(name ="reg_nbr", description = "The registration number", required = true) @NotBlank String registrationNumber) {
         return new ResponseEntity<>(validationService.isExistingActiveAccountRegistrationNumber(registrationNumber), HttpStatus.OK);
     }
-
 }

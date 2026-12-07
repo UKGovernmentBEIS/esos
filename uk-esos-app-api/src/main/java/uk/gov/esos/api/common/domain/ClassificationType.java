@@ -3,5 +3,6 @@ package uk.gov.esos.api.common.domain;
 public enum ClassificationType {
 
 	SIC,
-	OTHER
+	OTHER,
+	INV_SIC
 }

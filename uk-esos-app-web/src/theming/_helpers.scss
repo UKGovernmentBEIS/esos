@@ -1,3 +1,4 @@
+@use 'govuk-frontend/dist/govuk/all' as govuk;
 /**
 Helper classes that were not covered through govuk-components
  */
@@ -21,8 +22,8 @@ Helper classes that were not covered through govuk-components
 .row-flex {
   display: flex;
   flex-wrap: wrap;
-  margin-left: -(govuk-spacing(3));
-  margin-right: -(govuk-spacing(3));
+  margin-left: -(govuk.govuk-spacing(3));
+  margin-right: -(govuk.govuk-spacing(3));
 }
 
 .flex-space-between {
@@ -31,9 +32,9 @@ Helper classes that were not covered through govuk-components
   align-items: flex-start;
   flex-direction: column;
 
-  @include govuk-media-query($from: tablet) {
+  @include govuk.govuk-media-query($from: tablet) {
     flex-direction: row;
-    gap: govuk-spacing(1);
+    gap: govuk.govuk-spacing(1);
   }
 }
 
@@ -44,25 +45,25 @@ Helper classes that were not covered through govuk-components
 .col-flex-three-quarters {
   box-sizing: border-box;
   flex: 0 0 auto;
-  width: govuk-grid-width('three-quarters');
-  padding: 0 govuk-spacing(3);
+  width: govuk.govuk-grid-width('three-quarters');
+  padding: 0 govuk.govuk-spacing(3);
 }
 
 .col-flex-one-quarter {
   box-sizing: border-box;
   flex: 0 0 auto;
-  width: govuk-grid-width('one-quarter');
-  padding: 0 govuk-spacing(3) 0 0;
+  width: govuk.govuk-grid-width('one-quarter');
+  padding: 0 govuk.govuk-spacing(3) 0 0;
 }
 
 a[role='button'] {
   @extend %govuk-link;
-  color: $govuk-link-visited-colour;
+  color: govuk.$govuk-link-visited-colour;
   cursor: pointer;
 }
 
 .highlight-error {
-  color: $govuk-error-colour;
+  color: govuk.$govuk-error-colour;
   font-weight: bold;
 }
 

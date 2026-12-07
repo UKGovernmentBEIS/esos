@@ -48,6 +48,28 @@ def update_realm(realm_name, data):
     response = requests.put(url, headers=headers, json=data)
     response.raise_for_status()
 
+def get_user_profile_for_realm(realm_name):
+    url = f"{base_url}/admin/realms/{realm_name}/users/profile"
+    headers = create_common_headers(get_admin_access_token())
+    response = requests.get(url, headers=headers)
+    response.raise_for_status()
+
+    return response.json()
+
+def update_user_profile_for_realm(realm_name, profile):
+    url = f"{base_url}/admin/realms/{realm_name}/users/profile"
+    headers = create_common_headers(get_admin_access_token())
+    response = requests.put(url, headers=headers, json=profile)
+    response.raise_for_status()
+
+def get_executions_for_flow(flow_id):
+    url = f"{base_url}/admin/realms/{esos_realm_name}/authentication/flows/{flow_id}/executions"
+    headers = create_common_headers(get_admin_access_token())
+    response = requests.get(url, headers=headers)
+    response.raise_for_status()
+
+    return response.json()
+
 def get_execution_for_flow_by_key_value(flow_id, key, value):
     url = f"{base_url}/admin/realms/{esos_realm_name}/authentication/flows/{flow_id}/executions"
     headers = create_common_headers(get_admin_access_token())
@@ -149,4 +171,27 @@ def update_client_policies_for_realm(realm_name, policies):
     url = f"{base_url}/admin/realms/{realm_name}/client-policies/policies"
     headers = create_common_headers(get_admin_access_token())
     response = requests.put(url, headers=headers, json=policies)
+    response.raise_for_status()
+
+def get_client_scope_by_name(realm_name, scope_name):
+    url = f"{base_url}/admin/realms/{realm_name}/client-scopes"
+    headers = create_common_headers(get_admin_access_token())
+    response = requests.get(url, headers=headers)
+    response.raise_for_status()
+
+    scope = list(filter(lambda x: x.get('name') == scope_name, response.json()))
+    return scope[0] if scope else None
+
+def get_default_client_scopes_for_client(realm_name, client_uuid):
+    url = f"{base_url}/admin/realms/{realm_name}/clients/{client_uuid}/default-client-scopes"
+    headers = create_common_headers(get_admin_access_token())
+    response = requests.get(url, headers=headers)
+    response.raise_for_status()
+
+    return response.json()
+
+def add_default_client_scope_to_client(realm_name, client_uuid, scope_id):
+    url = f"{base_url}/admin/realms/{realm_name}/clients/{client_uuid}/default-client-scopes/{scope_id}"
+    headers = create_common_headers(get_admin_access_token())
+    response = requests.put(url, headers=headers)
     response.raise_for_status()

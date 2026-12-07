@@ -19,7 +19,6 @@ import { DetailsComponent, FormService } from 'govuk-components';
 
 @Component({
   selector: 'esos-csv-error-summary',
-  standalone: true,
   imports: [AsyncPipe, DetailsComponent, NgIf, NgForOf, I18nPluralPipe],
   templateUrl: './csv-error-summary.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -36,7 +35,10 @@ export class CsvErrorSummaryComponent implements OnChanges, AfterViewInit {
 
   private formControl: UntypedFormGroup;
 
-  constructor(private readonly formService: FormService, private readonly title: Title) {}
+  constructor(
+    private readonly formService: FormService,
+    private readonly title: Title,
+  ) {}
 
   ngOnChanges(): void {
     this.formControl = this.form instanceof UntypedFormGroup ? this.form : this.form.control;

@@ -10,7 +10,7 @@ import { KeycloakProfile } from 'keycloak-js';
 @Component({
   selector: 'esos-phase-bar',
   template: `
-    <govuk-phase-banner phase="BETA" [tagColor]="'blue'">
+    <govuk-phase-banner phase="BETA" tagColor="blue">
       This is a new service – your <a govukLink routerLink="feedback">feedback</a> will help us to improve it.
       <span *ngIf="userProfile$ | async as user" class="float-right">
         &nbsp;You are logged in as:
@@ -20,12 +20,16 @@ import { KeycloakProfile } from 'keycloak-js';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DestroySubject],
+  standalone: false,
 })
 export class PhaseBarComponent implements OnInit {
   isLoggedIn$: Observable<boolean>;
   userProfile$: Observable<KeycloakProfile>;
 
-  constructor(private readonly authStore: AuthStore, private readonly destroy$: DestroySubject) {}
+  constructor(
+    private readonly authStore: AuthStore,
+    private readonly destroy$: DestroySubject,
+  ) {}
 
   ngOnInit(): void {
     this.isLoggedIn$ = this.authStore.pipe(selectIsLoggedIn, takeUntil(this.destroy$));

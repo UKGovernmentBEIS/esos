@@ -11,6 +11,8 @@ import uk.gov.esos.api.workflow.request.flow.common.domain.RequestTaskActionEmpt
 import uk.gov.esos.api.workflow.request.flow.esos.accountclosure.domain.AccountClosureSaveApplicationRequestTaskActionPayload;
 import uk.gov.esos.api.workflow.request.flow.esos.accountorganisationopening.review.domain.OrganisationAccountOpeningAmendApplicationRequestTaskActionPayload;
 import uk.gov.esos.api.workflow.request.flow.esos.accountorganisationopening.review.domain.OrganisationAccountOpeningSubmitDecisionRequestTaskActionPayload;
+import uk.gov.esos.api.workflow.request.flow.esos.accountorganisationupdate.review.domain.OrganisationAccountUpdateSubmitDecisionRequestTaskActionPayload;
+import uk.gov.esos.api.workflow.request.flow.esos.accountorganisationupdate.submit.domain.OrganisationAccountUpdateSaveApplicationRequestTaskActionPayload;
 import uk.gov.esos.api.workflow.request.flow.esos.actionplan.phase3.common.domain.ActionPlanP3SaveApplicationRequestTaskActionPayload;
 import uk.gov.esos.api.workflow.request.flow.esos.noc.common.domain.SendToEditRequestTaskActionPayload;
 import uk.gov.esos.api.workflow.request.flow.esos.noc.phase3.common.domain.NotificationOfComplianceP3SaveApplicationRequestTaskActionPayload;
@@ -50,6 +52,9 @@ import uk.gov.esos.api.workflow.request.flow.rfi.domain.RfiSubmitRequestTaskActi
     @JsonSubTypes.Type(value = ProgressUpdate1P3SaveApplicationRequestTaskActionPayload.class, name = "PROGRESS_UPDATE_1_P3_SAVE_APPLICATION_SUBMIT_PAYLOAD"),
 
     @JsonSubTypes.Type(value = ProgressUpdate2P3SaveApplicationRequestTaskActionPayload.class, name = "PROGRESS_UPDATE_2_P3_SAVE_APPLICATION_SUBMIT_PAYLOAD"),
+
+    @JsonSubTypes.Type(value = OrganisationAccountUpdateSaveApplicationRequestTaskActionPayload.class, name = "ORGANISATION_ACCOUNT_UPDATE_SAVE_APPLICATION_PAYLOAD"),
+    @JsonSubTypes.Type(value = OrganisationAccountUpdateSubmitDecisionRequestTaskActionPayload.class, name = "ORGANISATION_ACCOUNT_UPDATE_SUBMIT_DECISION_PAYLOAD"),
 
     @JsonSubTypes.Type(value = RequestTaskActionEmptyPayload.class, name = "EMPTY_PAYLOAD"),
 

@@ -28,7 +28,7 @@ class RequestCreateActionHandlerMapperTest {
 
     @Test
     void get_not_return_disabled_workflows() {
-        List<RequestCreateActionHandler<? extends RequestCreateActionPayload>> handlers = List.of(accountOpeningActionHandler);
+        List<RequestAccountCreateActionHandler<? extends RequestCreateActionPayload>> handlers = List.of(accountOpeningActionHandler);
 
         when(enabledWorkflowValidator.isWorkflowEnabled(RequestType.ORGANISATION_ACCOUNT_OPENING)).thenReturn(false);
         when(accountOpeningActionHandler.getType()).thenReturn(RequestCreateActionType.ORGANISATION_ACCOUNT_OPENING_SUBMIT_APPLICATION);

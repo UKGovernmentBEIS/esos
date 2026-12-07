@@ -8,7 +8,6 @@ import { ButtonDirective } from 'govuk-components';
 
 @Component({
   selector: 'esos-progress-update-2-submission-task-buttons',
-  standalone: true,
   imports: [ButtonDirective, RouterLink],
   template: `
     @if (isEditable()) {

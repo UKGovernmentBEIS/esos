@@ -116,7 +116,7 @@
       <div class="govuk-grid-column-full">
         <h2 class="govuk-heading-s">Customise Permissions</h2>
 
-        <div [formGroupName]="'permissions'">
+        <div formGroupName="permissions">
           <govuk-table [columns]="tableColumns" [data]="tableRows">
             <ng-template let-column="column" let-row="row">
               <ng-container *ngIf="column.field === 'task' || column.field === 'type'">

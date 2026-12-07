@@ -14,7 +14,7 @@ import uk.gov.esos.api.mireport.common.actionplansubmitteddata.ActionPlanReportG
 import uk.gov.esos.api.mireport.common.domain.dto.ReportingSearchCriteria;
 import uk.gov.esos.api.mireport.common.actionplansubmitteddata.ActionPlanSearchResults;
 import uk.gov.esos.api.mireport.common.actionplansubmitteddata.ActionPlanSearchResultsInfo;
-import uk.gov.esos.api.reporting.common.domain.Phase;
+import uk.gov.esos.api.common.domain.Phase;
 
 import java.time.LocalDateTime;
 import java.util.List;

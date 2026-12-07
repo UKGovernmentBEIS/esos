@@ -11,7 +11,7 @@ describe('DebounceClickDirective', () => {
   @Component({
     standalone: true,
     imports: [DebounceClickDirective],
-    template: ` <button #button govukDebounceClick (debounceClick)="onClick()">Simple button</button> `,
+    template: ` <button type="button" #button govukDebounceClick (debounceClick)="onClick()">Simple button</button> `,
   })
   class TestComponent {
     @ViewChild('button') button: ElementRef;

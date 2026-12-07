@@ -8,6 +8,7 @@ import { ItemDTO } from 'esos-api';
   selector: 'esos-workflow-items-list',
   templateUrl: './workflow-items-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class WorkflowItemsListComponent {
   @Input() items: ItemDTO[];

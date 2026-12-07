@@ -4,7 +4,6 @@ import { PageHeadingComponent } from '@shared/page-heading/page-heading.componen
 
 @Component({
   selector: 'esos-contact-us',
-  standalone: true,
   templateUrl: './contact-us.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [PageHeadingComponent],

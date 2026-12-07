@@ -15,7 +15,6 @@ import { ActionPlanPublishedDataService } from './action-plan-published-data.ser
 
 @Component({
   selector: 'esos-action-plan-published-data',
-  standalone: true,
   imports: [ButtonDirective, PageHeadingComponent, PendingButtonDirective],
   template: `
     <esos-page-heading>{{ header }}</esos-page-heading>

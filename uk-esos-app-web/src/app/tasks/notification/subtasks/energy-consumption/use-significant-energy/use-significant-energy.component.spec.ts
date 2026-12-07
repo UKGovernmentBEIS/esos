@@ -89,8 +89,8 @@ describe('UseSignificantEnergyComponent', () => {
     });
 
     it('should show input values', () => {
-      expect(page.significantEnergyConsumptionExistsRadios[0].checked).toBeTruthy;
-      expect(page.significantEnergyConsumptionExistsRadios[1].checked).toBeFalsy;
+      expect(page.significantEnergyConsumptionExistsRadios[0].checked).toBeTruthy();
+      expect(page.significantEnergyConsumptionExistsRadios[1].checked).toBeFalsy();
     });
 
     it('should submit and navigate to energy intensity ratio page', () => {

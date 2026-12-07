@@ -10,12 +10,12 @@ import uk.gov.esos.api.workflow.request.core.domain.Request;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestActionType;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestCreateActionType;
 import uk.gov.esos.api.workflow.request.core.service.RequestService;
-import uk.gov.esos.api.workflow.request.flow.common.actionhandler.RequestCreateActionHandler;
+import uk.gov.esos.api.workflow.request.flow.common.actionhandler.RequestAccountCreateActionHandler;
 import uk.gov.esos.api.workflow.request.flow.common.domain.ReportRelatedRequestCreateActionPayload;
 
 @Component
 @RequiredArgsConstructor
-public class NotificationOfComplianceP3ReInitiateSubmitApplicationCreateActionHandler implements RequestCreateActionHandler<ReportRelatedRequestCreateActionPayload> {
+public class NotificationOfComplianceP3ReInitiateSubmitApplicationCreateActionHandler implements RequestAccountCreateActionHandler<ReportRelatedRequestCreateActionPayload> {
 
     private final RequestService requestService;
     private final StartProcessRequestService startProcessRequestService;

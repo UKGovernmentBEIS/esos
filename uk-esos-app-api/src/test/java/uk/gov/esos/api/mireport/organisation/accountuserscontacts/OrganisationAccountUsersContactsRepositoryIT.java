@@ -12,6 +12,8 @@ import uk.gov.esos.api.AbstractContainerBaseTest;
 import uk.gov.esos.api.account.domain.enumeration.AccountContactType;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccount;
 import uk.gov.esos.api.account.organisation.domain.OrganisationAccountStatus;
+import uk.gov.esos.api.common.domain.Phase;
+import uk.gov.esos.api.account.organisation.domain.QualificationStatus;
 import uk.gov.esos.api.authorization.core.domain.Authority;
 import uk.gov.esos.api.authorization.core.domain.AuthorityStatus;
 import uk.gov.esos.api.authorization.core.domain.Role;
@@ -22,6 +24,7 @@ import uk.gov.esos.api.common.domain.enumeration.RoleType;
 import uk.gov.esos.api.competentauthority.CompetentAuthorityEnum;
 import uk.gov.esos.api.mireport.common.accountuserscontacts.AccountUserContact;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -112,6 +115,11 @@ class OrganisationAccountUsersContactsRepositoryIT extends AbstractContainerBase
                 .emissionTradingScheme(EmissionTradingScheme.UK_ETS_INSTALLATIONS)
                 .location(ca)
                 .build();
+
+        account.setQualificationStatuses(new ArrayList<>(List.of(
+                QualificationStatus.builder().account(account).phase(Phase.PHASE_3).qualified(true).build(),
+                QualificationStatus.builder().account(account).phase(Phase.PHASE_4).qualified(true).build())));
+
         entityManager.persist(account);
         return account;
     }

@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 
+import { QualificationStatus } from '@shared/interfaces';
 import { OrganisationAccountStateProvider } from '@shared/providers/organisation-account.state.provider';
 
 import { CountyAddressDTO, OrganisationAccountDTO } from 'esos-api';
@@ -40,5 +41,9 @@ export class CreateOrganisationAccountStateProvider implements OrganisationAccou
 
   get otherTypeName(): OrganisationAccountDTO['otherTypeName'] {
     return this.store.state.otherTypeName;
+  }
+
+  get qualificationStatus(): QualificationStatus {
+    return this.store.state.qualificationStatus;
   }
 }

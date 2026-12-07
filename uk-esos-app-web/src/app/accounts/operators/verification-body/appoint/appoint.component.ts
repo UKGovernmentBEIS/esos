@@ -36,6 +36,7 @@ import {
   templateUrl: './appoint.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DestroySubject],
+  standalone: false,
 })
 export class AppointComponent implements OnInit {
   form = this.fb.group({

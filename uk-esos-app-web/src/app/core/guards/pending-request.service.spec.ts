@@ -12,6 +12,10 @@ describe('PendingRequestService', () => {
     service = TestBed.inject(PendingRequestService);
   });
 
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
   it('should be created', () => {
     expect(service).toBeTruthy();
   });

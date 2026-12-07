@@ -7,7 +7,6 @@ import { GovukComponentsModule } from 'govuk-components';
 // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
 @Component({
   selector: 'h2[esos-summary-header]',
-  standalone: true,
   template: `
     <ng-content></ng-content>
     <a

@@ -1,5 +1,5 @@
 import { signal } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
 
 import { OrganisationStructureSummaryPageComponent } from '@shared/components/summaries';
@@ -91,13 +91,15 @@ describe('OrganisationStructureSummaryPageComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should display the titles', () => {
-    expect(page.heading).toEqual([
-      'Is the responsible undertaking a highest parent which has agreed to aggregate with one or more other highest parents to comply as one participant?',
-      'Did the responsible undertaking’s group include any undertakings on 31 December 2022 which either disaggregated from, or ceased to be part of the participant before 5 June 2024 and which are not complying as if they were still a member of the participant?',
-      "Add information on the organisations complying as one participant in the responsible undertaking's notification for its corporate group",
-    ]);
-  });
+  it('should display the titles', waitForAsync(() => {
+    fixture.whenStable().then(() => {
+      expect(page.heading).toEqual([
+        'Is the responsible undertaking a highest parent which has agreed to aggregate with one or more other highest parents to comply as one participant?',
+        'Did the responsible undertaking’s group include any undertakings on 31 December 2022 which either disaggregated from, or ceased to be part of the participant before 5 June 2024 and which are not complying as if they were still a member of the participant?',
+        "Add information on the organisations complying as one participant in the responsible undertaking's notification for its corporate group",
+      ]);
+    });
+  }));
 
   it('should display summary details and list', () => {
     expect(page.summaryListValues).toEqual([

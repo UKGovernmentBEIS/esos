@@ -3,8 +3,8 @@ import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from 
 import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'govuk-cookies-pop-up',
   standalone: true,
+  selector: 'govuk-cookies-pop-up',
   imports: [NgIf, RouterLink],
   templateUrl: './cookies-pop-up.component.html',
   styleUrls: ['./cookies-pop-up.component.scss'],

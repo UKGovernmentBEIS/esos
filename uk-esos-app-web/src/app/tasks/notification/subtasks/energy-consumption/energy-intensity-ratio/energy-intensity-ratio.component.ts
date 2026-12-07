@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
 import { FormArray, ReactiveFormsModule, UntypedFormGroup } from '@angular/forms';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 
 import { TaskService } from '@common/forms/services/task.service';
 import { RequestTaskStore } from '@common/request-task/+state';
@@ -24,8 +24,7 @@ import produce from 'immer';
 
 @Component({
   selector: 'esos-energy-intensity-ratio',
-  standalone: true,
-  imports: [WizardStepComponent, ReactiveFormsModule, EnergyIntensityRatioInputComponent, SharedModule, RouterLink],
+  imports: [WizardStepComponent, ReactiveFormsModule, EnergyIntensityRatioInputComponent, SharedModule],
   templateUrl: './energy-intensity-ratio.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [energyIntensityRatioFormProvider],
