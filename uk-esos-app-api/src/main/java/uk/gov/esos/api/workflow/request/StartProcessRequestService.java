@@ -2,11 +2,10 @@ package uk.gov.esos.api.workflow.request;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
-import org.apache.commons.lang3.ObjectUtils;
 import org.springframework.stereotype.Component;
+
+import uk.gov.esos.api.workflow.WorkflowTypeServiceDelegator;
 import uk.gov.esos.api.workflow.request.core.domain.Request;
-import uk.gov.esos.api.workflow.request.core.domain.RequestPayload;
-import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestTaskType;
 import uk.gov.esos.api.workflow.request.core.service.RequestCreateService;
 import uk.gov.esos.api.workflow.request.flow.common.constants.BpmnProcessConstants;
 import uk.gov.esos.api.workflow.request.flow.common.domain.dto.RequestParams;
@@ -28,6 +27,7 @@ public class StartProcessRequestService {
     private final WorkflowService workflowService;
     private final RequestCreateService requestCreateService;
     private final RequestIdGeneratorResolver requestIdGeneratorResolver;
+    private final WorkflowTypeServiceDelegator workflowTypeServiceDelegator;
 
     public Request startProcess(RequestParams params) {
         String requestId = generateRequestId(params);
@@ -53,6 +53,10 @@ public class StartProcessRequestService {
         processVars.put(BpmnProcessConstants.REQUEST_TYPE, request.getType().name());
 
         request.setStatus(IN_PROGRESS);
+        
+        // Set the workflow engine based on the request type, since it might be different from the original one
+        request.setEngine(workflowTypeServiceDelegator.getWorkflowEngineByType(request.getType().name()));
+        
         String processInstanceId = workflowService.startProcessDefinition(request, processVars);
         log.info("Triggered {} process flow with id: {}", () -> request.getType().name(), () -> processInstanceId);
 

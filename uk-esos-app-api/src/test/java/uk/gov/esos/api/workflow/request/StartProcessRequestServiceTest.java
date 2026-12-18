@@ -2,10 +2,12 @@ package uk.gov.esos.api.workflow.request;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
+
+import uk.gov.esos.api.workflow.WorkflowEngineType;
+import uk.gov.esos.api.workflow.WorkflowTypeServiceDelegator;
 import uk.gov.esos.api.workflow.request.core.domain.Request;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestStatus;
 import uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestType;
@@ -27,9 +29,6 @@ import static uk.gov.esos.api.workflow.request.core.domain.enumeration.RequestSt
 @ExtendWith(MockitoExtension.class)
 class StartProcessRequestServiceTest {
 
-    @InjectMocks
-    private StartProcessRequestService startProcessRequestService;
-
     @Mock
     private RequestCreateService requestCreateService;
 
@@ -38,6 +37,9 @@ class StartProcessRequestServiceTest {
 
     @Mock
     private RequestIdGeneratorResolver requestIdGeneratorResolver;
+    
+    @Mock
+    private WorkflowTypeServiceDelegator workflowTypeServiceDelegator;
 
     @Test
     void startProcess() {
@@ -68,9 +70,15 @@ class StartProcessRequestServiceTest {
 
         when(workflowService.startProcessDefinition(request, processVars))
             .thenReturn(processInstanceId);
+        
+        StartProcessRequestService service = new StartProcessRequestService(
+                workflowService,
+                requestCreateService,
+                requestIdGeneratorResolver,
+                workflowTypeServiceDelegator
+        );
 
-        // Invoke
-        Request result = startProcessRequestService.startProcess(params);
+        Request result = service.startProcess(params);
 
         //assert
         assertThat(result.getId()).isEqualTo(requestId);
@@ -100,15 +108,29 @@ class StartProcessRequestServiceTest {
         processVars.put(BpmnProcessConstants.REQUEST_ID, request.getId());
         processVars.put(BpmnProcessConstants.REQUEST_TYPE, request.getType().name());
 
+        when(workflowTypeServiceDelegator.getWorkflowEngineByType(requestType.name()))
+                .thenReturn(WorkflowEngineType.FLOWABLE);
+
         when(workflowService.startProcessDefinition(request, processVars))
                 .thenReturn(processInstanceId);
 
-        // Invoke
-        startProcessRequestService.reStartProcess(request);
+        StartProcessRequestService service = new StartProcessRequestService(
+                workflowService,
+                requestCreateService,
+                requestIdGeneratorResolver,
+                workflowTypeServiceDelegator
+        );
 
-        // Verify
-        verify(workflowService, times(1)).startProcessDefinition(request, processVars);
+        service.reStartProcess(request);
+
+        verify(workflowService, times(1))
+                .startProcessDefinition(request, processVars);
+
+        verify(workflowTypeServiceDelegator, times(1))
+                .getWorkflowEngineByType(requestType.name());
+
         assertThat(request.getProcessInstanceId()).isEqualTo(processInstanceId);
         assertThat(request.getStatus()).isEqualTo(IN_PROGRESS);
+        assertThat(request.getEngine()).isEqualTo(WorkflowEngineType.FLOWABLE);
     }
 }

@@ -335,5 +335,32 @@
             </sql>
         </rollback>
     </changeSet>
+    
+    <changeSet id="0_1_0_fix_request_engine_for_workflow_reinitiations" author="apostolouk@unisystems.gr">
+	    <comment>
+	        Set the request engine to FLOWABLE for requests affected by ESOSSD-31. Uses fixed prod deployment date: 2026-12-10 08:00:00.
+	    </comment>
+	    <sql>
+	        <![CDATA[
+	        UPDATE request r
+	        SET engine = 'FLOWABLE'
+	        WHERE r.type IN (
+	            'NOTIFICATION_OF_COMPLIANCE_P3',
+	            'ACTION_PLAN_P3',
+	            'PROGRESS_UPDATE_1_P3',
+	            'PROGRESS_UPDATE_2_P3'
+	        )
+	        AND r.status = 'IN_PROGRESS'
+	        AND r.creation_date < '2026-12-10 08:00:00'
+	        AND EXISTS (
+	            SELECT 1
+	            FROM request_action ra
+	            WHERE ra.request_id = r.id
+	            AND ra.type = CONCAT(r.type, '_APPLICATION_RE_INITIATED')
+	            AND ra.creation_date >= '2026-12-10 08:00:00'
+	        );
+	        ]]>
+	    </sql>
+	</changeSet>
 
 </databaseChangeLog>
